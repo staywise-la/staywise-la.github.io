@@ -352,14 +352,28 @@ Decisions on how to use the cleaned data. The data keeps every row; these are de
   - All quarters are provided. The module owner decides which ones to use.
   - 2025-12-04 has no prices (see "Known data issues").
   - `price` / `price_num` is a per-night value from a quote, and the quote length varies. It is often 1, 2 or 30 nights, and longer quotes may include weekly or monthly discounts. Consider `price_quote_nights` as a feature or a filter.
-  - If you use several quarters, split train and test by listing `id`, so the same listing never appears in both.
+  - If you use several quarters, split train and test by listing `id`, so the same listing never appears in both. Group cross-validation by neighbourhood (see CONTRIBUTING.md, "No leakage").
+  - Model short stays with `is_short_stay`. `price_outlier` flags prices under $20 or over $3,000.
+  - `listing_attributes` columns can be used as features.
 - **Search and website:**
   - Show only `is_bookable_next_year == True` by default.
   - Keep all rows in the data.
+  - Index `text` (name + description).
+  - `listing_attributes` can be used for test-query ground truth and filters, but don't index the amenity list itself, or search would be tested on what it indexed (see CONTRIBUTING.md, "No leakage").
+  - Photos: each listing has one cover photo URL, `picture_url` (non-empty in 43,779 of 43,781 rows in 2026-09-14).
+- **Market map:**
+  - Shapes: `neighbourhoods.geojson` has 270 neighbourhoods in 3 groups (City of Los Angeles, Other Cities, Unincorporated Areas). Join on `neighbourhood_cleansed` and `neighbourhood_group_cleansed`. Every neighbourhood name in the listings appears in the GeoJSON.
+  - Small areas: 264–266 neighbourhoods have listings in each quarter, and 80–82 of them have fewer than 30 (80 of 264 in 2026-09-14). Averages there are noisy.
+  - The share of monthly listings (`is_short_stay == False`) differs a lot by area. In 2026-09-14 it is 74.8% in City of Los Angeles, 22.8% in Other Cities and 10.4% in Unincorporated Areas, and in each earlier quarter 74.3–77.8%, 22.2–25.6% and 9.3–10.1%. The data doesn't say why. Local short-term rental rules are a likely reason, but this record doesn't verify that.
+  - `estimated_occupancy_l365d` and `estimated_revenue_l365d` are Inside Airbnb's estimates from review counts, not real bookings.
+  - Calendar: `available == False` doesn't always mean booked. The host may have blocked the date.
 - **Reviews:**
+  - `reviews.parquet` comes from the latest snapshot and holds the full history (2009-05-26 to 2026-09-15). Filter by `date`.
+  - Use `comments_clean` (HTML removed). Reviewer names were removed for privacy.
   - Reviews are not translated.
   - About 4% are non-English (71,554 of 1,889,778 non-empty comments, 3.8%). Filter with `is_english` if needed.
   - `is_english` is a rough rule (at least 97% ASCII characters), not a language detector.
+  - Rating sub-scores are in listings: `review_scores_rating`, `_accuracy`, `_cleanliness`, `_checkin`, `_communication`, `_location` and `_value`. Join on `listing_id` = `id`. Every review's `listing_id` is in the 2026-09-14 listings.
 - **Duplicate descriptions:**
   - `desc_is_generic` marks Airbnb template text used by 5 or more different hosts.
   - The other duplicates are mostly the same host copying text across different units nearby, not the same listing:
