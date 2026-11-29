@@ -18,6 +18,17 @@
 
 ## Methods
 
+### Implemented learned retrieval
+
+The local **MiniLM cross-encoder v6** pipeline, training entry point, and website
+adapter are documented in [LEARNED_SEARCH.md](LEARNED_SEARCH.md). The search tab
+calls the learned service; it does not silently fall back to keyword matching.
+Weights and listing data remain outside git. GitHub Pages alone cannot run this
+Python model; use the local demo or provision a compatible backend.
+
+This is an experimental title/description ranker. Reviews, confirmed price/pet
+filters, image features, and LLM query parsing are not implemented by this change.
+
 - **Baseline:** BM25 keyword search on description + reviews.
 - **Text:** Transformer sentence embeddings (MiniLM family); fine-tune on the train queries.
 - **Image:** CLIP embeddings of the cover photo.
