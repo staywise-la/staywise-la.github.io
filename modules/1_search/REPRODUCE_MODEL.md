@@ -10,8 +10,8 @@
 
 | 團隊 Drive | 本機專案中的位置 |
 |---|---|
-| [serving_cross_encoder_v6](https://drive.google.com/drive/folders/1Mml7FT-I-EkUNLEFC5Le0Clh9hO0GC00) | `data/processed/search/serving_cross_encoder_v6/` |
-| [minilm-local](https://drive.google.com/drive/folders/1vyFbny9OdYIH83neQVNuJjhTQnHvbKog) | `data/models/minilm-local/` |
+| serving_cross_encoder_v6（見團隊 Drive（群組釘選訊息）） | `data/processed/search/serving_cross_encoder_v6/` |
+| minilm-local（見團隊 Drive（群組釘選訊息）） | `data/models/minilm-local/` |
 
 第一個資料夾有 `manifest.json`、`catalog.json`、`retrieval.npz`、`cross_encoder.pt`。
 第二個有十個檔案，包括 `1_Pooling/config.json`；請保留子資料夾。
@@ -61,7 +61,7 @@ python modules/1_search/processed_retrieval.py evaluate
 python modules/1_search/audit_retrieval_generalization.py
 ```
 
-2. 下載 [experiment_inputs_v6.zip](https://drive.google.com/file/d/1PfBWeYDk_PWR4DJX-PCr4HbFFBjNnO6l/view?usp=drivesdk)，
+2. 下載 experiment_inputs_v6.zip（見團隊 Drive（群組釘選訊息）），
    解壓到 `data/processed/search/`（若設定 DATA_DIR，則放到該目錄下的 `processed/search/`）。
    會得到 `ai_evidence_v5/` 和 `contrast_v6/` 的固定輸入；不包含舊的 test_evaluation.json，
    因此不會覆蓋模型或評估輸出。附 `input_hashes.json` 可核對檔案。

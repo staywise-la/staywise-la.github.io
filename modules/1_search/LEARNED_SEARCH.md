@@ -72,9 +72,9 @@ pip install -e .
 
 Download the two complete folders from the **team Google Drive**:
 
-- [serving_cross_encoder_v6](https://drive.google.com/drive/folders/1Mml7FT-I-EkUNLEFC5Le0Clh9hO0GC00)
+- serving_cross_encoder_v6（見團隊 Drive（群組釘選訊息））
   → `data/processed/search/serving_cross_encoder_v6/` (four files).
-- [minilm-local](https://drive.google.com/drive/folders/1vyFbny9OdYIH83neQVNuJjhTQnHvbKog)
+- minilm-local（見團隊 Drive（群組釘選訊息））
   → `data/models/minilm-local/` (ten files, including `1_Pooling/config.json`).
 
 Keep these original file names/extensions, including `.pt` and `.npz`, even if
@@ -163,7 +163,7 @@ encoder/tokenizer is also checked before use.
 ## Reproduce training
 
 Labels are off-git, not embedded in code. Download and extract the
-[frozen input archive](https://drive.google.com/file/d/1PfBWeYDk_PWR4DJX-PCr4HbFFBjNnO6l/view?usp=drivesdk)
+frozen input archive（見團隊 Drive（群組釘選訊息））
 into `data/processed/search/` for v6 `training_pairs.json` and
 `validation_real_annotations.json`. Both are lists of objects
 with `query`, `provided_text`, `label`, and `source_group` or `listing_id`.

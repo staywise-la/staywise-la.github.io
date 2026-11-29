@@ -41,7 +41,7 @@ def main():
             'must_have':'','nice_to_have':'','must_not_have':'','clarification_needed':'','approved_query':''})
     payload={'human_queries':human,'pilot':rows,'pilot_query_count':len(selected),'pilot_pair_count':len(rows),
         'source_snapshot':'2026-09-14','pilot_status':'Existing assistant-authored queries; unlabelled pilot, not independent human test.',
-        'source_folder':'https://drive.google.com/drive/folders/11kCegfO6J0hLFW2_dVHMGyhdR_JyPI3b'}
+        'source_folder':'見團隊 Drive（群組釘選訊息）'}
     target=V4/'annotation_input'
     target.mkdir(exist_ok=True,parents=True)
     (target/'annotation_data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding='utf-8')
