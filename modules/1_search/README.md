@@ -26,6 +26,10 @@ calls the learned service; it does not silently fall back to keyword matching.
 Weights and listing data remain outside git. GitHub Pages alone cannot run this
 Python model; use the local demo or provision a compatible backend.
 
+The full historical model source chain, including data preparation, learned
+retrieval heads, annotation-pool preparation, v5 baseline, v6 training and
+evaluation, is documented in [REPRODUCE_MODEL.md](REPRODUCE_MODEL.md).
+
 This is an experimental title/description ranker. Reviews, confirmed price/pet
 filters, image features, and LLM query parsing are not implemented by this change.
 
