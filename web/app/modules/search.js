@@ -1,115 +1,95 @@
-// Module 1: natural-language search.
-// PLACEHOLDER: a tiny rule parser + keyword overlap, just so the shell works.
-// Replace parse() and rank() with the real pipeline:
-//   LLM query parsing -> hard filters, embeddings -> ranking (Option A in browser,
-//   or ctx.api.search() for Option B on the Worker).
+// Learned cross-encoder search; no keyword fallback.
 const EXAMPLES = [
-  "Quiet studio with a desk in Silver Lake",
-  "Pool and hot tub for 6, under $500",
-  "Dog-friendly place near the beach in Venice",
+  "Can my dog stay here with me?",
+  "I want to park overnight without paying a parking fee.",
+  "I need a kitchen with a stove to cook dinner.",
 ];
+let lastResults = new Map();
 
-const STOP = new Set("a an and the in on at for to of with near place stay under over less than".split(" "));
-
-function parse(q, listings) {
-  const text = q.toLowerCase();
-  const f = {};
-  const money = text.match(/(?:under|below|less than|<)\s*\$?\s*(\d{2,5})/);
-  if (money) f.max_price = Number(money[1]);
-  const guests = text.match(/(?:for|sleeps)\s*(\d{1,2})\b/);
-  if (guests) f.min_guests = Number(guests[1]);
-  if (/\b(pet|pets|dog|dogs|cat)\b/.test(text)) f.pets_allowed = true;
-  if (/\bpool\b/.test(text)) f.pool = true;
-  if (/\bhot tub|jacuzzi\b/.test(text)) f.hot_tub = true;
-  const hood = [...new Set(listings.map((l) => l.neighbourhood))].find((n) => text.includes(n.toLowerCase()));
-  if (hood) f.neighbourhood = hood;
-  const words = text.replace(/\$?\d+/g, " ").split(/[^a-z]+/).filter((w) => w.length > 2 && !STOP.has(w));
-  return { filters: f, words };
+export async function requestSearch(query, api, fetcher = fetch) {
+  if (api.connected()) return api.search(query);
+  // The Python demo serves the site and API together, without shared config edits.
+  try {
+    const response = await fetcher("/api/search", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ query, filters: {} }),
+    });
+    if (!response.ok) return { ok: false, reason: `http_${response.status}` };
+    return await response.json();
+  } catch { return { ok: false, reason: "network" }; }
 }
 
-function rank(listings, { filters: f, words }) {
-  return listings
-    .filter((l) => l.is_bookable_next_year !== false)
-    .filter((l) => !f.max_price || (l.price != null && l.price <= f.max_price))
-    .filter((l) => !f.min_guests || l.accommodates >= f.min_guests)
-    .filter((l) => !f.pets_allowed || l.attrs?.pets_allowed)
-    .filter((l) => !f.pool || l.attrs?.pool)
-    .filter((l) => !f.hot_tub || l.attrs?.hot_tub)
-    .filter((l) => !f.neighbourhood || l.neighbourhood === f.neighbourhood)
-    .map((l) => {
-      const hay = `${l.name} ${l.text}`.toLowerCase();
-      const hits = words.filter((w) => hay.includes(w));
-      return { l, score: hits.length, hits };
-    })
-    .sort((a, b) => b.score - a.score || (b.l.rating ?? 0) - (a.l.rating ?? 0))
-    .slice(0, 10);
+export function validResults(response) {
+  if (!response?.ok || response.model !== "minilm-cross-encoder-v6" || !Array.isArray(response.results)) return null;
+  const seen = new Set();
+  for (const result of response.results) {
+    const listing = result.listing;
+    if (typeof result.listing_id !== "string" || !listing || listing.id !== result.listing_id ||
+        seen.has(listing.id) || typeof listing.name !== "string" || typeof listing.text !== "string" ||
+        !Number.isFinite(result.score) || !Number.isFinite(listing.accommodates) ||
+        ["bedrooms", "n_reviews", "price"].some(key => listing[key] != null && !Number.isFinite(listing[key])) ||
+        (listing.rating != null && !Number.isFinite(listing.rating)) ||
+        (listing.min_nights != null && !Number.isFinite(listing.min_nights)) ||
+        listing.is_bookable_next_year !== true) return null;
+    seen.add(listing.id);
+  }
+  return response.results.slice(0, 10);
 }
-
-function filterChips(f, fmtPrice) {
-  const out = [];
-  if (f.neighbourhood) out.push(f.neighbourhood);
-  if (f.max_price) out.push(`under ${fmtPrice(f.max_price)}`);
-  if (f.min_guests) out.push(`${f.min_guests}+ guests`);
-  if (f.pets_allowed) out.push("pets allowed");
-  if (f.pool) out.push("pool");
-  if (f.hot_tub) out.push("hot tub");
-  return out;
-}
-
-let lastQuery = null;
 
 export default {
-  id: "search",
-  label: "Search",
-
+  id: "search", label: "Search",
   render(el, ctx) {
     const { esc } = ctx;
     const q = ctx.params().get("q") ?? "";
+    let requestNumber = 0;
+    lastResults = new Map();
     el.innerHTML = `
-      <div class="view-head"><div>
-        <h1>Describe your stay</h1>
-        <p>Say what you need in plain words. Area, budget, guests and must-haves become filters; the rest is matched by meaning.</p>
+      <div class="view-head"><div><h1>Describe your stay</h1>
+        <p>Find relevant listing descriptions. Confirm prices, house rules and your must-haves before booking.</p>
       </div></div>
       <form class="search" role="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input name="q" type="text" autocomplete="off" value="${esc(q)}" placeholder="Pet-friendly place near Santa Monica under $250" aria-label="Describe your stay">
+        <input name="q" type="text" autocomplete="off" maxlength="1000" value="${esc(q)}"
+          placeholder="A place where I can bring my dog" aria-label="Describe your stay">
         <button class="btn" type="submit">Search</button>
       </form>
-      <div class="chips">${EXAMPLES.map((x) => `<button class="chip" type="button">${esc(x)}</button>`).join("")}</div>
-      <div id="results"></div>`;
-    ctx.placeholder(el, { owner: "Search owner", note: "Ranking is a keyword match on sample data, not the real model." });
-
+      <div class="chips">${EXAMPLES.map(x => `<button class="chip" type="button">${esc(x)}</button>`).join("")}</div>
+      <div id="results" aria-live="polite"></div>`;
     const input = el.querySelector("input");
     const results = el.querySelector("#results");
-    const run = (query) => {
-      ctx.setParam("q", query);
-      lastQuery = query ? parse(query, ctx.listings) : null;
+    const run = async (query) => {
+      const token = ++requestNumber;
+      ctx.setParam("q", query); lastResults = new Map();
       if (!query) { results.innerHTML = ""; return; }
-      const t0 = performance.now();
-      const hits = rank(ctx.listings, lastQuery);
-      const ms = Math.round(performance.now() - t0);
-      const chips = filterChips(lastQuery.filters, ctx.fmtPrice);
+      results.innerHTML = `<p class="muted">Finding relevant stays…</p>`;
+      let response;
+      try { response = await requestSearch(query, ctx.api); }
+      catch { response = { ok: false }; }
+      if (token !== requestNumber) return;
+      const hits = validResults(response);
+      if (hits === null) {
+        results.innerHTML = `<div class="empty">Learned search is not available right now. Please try again when the search service is running.</div>`;
+        return;
+      }
+      lastResults = new Map(hits.map(hit => [hit.listing_id, hit]));
+      for (const hit of hits) ctx.byId.set(hit.listing_id, hit.listing);
       results.innerHTML = `
-        <div class="parsed-row">Understood as:
-          ${chips.length ? chips.map((c) => `<span class="chip parsed">${esc(c)}</span>`).join("") : "<span>no hard filters</span>"}
-          <span>· bookable in the next year · ${hits.length} results · ${ms} ms</span>
-        </div>
-        ${hits.length ? `<div class="grid">${hits.map(({ l, hits: h }) =>
-          ctx.listingCard(l, h.length ? `<div class="why">Matches: ${h.map(esc).join(", ")}</div>` : "")).join("")}</div>`
-        : `<div class="empty">No stays match all of these. Try a higher budget or fewer must-haves.</div>`}`;
+        <div class="parsed-row">Experimental model ranking · ${hits.length} results · ${esc(response.ms)} ms</div>
+        <p class="muted">These search results use real listing descriptions. Other tabs may still show sample data.
+          Requirements are ranked by meaning, not applied as confirmed filters.</p>
+        ${hits.length ? `<div class="grid">${hits.map(hit => ctx.listingCard(hit.listing,
+          `<div class="why">${esc(hit.why)}</div>`)).join("")}</div>`
+        : `<div class="empty">No results were returned. Try describing your requirements differently.</div>`}`;
     };
-    el.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); run(input.value.trim()); });
-    el.querySelectorAll(".chip:not(.parsed)").forEach((c) =>
-      c.addEventListener("click", () => { input.value = c.textContent; run(c.textContent); }));
+    el.querySelector("form").addEventListener("submit", e => { e.preventDefault(); run(input.value.trim()); });
+    el.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+      input.value = chip.textContent; run(chip.textContent);
+    }));
     if (q) run(q);
   },
-
-  detail(l, ctx) {
-    if (!lastQuery) return `<p class="muted">Search for something to see why this stay matches.</p>`;
-    const hay = `${l.name} ${l.text}`.toLowerCase();
-    const hits = lastQuery.words.filter((w) => hay.includes(w));
-    return hits.length
-      ? `<p>Your words found in this listing: ${hits.map(ctx.esc).join(", ")}.</p>`
-      : `<p class="muted">Matched on filters only.</p>`;
+  detail(listing, ctx) {
+    const hit = lastResults.get(String(listing.id));
+    if (!hit) return `<p class="muted">Search for a stay to see its model ranking.</p>`;
+    return `<p>${ctx.esc(hit.why)}</p><p>${ctx.esc(listing.text)}</p>
+      <p class="muted">This is the supplied listing description, not a verified explanation of the model's decision.</p>`;
   },
 };
