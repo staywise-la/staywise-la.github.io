@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayWise LA App</title>
+<meta name="description" content="Search LA stays in plain words, check fair prices, explore the market map and read guest complaints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="StayWise LA home">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span>
+      StayWise LA
+    </a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="./" aria-current="page">App</a>
+      <a href="../report/">Report</a>
+      <a class="gh" href="https://github.com/staywise-la/staywise-la.github.io">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Tabs are built by app.js from the module list -->
+<div class="tabbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Modules" id="tabs"></div>
+  </div>
+</div>
+
+<div class="mock-banner" id="mock-banner" hidden>
+  <div class="wrap">Preview with <b>made-up sample data</b>. Real listings will load once each module is connected.</div>
+</div>
+
+<main class="wrap view" id="view" role="tabpanel" aria-live="polite">
+  <p class="muted">Loading…</p>
+</main>
+
+<!-- Shared listing panel: every module adds its own section -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+  <button class="panel-close" id="panel-close" type="button" aria-label="Close listing details">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div id="panel-body"></div>
+</aside>
+
+<footer>
+  <div class="wrap">
+    <div>Data: <a href="https://insideairbnb.com/">Inside Airbnb</a>, Los Angeles. Prices are Sep 2026 quotes. Not affiliated with Airbnb.</div>
+    <div><a href="../">Back to home</a></div>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

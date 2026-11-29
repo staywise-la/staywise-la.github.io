@@ -1,51 +1,224 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StayWise LA</title>
-  <style>
-    :root { --ink:#14213D; --muted:#4A5568; --bg:#F7F5F0; --card:#FFFFFF; --accent:#2A7F80; }
-    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
-    header { padding:24px 16px; max-width:960px; margin:0 auto; }
-    h1 { margin:0 0 4px; font-size:28px; }
-    nav { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
-    nav button { border:1px solid #DDD7CA; background:var(--card); padding:8px 14px; border-radius:999px; cursor:pointer; font-size:15px; }
-    nav button[aria-selected="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
-    main { max-width:960px; margin:0 auto; padding:0 16px 48px; }
-    section { background:var(--card); border:1px solid #E2DED5; border-radius:16px; padding:20px; }
-    section[hidden] { display:none; }
-    p.muted, footer { color:var(--muted); }
-    input { width:100%; box-sizing:border-box; padding:12px 14px; font-size:16px; border:1px solid #CFC8B8; border-radius:12px; }
-    footer { max-width:960px; margin:0 auto; padding:16px; font-size:13px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayWise LA</title>
+<meta name="description" content="Find a good-value stay in Los Angeles with one sentence. Natural-language search, fair-price checks, a market map and review insights built on Inside Airbnb data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .section { padding: 72px 0; }
+  .section.alt { background: var(--bg-alt); }
+  .section h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
+
+  /* Hero */
+  .hero { padding: 56px 0 48px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+  .hero-grid > * { min-width: 0; }
+  .hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.04; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .search { margin-top: 28px; display: flex; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 6px 6px 18px; box-shadow: var(--shadow); }
+  .search svg { flex: none; align-self: center; color: var(--muted); }
+  .search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; outline: none; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+  .stat { border-left: 2px solid var(--accent); padding-left: 12px; }
+  .stat b { display: block; font-family: var(--font-display); font-size: 24px; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .hero-map { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); }
+  .hero-map img { width: 100%; height: auto; display: block; }
+  .map-legend { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+  .ramp { display: inline-flex; align-items: center; gap: 8px; }
+  .ramp i { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #8FD0CF, #2A7F80, #E07A5F); display: inline-block; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px) { .search { padding-left: 14px; } .search .btn { padding: 10px 14px; } }
+
+  /* Modules */
+  .modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 36px; }
+  .module { display: flex; flex-direction: column; gap: 12px; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .module:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .module-head { display: flex; align-items: center; gap: 12px; }
+  .icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .module h3 { font-size: 22px; }
+  .module .num { font-family: var(--font-display); color: var(--muted); font-size: 14px; }
+  .module p { margin: 0; color: var(--ink-soft); }
+  .module .go { margin-top: auto; font-weight: 600; color: var(--accent); }
+  @media (max-width: 760px) { .modules { grid-template-columns: 1fr; } }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; counter-reset: step; }
+  .step { padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+  .step::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-weight: 700; margin-bottom: 12px; }
+  .step h3 { font-size: 19px; margin-bottom: 6px; }
+  .step p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Facts */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+  .fact { padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+  .fact b { display: block; font-family: var(--font-display); font-size: 44px; line-height: 1; color: var(--accent); }
+  .fact p { margin: 10px 0 0; color: var(--ink-soft); }
+  .fact small { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 760px) { .facts { grid-template-columns: 1fr; } }
+
+  /* Results summary */
+  .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+  .result { padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+  .result .label { font-size: 13px; color: var(--muted); }
+  .result b { display: block; font-family: var(--font-display); font-size: 28px; margin: 6px 0 2px; }
+  .result b.pending { font-size: 18px; font-weight: 500; }
+  .result span { font-size: 14px; color: var(--ink-soft); }
+  .results-foot { margin-top: 20px; }
+  @media (max-width: 900px) { .results { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .results { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
-  <header>
-    <h1>StayWise LA</h1>
-    <p class="muted">Find a good-value stay in Los Angeles with one sentence. ISYE 6740 project (work in progress).</p>
-    <nav role="tablist">
-      <button role="tab" aria-selected="true" data-tab="search">Search</button>
-      <button role="tab" aria-selected="false" data-tab="price">Price check</button>
-      <button role="tab" aria-selected="false" data-tab="map">Market map</button>
-      <button role="tab" aria-selected="false" data-tab="reviews">Review insights</button>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="StayWise LA home">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span>
+      StayWise LA
+    </a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="app/">App</a>
+      <a href="report/">Report</a>
+      <a class="gh" href="https://github.com/staywise-la/staywise-la.github.io">GitHub</a>
     </nav>
-  </header>
-  <main>
-    <section id="search">
-      <input placeholder="e.g. pet-friendly place near Santa Monica under $250" aria-label="Search listings">
-      <p class="muted">Module 1 will load vectors from <code>web/data/</code> and search in the browser.</p>
-    </section>
-    <section id="price" hidden><p class="muted">Module 2: fair price range and good-deal flags.</p></section>
-    <section id="map" hidden><p class="muted">Module 3: neighbourhood market types and regions.</p></section>
-    <section id="reviews" hidden><p class="muted">Module 4: complaint topics and per-listing pros and cons.</p></section>
-  </main>
-  <footer>Data: <a href="https://insideairbnb.com/">Inside Airbnb</a>, Los Angeles. Not affiliated with Airbnb.</footer>
-  <script>
-    document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b === btn));
-      document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== btn.dataset.tab);
-    }));
-  </script>
+  </div>
+</header>
+
+<main>
+  <!-- Hero: what it is, one way in. The search box only forwards to the app. -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Los Angeles · ISYE 6740 project</p>
+        <h1>Find a <em>good-value</em> stay in LA with one sentence.</h1>
+        <p class="lead">Describe the trip you want. We match listings to your words, check whether the price is fair, and show what guests really complain about.</p>
+        <form class="search" action="app/" method="get" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input name="q" type="text" autocomplete="off" placeholder="Pet-friendly place near Santa Monica under $250" aria-label="Describe your stay">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div class="hero-ctas">
+          <a class="btn ghost" href="app/">Open the app</a>
+          <a class="btn ghost" href="report/">How we built it</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>179K</b><span>listing records, 4 quarters</span></div>
+          <div class="stat"><b>1.89M</b><span>guest reviews</span></div>
+          <div class="stat"><b>30</b><span>standardized amenities</span></div>
+          <div class="stat"><b>264</b><span>neighbourhoods</span></div>
+        </div>
+      </div>
+      <figure class="hero-map">
+        <img src="assets/img/la-listings-dots.webp" alt="Dot map of short-stay Airbnb listings across Los Angeles County; dots are denser near the coast and Hollywood, with pricier listings along the beaches and hills." width="705" height="676">
+        <figcaption class="map-legend">
+          <span>Each dot is a short-stay listing (Sep 2026)</span>
+          <span class="ramp">lower <i aria-hidden="true"></i> higher nightly price</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Four modules: each card opens its tab in the app -->
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">One search, four answers</p>
+      <h2>Everything you check before you book, in one place.</h2>
+      <div class="modules">
+        <a class="card module" href="app/#search">
+          <div class="module-head">
+            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <div><span class="num">01</span><h3>Natural-language search</h3></div>
+          </div>
+          <p>Type what you want in plain words. Hard needs like area, budget and pets become filters; softer wishes like “quiet” are matched by meaning.</p>
+          <span class="go">Try search →</span>
+        </a>
+        <a class="card module" href="app/#price">
+          <div class="module-head">
+            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.7 5 3.4 5 1.5 5 3.6-2.2 3-5 3-5-1.1-5-3"/></svg></div>
+            <div><span class="num">02</span><h3>Fair-price check</h3></div>
+          </div>
+          <p>See a fair price range for each stay, compared with similar places nearby, and whether this one is a good deal.</p>
+          <span class="go">Check a price →</span>
+        </a>
+        <a class="card module" href="app/#map">
+          <div class="module-head">
+            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></div>
+            <div><span class="num">03</span><h3>Market map</h3></div>
+          </div>
+          <p>Understand each part of LA at a glance: typical prices, kinds of stays, and where short stays are common.</p>
+          <span class="go">Explore the map →</span>
+        </a>
+        <a class="card module" href="app/#reviews">
+          <div class="module-head">
+            <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+            <div><span class="num">04</span><h3>Review insights</h3></div>
+          </div>
+          <p>Most reviews are glowing. We pull out the rare complaints that matter, so you see the real downsides fast.</p>
+          <span class="go">See complaints →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>From a sentence to a shortlist.</h2>
+      <div class="steps">
+        <div class="step"><h3>Describe your stay</h3><p>Area, budget, group size, must-haves and the feel you want, in your own words.</p></div>
+        <div class="step"><h3>We find the matches</h3><p>Hard needs become filters. Softer wishes like “quiet” or “bright” are matched against descriptions and reviews.</p></div>
+        <div class="step"><h3>Compare with context</h3><p>Open any listing to see its fair-price check, main guest complaints and its area on the map.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data facts -->
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">What the data shows</p>
+      <h2>LA’s rental market is not what you expect.</h2>
+      <div class="facts">
+        <div class="fact"><b>47%</b><p>of LA listings require a stay of 30 nights or more.</p><small>Sep 2026 snapshot</small></div>
+        <div class="fact"><b>~5%</b><p>use one of Airbnb’s default one-line descriptions, which say nothing about the place.</p><small>Sep 2026 snapshot</small></div>
+        <div class="fact"><b>311K</b><p>guest reviews were written in 2025, the most of any year so far.</p><small>Reviews, 2009–2026</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results summary: headline numbers only, details on the report page -->
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Results</p>
+      <h2>Every module is evaluated, not just demoed.</h2>
+      <p class="lead">Search is tested on queries with known correct answers. Numbers appear here as each module is finished.</p>
+      <div class="results">
+        <div class="result"><div class="label">Search</div><b class="pending">Coming Dec 2026</b><span>Recall@10</span></div>
+        <div class="result"><div class="label">Fair price</div><b class="pending">Coming Dec 2026</b><span>Median error (MAE)</span></div>
+        <div class="result"><div class="label">Market map</div><b class="pending">Coming Dec 2026</b><span>Cluster stability (ARI)</span></div>
+        <div class="result"><div class="label">Review insights</div><b class="pending">Coming Dec 2026</b><span>Topic accuracy</span></div>
+      </div>
+      <p class="results-foot"><a class="btn ghost" href="report/#evaluation">Full methods and evaluation →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--ink)">StayWise LA</strong> · ISYE 6740, Georgia Tech, Fall 2026<br>
+      Data: <a href="https://insideairbnb.com/">Inside Airbnb</a>, Los Angeles (Dec 2025 – Sep 2026). Not affiliated with Airbnb.
+    </div>
+    <div><a href="https://github.com/staywise-la/staywise-la.github.io">Code on GitHub</a></div>
+  </div>
+</footer>
 </body>
 </html>

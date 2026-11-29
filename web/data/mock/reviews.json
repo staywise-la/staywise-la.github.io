@@ -1,0 +1,82 @@
+{
+ "_note": "made-up",
+ "listings": {
+  "mock-1": {
+   "n_reviews_used": 212,
+   "cons": [
+    {
+     "topic": "Small bathroom",
+     "share": 0.06,
+     "example": "The bathroom is tiny, hard to turn around."
+    },
+    {
+     "topic": "Street noise",
+     "share": 0.03,
+     "example": "Some traffic noise early in the morning."
+    }
+   ]
+  },
+  "mock-2": {
+   "n_reviews_used": 148,
+   "cons": [
+    {
+     "topic": "Parking",
+     "share": 0.11,
+     "example": "Street parking was hard to find at night."
+    }
+   ]
+  },
+  "mock-3": {
+   "n_reviews_used": 97,
+   "cons": [
+    {
+     "topic": "Stairs",
+     "share": 0.05,
+     "example": "Lots of steps up from the street."
+    }
+   ]
+  },
+  "mock-4": {
+   "n_reviews_used": 63,
+   "cons": [
+    {
+     "topic": "Steep drive",
+     "share": 0.09,
+     "example": "The driveway is very steep."
+    },
+    {
+     "topic": "Cleanliness",
+     "share": 0.04,
+     "example": "Pool area needed a clean."
+    }
+   ]
+  },
+  "mock-5": {
+   "n_reviews_used": 301,
+   "cons": [
+    {
+     "topic": "Thin walls",
+     "share": 0.08,
+     "example": "Could hear the neighbours."
+    }
+   ]
+  }
+ },
+ "areas": {
+  "Santa Monica": {
+   "Parking": 0.042,
+   "Noise": 0.031,
+   "Cleanliness": 0.018
+  },
+  "Venice": {
+   "Noise": 0.061,
+   "Parking": 0.055,
+   "Safety": 0.022
+  },
+  "Hollywood": {
+   "Noise": 0.072,
+   "Cleanliness": 0.025,
+   "Check-in": 0.019
+  }
+ }
+}
