@@ -1,0 +1,44 @@
+{
+ "Santa Monica": {
+  "market_type": "Beach getaway",
+  "median_price": 265,
+  "short_stay_share": 0.78,
+  "n_listings": 1450
+ },
+ "Venice": {
+  "market_type": "Beach getaway",
+  "median_price": 240,
+  "short_stay_share": 0.41,
+  "n_listings": 1210
+ },
+ "Silver Lake": {
+  "market_type": "Mostly monthly rentals",
+  "median_price": 150,
+  "short_stay_share": 0.29,
+  "n_listings": 620
+ },
+ "Hollywood Hills": {
+  "market_type": "Hillside & pool homes",
+  "median_price": 410,
+  "short_stay_share": 0.35,
+  "n_listings": 880
+ },
+ "Hollywood": {
+  "market_type": "Mostly monthly rentals",
+  "median_price": 135,
+  "short_stay_share": 0.22,
+  "n_listings": 2300
+ },
+ "Palms": {
+  "market_type": "Budget rooms",
+  "median_price": 85,
+  "short_stay_share": 0.31,
+  "n_listings": 540
+ },
+ "Vernon": {
+  "market_type": "\u2014",
+  "median_price": 110,
+  "short_stay_share": 0.5,
+  "n_listings": 4
+ }
+}

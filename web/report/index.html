@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayWise LA Report</title>
+<meta name="description" content="Data, methods and evaluation behind StayWise LA, an ISYE 6740 project on Inside Airbnb Los Angeles data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 48px; padding-top: 40px; padding-bottom: 72px; }
+  .layout > * { min-width: 0; }
+  .toc { position: sticky; top: 84px; align-self: start; font-size: 14px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-soft); text-decoration: none; }
+  .toc a:hover { color: var(--ink); }
+  .toc a.on { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+  article h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.08; }
+  article section { padding-top: 40px; scroll-margin-top: 72px; }
+  article h2 { font-size: 26px; margin-bottom: 12px; }
+  article h3 { font-size: 18px; margin: 20px 0 8px; }
+  article p, article li { color: var(--ink-soft); max-width: 720px; }
+  article ul { padding-left: 20px; }
+  .kv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+  .kv div { border-left: 2px solid var(--accent); padding-left: 12px; }
+  .kv b { display: block; font-family: var(--font-display); font-size: 22px; }
+  .kv span { font-size: 13px; color: var(--muted); }
+  .method { margin-top: 16px; }
+  .method dt { font-weight: 600; color: var(--ink); margin-top: 10px; }
+  .method dd { margin: 2px 0 0; color: var(--ink-soft); max-width: 720px; }
+  .table-wrap { margin-top: 16px; }
+  table { min-width: 560px; }
+  .todo { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--muted); background: var(--surface); margin-top: 14px; max-width: 720px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 0; } .toc { display: none; } .kv { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="StayWise LA home">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span>
+      StayWise LA
+    </a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="../app/">App</a>
+      <a href="./" aria-current="page">Report</a>
+      <a class="gh" href="https://github.com/staywise-la/staywise-la.github.io">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#search">1 · Search</a></li>
+      <li><a href="#price">2 · Fair price</a></li>
+      <li><a href="#map">3 · Market map</a></li>
+      <li><a href="#reviews">4 · Review insights</a></li>
+      <li><a href="#evaluation">Evaluation</a></li>
+      <li><a href="#limits">Limits &amp; ethics</a></li>
+      <li><a href="#team">Team</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <section id="overview" style="padding-top:0">
+      <p class="eyebrow">Methods &amp; evaluation</p>
+      <h1>How StayWise LA works</h1>
+      <p class="lead">A retrieval system for LA short stays, plus three analysis modules that explain price, place and guest experience. Every module is tested against a measurable target.</p>
+      <div class="kv">
+        <div><b>4</b><span>quarterly snapshots</span></div>
+        <div><b>179K</b><span>listing records</span></div>
+        <div><b>1.89M</b><span>reviews</span></div>
+        <div><b>65.5M</b><span>calendar rows</span></div>
+      </div>
+    </section>
+
+    <section id="data">
+      <h2>Data</h2>
+      <p>Inside Airbnb, Los Angeles: snapshots from Dec 2025, Mar 2026, Jun 2026 and Sep 2026. Raw files are cleaned once into partitioned Parquet tables that every module reads.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Snapshot</th><th>Listings</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>2025-12-04</td><td>45,585</td><td>No price columns in this release</td></tr>
+          <tr><td>2026-03-16</td><td>46,088</td><td></td></tr>
+          <tr><td>2026-06-15</td><td>43,751</td><td></td></tr>
+          <tr><td>2026-09-14</td><td>43,781</td><td>Main snapshot for the app</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Main cleaning steps</h3>
+      <ul>
+        <li>HTML stripped and name + description merged into one search text.</li>
+        <li>IDs kept as exact 64-bit integers (Airbnb IDs exceed what floats can hold).</li>
+        <li>Flags instead of deletions: short stay (&lt; 30 nights), price outlier, duplicate or default description, likely English, bookable in the next year.</li>
+        <li>9,820 amenity spellings mapped by rules into 30 standard attributes.</li>
+        <li>Reviewer names and host photos removed.</li>
+      </ul>
+      <h3>What we found while cleaning</h3>
+      <ul>
+        <li>47% of listings require 30+ nights, so they are monthly rentals, not short stays.</li>
+        <li>The listed price is a per-night quote for a stay of about the minimum length, so a 1-night quote and a 30-night quote are not comparable.</li>
+        <li>19% of descriptions are duplicated, mostly one host copying text across units in the same building.</li>
+      </ul>
+    </section>
+
+    <section id="search">
+      <h2>1 · Natural-language search</h2>
+      <dl class="method">
+        <dt>Goal</dt><dd>Return the 10 best listings for a plain-language request.</dd>
+        <dt>Method</dt><dd>An LLM turns the request into hard filters (area, budget, guests, must-haves). Listing text is embedded with a Transformer model and ranked by similarity to the soft part of the request.</dd>
+        <dt>Two deployments</dt><dd>Option A runs the embedding model in the browser on compressed vectors. Option B runs it on Cloudflare Workers AI with a Vectorize index. We compare their speed and accuracy.</dd>
+        <dt>Ground truth</dt><dd>Test queries are generated from structured fields (e.g. amenities). Those fields are not indexed, so the search cannot see the answer.</dd>
+      </dl>
+      <div class="todo">To add: query examples, ablation (filters only / embeddings only / both).</div>
+    </section>
+
+    <section id="price">
+      <h2>2 · Fair-price check</h2>
+      <dl class="method">
+        <dt>Goal</dt><dd>Estimate a fair nightly price range for each short stay and flag good deals.</dd>
+        <dt>Method</dt><dd>Regularized regression as a baseline, gradient boosting as the main model, quantile intervals for the range, and nearest-neighbour comparables to explain it.</dd>
+        <dt>Scope</dt><dd>Short stays with a price only; monthly rentals are excluded.</dd>
+      </dl>
+      <div class="todo">To add: feature importance, error by area and room type.</div>
+    </section>
+
+    <section id="map">
+      <h2>3 · Market map</h2>
+      <dl class="method">
+        <dt>Goal</dt><dd>Group LA neighbourhoods into market types a traveler can understand.</dd>
+        <dt>Method</dt><dd>Neighbourhood-level features reduced with PCA, then clustered with K-means and GMM; graph clustering as a comparison.</dd>
+        <dt>Early finding</dt><dd>Neighbourhood-level clusters separate better than listing-level ones (silhouette 0.24 vs. 0.13). One split appears to follow the City of LA boundary, where most listings are monthly; this is an inference, not a tested claim.</dd>
+      </dl>
+    </section>
+
+    <section id="reviews">
+      <h2>4 · Review insights</h2>
+      <dl class="method">
+        <dt>Goal</dt><dd>Surface the complaints that matter, since almost all reviews are positive.</dd>
+        <dt>Method</dt><dd>Split reviews into sentences, keep the negative ones with a sentiment model, cluster them into topics, and measure which topics are linked to lower ratings. LLM summaries cite how many reviews they are based on.</dd>
+      </dl>
+    </section>
+
+    <section id="evaluation">
+      <h2>Evaluation</h2>
+      <p>All results use a fixed random seed and report 95% bootstrap confidence intervals where possible.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Module</th><th>Metric</th><th>Baseline</th><th>Ours</th></tr></thead>
+        <tbody>
+          <tr><td>Search</td><td>Recall@10 · nDCG@10 · MRR</td><td class="pending">BM25 keyword</td><td class="pending">Coming Dec 2026</td></tr>
+          <tr><td>Search</td><td>Latency, p50 / p95</td><td class="pending">Option A (browser)</td><td class="pending">Option B (cloud)</td></tr>
+          <tr><td>Fair price</td><td>MAE · MAPE · 80% interval coverage</td><td class="pending">Area median</td><td class="pending">Coming Dec 2026</td></tr>
+          <tr><td>Market map</td><td>Silhouette · stability (ARI)</td><td class="pending">K-means on raw features</td><td class="pending">Coming Dec 2026</td></tr>
+          <tr><td>Review insights</td><td>Topic accuracy · summary hallucination rate</td><td class="pending">Keyword rules</td><td class="pending">Coming Dec 2026</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="limits">
+      <h2>Limits &amp; ethics</h2>
+      <ul>
+        <li>Prices are scraped quotes for one date range, not booking prices.</li>
+        <li>Inside Airbnb is a snapshot, so some listings may be gone.</li>
+        <li>No reviewer names or host photos are shown; listing photos are not redistributed.</li>
+        <li>Not affiliated with Airbnb.</li>
+      </ul>
+    </section>
+
+    <section id="team">
+      <h2>Team</h2>
+      <p>ISYE 6740, Georgia Tech, Fall 2026.</p>
+      <div class="todo">To add: names and who owns which module.</div>
+    </section>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Data: <a href="https://insideairbnb.com/">Inside Airbnb</a>, Los Angeles (Dec 2025 – Sep 2026). Not affiliated with Airbnb.</div>
+    <div><a href="../">Back to home</a></div>
+  </div>
+</footer>
+
+<script>
+  // Highlight the section being read in the side menu.
+  const links = [...document.querySelectorAll(".toc a")];
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  document.querySelectorAll("article section").forEach((s) => io.observe(s));
+</script>
+</body>
+</html>

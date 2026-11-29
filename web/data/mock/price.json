@@ -1,0 +1,51 @@
+{
+ "_note": "made-up",
+ "mock-1": {
+  "low": 170,
+  "mid": 200,
+  "high": 235,
+  "comps": [
+   "mock-2",
+   "mock-3"
+  ]
+ },
+ "mock-2": {
+  "low": 240,
+  "mid": 275,
+  "high": 320,
+  "comps": [
+   "mock-1",
+   "mock-7"
+  ]
+ },
+ "mock-3": {
+  "low": 180,
+  "mid": 205,
+  "high": 240,
+  "comps": [
+   "mock-1"
+  ]
+ },
+ "mock-4": {
+  "low": 390,
+  "mid": 440,
+  "high": 520,
+  "comps": [
+   "mock-7"
+  ]
+ },
+ "mock-5": {
+  "low": 60,
+  "mid": 75,
+  "high": 95,
+  "comps": []
+ },
+ "mock-7": {
+  "low": 360,
+  "mid": 400,
+  "high": 450,
+  "comps": [
+   "mock-4"
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "_note": "MADE-UP SAMPLE DATA for the app shell. Not real listings.",
+ "listings": [
+  {
+   "id": "mock-1",
+   "name": "Garden studio, dogs welcome",
+   "neighbourhood": "Santa Monica",
+   "room_type": "Entire home",
+   "accommodates": 2,
+   "bedrooms": 0,
+   "price": 195,
+   "min_nights": 2,
+   "rating": 4.86,
+   "n_reviews": 212,
+   "attrs": {
+    "pets_allowed": true,
+    "workspace": true,
+    "free_parking": true
+   },
+   "text": "Quiet garden studio a short walk to the beach. Dogs welcome, fenced yard, desk by the window.",
+   "is_bookable_next_year": true
+  },
+  {
+   "id": "mock-2",
+   "name": "Venice bungalow two blocks from the sand",
+   "neighbourhood": "Venice",
+   "room_type": "Entire home",
+   "accommodates": 4,
+   "bedrooms": 2,
+   "price": 310,
+   "min_nights": 3,
+   "rating": 4.71,
+   "n_reviews": 148,
+   "attrs": {
+    "pets_allowed": true,
+    "beach_access": true
+   },
+   "text": "Bright bungalow near the beach and Abbot Kinney. Pet friendly, bikes included.",
+   "is_bookable_next_year": true
+  },
+  {
+   "id": "mock-3",
+   "name": "Silver Lake loft with a big desk",
+   "neighbourhood": "Silver Lake",
+   "room_type": "Entire home",
+   "accommodates": 2,
+   "bedrooms": 1,
+   "price": 165,
+   "min_nights": 2,
+   "rating": 4.93,
+   "n_reviews": 97,
+   "attrs": {
+    "workspace": true,
+    "wifi": true
+   },
+   "text": "Quiet loft on a hillside street. Large desk, fast wifi, coffee shops nearby.",
+   "is_bookable_next_year": true
+  },
+  {
+   "id": "mock-4",
+   "name": "Hillside pool house with hot tub",
+   "neighbourhood": "Hollywood Hills",
+   "room_type": "Entire home",
+   "accommodates": 8,
+   "bedrooms": 3,
+   "price": 480,
+   "min_nights": 2,
+   "rating": 4.64,
+   "n_reviews": 63,
+   "attrs": {
+    "pool": true,
+    "hot_tub": true,
+    "city_view": true
+   },
+   "text": "Private pool and hot tub with city views. Sleeps 8, great for groups.",
+   "is_bookable_next_year": true
+  },
+  {
+   "id": "mock-5",
+   "name": "Private room near the Expo line",
+   "neighbourhood": "Palms",
+   "room_type": "Private room",
+   "accommodates": 1,
+   "bedrooms": 1,
+   "price": 72,
+   "min_nights": 1,
+   "rating": 4.55,
+   "n_reviews": 301,
+   "attrs": {
+    "wifi": true
+   },
+   "text": "Simple private room, shared kitchen, walk to the train.",
+   "is_bookable_next_year": true
+  },
+  {
+   "id": "mock-6",
+   "name": "Furnished 1BR for monthly stays",
+   "neighbourhood": "Hollywood",
+   "room_type": "Entire home",
+   "accommodates": 2,
+   "bedrooms": 1,
+   "price": 140,
+   "min_nights": 30,
+   "rating": 4.4,
+   "n_reviews": 18,
+   "attrs": {
+    "workspace": true,
+    "washer": true
+   },
+   "text": "Furnished apartment for monthly stays. Washer in unit, desk, quiet building.",
+   "is_bookable_next_year": true
+  },
+  {
+   "id": "mock-7",
+   "name": "Pool and hot tub family home",
+   "neighbourhood": "Santa Monica",
+   "room_type": "Entire home",
+   "accommodates": 6,
+   "bedrooms": 3,
+   "price": 455,
+   "min_nights": 3,
+   "rating": 4.8,
+   "n_reviews": 54,
+   "attrs": {
+    "pool": true,
+    "hot_tub": true,
+    "pets_allowed": false,
+    "free_parking": true
+   },
+   "text": "Family home with heated pool and hot tub, a few minutes drive to the beach.",
+   "is_bookable_next_year": true
+  }
+ ]
+}
