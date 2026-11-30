@@ -1,0 +1,6 @@
+# Versions the v6 model was tested with (modules/1_search/LEARNED_SEARCH.md).
+# torch is installed separately from the CPU-only index (see Dockerfile).
+transformers==5.22.2
+sentence-transformers==6.2.0
+numpy==2.5.4
+scipy==1.18.1
