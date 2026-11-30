@@ -29,7 +29,7 @@ web/
     app.css
     app.js              tabs, data loading, shared panel, helpers (Joey)
     config.js           DATA_DIR and API_BASE switches
-    api.js              calls to the optional Cloudflare Worker
+    api.js              calls to the search backend (AWS Lambda)
     modules/
       search.js         Module 1 owner
       price.js          Module 2 owner
@@ -68,7 +68,7 @@ export default {
 | `ctx.esc(text)` | Escape text before putting it in HTML. **Always use this for data** |
 | `ctx.fmtPrice(n)` | `$1,234` |
 | `ctx.placeholder(el, {owner, note})` | The dashed "placeholder" note. Remove the call when your module is real |
-| `ctx.api` | `search()` and `ask()` on the Worker; they return `{ok: false}` when no backend is set |
+| `ctx.api` | `search()` calls the search backend (AWS Lambda). `ask()` (`/api/ask`, RAG) has no backend yet. Both return `{ok: false}` when no backend answers |
 
 Rules: edit only your own module file and your own data file. Changes to `app.js`, `app.css` or `assets/` go through Joey.
 
@@ -97,7 +97,7 @@ Keep each file under 20 MB. Never include reviewer names or host photos.
 
 **Landing page:** explains the product in one screen; no fake functionality (the search box only forwards to `/app/`); results show headline numbers only and link to the report.
 
-**Search tab:** 10 results within 2 seconds; shows "Understood as" filters; each result says why it matched; defaults to listings bookable in the next year.
+**Search tab:** 10 results; each result says why it matched; says clearly that requirements are ranked by meaning, not applied as filters. Planned: "Understood as" filters once query parsing exists. The first search after an idle period can take about a minute (cold start).
 
 **Fair price tab:** shows a range, not a single number, compared with the quote; "good deal" uses price and rating; 3–5 comparable listings; no verdict for 30+ night listings.
 

@@ -1,5 +1,5 @@
-// Calls to the optional backend (Cloudflare Worker). The site works without it.
-// Keep API keys in the Worker, never in this repo or in browser code.
+// Calls to the search backend (AWS Lambda, see deploy/lambda/). The site works without it.
+// Never put API keys in this repo or in browser code.
 import { API_BASE } from "./config.js";
 
 export const connected = () => Boolean(API_BASE);
@@ -19,11 +19,12 @@ async function post(path, body) {
   }
 }
 
-// Option B search: server-side embedding + Vectorize.
-// Response: { results: [{ listing_id, score, why }], parsed: { ... }, ms }
+// Learned search (MiniLM cross-encoder). Nonempty filters are rejected by the backend.
+// Response: { ok, model, results: [{ listing_id, listing, score, evidence_label, class_scores, why }], parsed, ms, corpus_size }
 export const search = (query, filters = {}) => post("/api/search", { query, filters });
 
-// RAG answer grounded in retrieved listings and review sentences.
+// NOT BUILT YET: no backend serves /api/ask, so this returns { ok: false } for now.
+// Planned RAG answer grounded in retrieved listings and review sentences.
 // Request:  { question, listing_ids?: [string], filters?: {...} }
 // Response: { answer, citations: [{ n, listing_id, review_id?, snippet }], ms }
 // The answer marks sources inline as [1], [2]... matching citations[].n

@@ -71,7 +71,7 @@
     <section id="overview" style="padding-top:0">
       <p class="eyebrow">Methods &amp; evaluation</p>
       <h1>How StayWise LA works</h1>
-      <p class="lead">A retrieval system for LA short stays, plus three analysis modules that explain price, place and guest experience. Every module is tested against a measurable target.</p>
+      <p class="lead">A retrieval system for LA short stays, plus three analysis modules that explain price, place and guest experience. Each module has a measurable target; results are added as each module is finished.</p>
       <div class="kv">
         <div><b>4</b><span>quarterly snapshots</span></div>
         <div><b>179K</b><span>listing records</span></div>
@@ -97,33 +97,35 @@
         <li>HTML stripped and name + description merged into one search text.</li>
         <li>IDs kept as exact 64-bit integers (Airbnb IDs exceed what floats can hold).</li>
         <li>Flags instead of deletions: short stay (&lt; 30 nights), price outlier, duplicate or default description, likely English, bookable in the next year.</li>
-        <li>9,820 amenity spellings mapped by rules into 30 standard attributes.</li>
+        <li>9,820 to 10,064 amenity spellings per quarter mapped by rules into 30 standard attributes.</li>
         <li>Reviewer names and host photos removed.</li>
       </ul>
       <h3>What we found while cleaning</h3>
       <ul>
-        <li>47% of listings require 30+ nights, so they are monthly rentals, not short stays.</li>
+        <li>47% of Sep 2026 listings require 30+ nights, so they are monthly rentals, not short stays.</li>
         <li>The listed price is a per-night quote for a stay of about the minimum length, so a 1-night quote and a 30-night quote are not comparable.</li>
-        <li>19% of descriptions are duplicated, mostly one host copying text across units in the same building.</li>
+        <li>17% to 19% of listings share their description with another listing in the same quarter, mostly one host copying text across nearby units.</li>
       </ul>
     </section>
 
     <section id="search">
       <h2>1 · Natural-language search</h2>
       <dl class="method">
-        <dt>Goal</dt><dd>Return the 10 best listings for a plain-language request.</dd>
-        <dt>Method</dt><dd>An LLM turns the request into hard filters (area, budget, guests, must-haves). Listing text is embedded with a Transformer model and ranked by similarity to the soft part of the request.</dd>
-        <dt>Two deployments</dt><dd>Option A runs the embedding model in the browser on compressed vectors. Option B runs it on Cloudflare Workers AI with a Vectorize index. We compare their speed and accuracy.</dd>
-        <dt>Ground truth</dt><dd>Test queries are generated from structured fields (e.g. amenities). Those fields are not indexed, so the search cannot see the answer.</dd>
+        <dt>Goal</dt><dd>Return the 10 listings whose descriptions best match a plain-language request.</dd>
+        <dt>Data split</dt><dd>Listings are grouped across all 4 quarters by listing ID and by exact description, so copies of the same text stay together. Groups are hashed into 70% train, 15% validation and 15% test. Models train on Dec and Mar, are tuned on Jun and are tested on Sep.</dd>
+        <dt>Stage 1: find candidates (v3)</dt><dd>A frozen MiniLM model turns each title and description into an embedding. On top of it, 30 logistic regression “attribute heads” learn to predict listed amenities from the text. BM25 keyword search is the baseline. Test answers come from each listing’s amenity list, which is never indexed as search text, so the search cannot see the answer. A query keeps the top 30 listings by embedding similarity plus the top 30 by attribute heads.</dd>
+        <dt>Stage 2: rerank (v6)</dt><dd>A MiniLM cross-encoder reads the query and each candidate description together and labels the pair <em>supported</em>, <em>contradicted</em> or <em>unknown</em>. Results are sorted by the supported score. It was trained on 233 real and 108 synthetic query–description pairs.</dd>
+        <dt>Serving</dt><dd>The model runs in a container on AWS Lambda (arm64), called from this website. It searches 5,010 bookable Sep 2026 listings (the test split), not every LA listing. The first query after an idle period can take about a minute while the model loads.</dd>
+        <dt>Not built yet</dt><dd>LLM query parsing, hard filters (area, price, guests, pets), review text and image features.</dd>
       </dl>
-      <div class="todo">To add: query examples, ablation (filters only / embeddings only / both).</div>
+      <div class="todo">To add: query examples, Stage 1 test results.</div>
     </section>
 
     <section id="price">
       <h2>2 · Fair-price check</h2>
       <dl class="method">
         <dt>Goal</dt><dd>Estimate a fair nightly price range for each short stay and flag good deals.</dd>
-        <dt>Method</dt><dd>Regularized regression as a baseline, gradient boosting as the main model, quantile intervals for the range, and nearest-neighbour comparables to explain it.</dd>
+        <dt>Planned method</dt><dd>Regularized regression as a baseline, gradient boosting as the main model, quantile intervals for the range, and nearest-neighbour comparables to explain it.</dd>
         <dt>Scope</dt><dd>Short stays with a price only; monthly rentals are excluded.</dd>
       </dl>
       <div class="todo">To add: feature importance, error by area and room type.</div>
@@ -133,7 +135,7 @@
       <h2>3 · Market map</h2>
       <dl class="method">
         <dt>Goal</dt><dd>Group LA neighbourhoods into market types a traveler can understand.</dd>
-        <dt>Method</dt><dd>Neighbourhood-level features reduced with PCA, then clustered with K-means and GMM; graph clustering as a comparison.</dd>
+        <dt>Planned method</dt><dd>Neighbourhood-level features reduced with PCA, then clustered with K-means and GMM; graph clustering as a comparison.</dd>
         <dt>Early finding</dt><dd>Neighbourhood-level clusters separate better than listing-level ones (silhouette 0.24 vs. 0.13). One split appears to follow the City of LA boundary, where most listings are monthly; this is an inference, not a tested claim.</dd>
       </dl>
     </section>
@@ -142,7 +144,7 @@
       <h2>4 · Review insights</h2>
       <dl class="method">
         <dt>Goal</dt><dd>Surface the complaints that matter, since almost all reviews are positive.</dd>
-        <dt>Method</dt><dd>Split reviews into sentences, keep the negative ones with a sentiment model, cluster them into topics, and measure which topics are linked to lower ratings. LLM summaries cite how many reviews they are based on.</dd>
+        <dt>Planned method</dt><dd>Split reviews into sentences, keep the negative ones with a sentiment model, cluster them into topics, and measure which topics are linked to lower ratings. LLM summaries cite how many reviews they are based on.</dd>
       </dl>
     </section>
 
@@ -152,13 +154,15 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Module</th><th>Metric</th><th>Baseline</th><th>Ours</th></tr></thead>
         <tbody>
-          <tr><td>Search</td><td>Recall@10 · nDCG@10 · MRR</td><td class="pending">BM25 keyword</td><td class="pending">Coming Dec 2026</td></tr>
-          <tr><td>Search</td><td>Latency, p50 / p95</td><td class="pending">Option A (browser)</td><td class="pending">Option B (cloud)</td></tr>
+          <tr><td>Search, stage 1</td><td>Recall@10 · nDCG@10 on the 5,010 Sep test listings</td><td class="pending">BM25 keyword: pending</td><td class="pending">Pending</td></tr>
+          <tr><td>Search, stage 2</td><td>Support@3 · contradiction@3 (AI-labelled, 34 listings, 3 intents)</td><td>Earlier learned ranker (v5): 33.33% · 33.33%</td><td>Cross-encoder (v6): 55.56% [33.33%, 66.67%] · 11.11% [0%, 33.33%]</td></tr>
+          <tr><td>Search</td><td>Latency, cold start vs. warm</td><td>—</td><td class="pending">Pending</td></tr>
           <tr><td>Fair price</td><td>MAE · MAPE · 80% interval coverage</td><td class="pending">Area median</td><td class="pending">Coming Dec 2026</td></tr>
           <tr><td>Market map</td><td>Silhouette · stability (ARI)</td><td class="pending">K-means on raw features</td><td class="pending">Coming Dec 2026</td></tr>
           <tr><td>Review insights</td><td>Topic accuracy · summary hallucination rate</td><td class="pending">Keyword rules</td><td class="pending">Coming Dec 2026</td></tr>
         </tbody>
       </table></div>
+      <p>Search, stage 2: support@3 is the share of the top 3 results whose description supports the request; contradiction@3 is the share that contradicts it. Brackets are 95% bootstrap intervals over only 3 intents (dogs, free overnight parking, stove cooking), so they are very wide and no significance is claimed. The cross-encoder was chosen after looking at these test results, so they are not an independent test. A frozen document-similarity baseline had higher support@3 (66.67%) but more contradictions (16.67%).</p>
     </section>
 
     <section id="limits">
@@ -167,6 +171,8 @@
         <li>Prices are scraped quotes for one date range, not booking prices.</li>
         <li>Inside Airbnb is a snapshot, so some listings may be gone.</li>
         <li>No reviewer names or host photos are shown; listing photos are not redistributed.</li>
+        <li>Search labels (training and test) were made by an AI model and have not been checked by people yet.</li>
+        <li>Search covers 5,010 bookable Sep 2026 listings, not every listing in LA. It ranks text only and can still put a listing that says “no pets” near the top for a dog query.</li>
         <li>Not affiliated with Airbnb.</li>
       </ul>
     </section>
