@@ -8,7 +8,8 @@ export const DATA_DIR = "../data/mock/";
 // True while DATA_DIR points at mock data. Shows the "made-up sample data" banner.
 export const USE_MOCK = DATA_DIR.includes("/mock/");
 
-// Base URL of the Cloudflare Worker (Option B search, and RAG answers later).
+// Base URL of the search backend: the AWS Lambda Function URL deployed by
+// .github/workflows/lambda.yml (POST /api/search). No trailing slash.
 // Empty string = no backend; features that need it show a "not connected" note.
-// Example: "https://staywise-api.<account>.workers.dev"
-export const API_BASE = "";
+// The first search after an idle period can take about a minute (cold start).
+export const API_BASE = "https://fnoyrcoorpg4fj6th7ln2dcv5y0fhpof.lambda-url.us-east-2.on.aws";
