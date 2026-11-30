@@ -1,0 +1,117 @@
+# Build the learned search backend and deploy it to AWS Lambda (us-east-2).
+# Runs when the search engine or the deploy files change on main, or by hand.
+#
+# Needs these repository secrets:
+#   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY  IAM user staywise-github-actions
+#   MODEL_BUCKET                              S3 bucket with serving_cross_encoder_v6/ and minilm-local/
+# The Lambda runs as the IAM role staywise-search-lambda-role.
+# Actions logs are public for this repo, so the AWS account ID is masked.
+
+name: Deploy search backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "modules/1_search/learned_search/**"
+      - "modules/1_search/serve_learned_search.py"
+      - "deploy/lambda/**"
+      - ".github/workflows/lambda.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lambda-search
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-2
+  FUNCTION: staywise-search
+  ECR_REPO: staywise-search
+  EXEC_ROLE: staywise-search-lambda-role
+  SITE_ORIGIN: https://staywise-la.github.io
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Mask the AWS account ID
+        run: |
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$ACCOUNT"
+          echo "ACCOUNT=$ACCOUNT" >> "$GITHUB_ENV"
+
+      - name: Download the model bundle from S3
+        run: |
+          aws s3 sync "s3://${{ secrets.MODEL_BUCKET }}/" data/lambda-model/ --only-show-errors
+          for f in serving_cross_encoder_v6/manifest.json serving_cross_encoder_v6/catalog.json \
+                   serving_cross_encoder_v6/retrieval.npz serving_cross_encoder_v6/cross_encoder.pt \
+                   minilm-local/config.json; do
+            test -f "data/lambda-model/$f" || { echo "::error::Missing $f in the S3 bucket"; exit 1; }
+          done
+          du -sh data/lambda-model/*
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push the image
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/$ECR_REPO:${GITHUB_SHA::12}"
+          docker build --platform linux/arm64 --provenance=false -f deploy/lambda/Dockerfile -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      - name: Create or update the Lambda function
+        run: |
+          if aws lambda get-function --function-name "$FUNCTION" > /dev/null 2>&1; then
+            aws lambda update-function-code --function-name "$FUNCTION" --image-uri "$IMAGE" > /dev/null
+            aws lambda wait function-updated-v2 --function-name "$FUNCTION"
+          else
+            aws lambda create-function --function-name "$FUNCTION" \
+              --package-type Image --code "ImageUri=$IMAGE" \
+              --role "arn:aws:iam::$ACCOUNT:role/$EXEC_ROLE" \
+              --architectures arm64 --memory-size 3008 --timeout 90 > /dev/null
+            aws lambda wait function-active-v2 --function-name "$FUNCTION"
+          fi
+
+      - name: Create or update the public Function URL (CORS for the website only)
+        run: |
+          CORS="{\"AllowOrigins\":[\"$SITE_ORIGIN\"],\"AllowMethods\":[\"POST\"],\"AllowHeaders\":[\"content-type\"],\"MaxAge\":3600}"
+          if aws lambda get-function-url-config --function-name "$FUNCTION" > /dev/null 2>&1; then
+            aws lambda update-function-url-config --function-name "$FUNCTION" --auth-type NONE --cors "$CORS" > /dev/null
+          else
+            aws lambda create-function-url-config --function-name "$FUNCTION" --auth-type NONE --cors "$CORS" > /dev/null
+            aws lambda add-permission --function-name "$FUNCTION" --statement-id public-function-url \
+              --action lambda:InvokeFunctionUrl --principal "*" --function-url-auth-type NONE > /dev/null
+            aws lambda add-permission --function-name "$FUNCTION" --statement-id public-function-url-invoke \
+              --action lambda:InvokeFunction --principal "*" --invoked-via-function-url > /dev/null \
+              || echo "::warning::Could not add lambda:InvokeFunction for the Function URL; check the smoke test."
+          fi
+          URL=$(aws lambda get-function-url-config --function-name "$FUNCTION" --query FunctionUrl --output text)
+          echo "URL=$URL" >> "$GITHUB_ENV"
+          echo "Function URL: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test (cold start, then warm)
+        run: |
+          for run in cold warm; do
+            curl -sS --max-time 150 -X POST "${URL%/}/api/search" \
+              -H "content-type: application/json" -H "Origin: $SITE_ORIGIN" \
+              -d '{"query":"Can my dog stay here with me?","filters":{}}' \
+              -o result.json -w "$run: HTTP %{http_code} in %{time_total}s\n"
+          done
+          python3 - <<'EOF'
+          import json
+          d = json.load(open('result.json'))
+          assert d.get('ok') and d.get('results'), d
+          print(f"{d['model']}: {len(d['results'])} results from {d['candidate_count']} candidates, {d['ms']} ms in the model")
+          EOF
