@@ -18,14 +18,14 @@ Find a good-value stay in Los Angeles with one sentence. Built on public Inside 
 ## Why
 
 - **Main goal:** a search (retrieval) problem with clear ground truth, as the professor suggested.
-- We generate test queries from listing facts (amenities, area, price, bedrooms), so we know the correct answers and can measure accuracy objectively.
+- We check search answers against listing facts (the amenity list, which search never reads), so we can measure accuracy objectively.
 - Each module uses a different part of the course: supervised learning, unsupervised learning, optimization, and deep learning.
 
 ## The four modules
 
 | # | Module | What it does for users | Main methods |
 |---|--------|------------------------|--------------|
-| 1 | **Search** (core) | Type one sentence, get matching listings | LLM query parsing, Transformer text embeddings, CLIP image embeddings, boosting ranker, PCA compression |
+| 1 | **Search** (core) | Type one sentence, get matching listings | MiniLM text embeddings + 30 logistic regression attribute heads to find candidates (BM25 baseline), then a MiniLM cross-encoder reranker; served on AWS Lambda. Planned: LLM query parsing, filters, image features |
 | 2 | **Price evaluation** | See if a listing is fairly priced ("14% below similar stays") | Linear regression, Lasso, random forest, boosting, kNN, quantile regression |
 | 3 | **Market map** | Understand each area at a glance | K-means and GMM on neighbourhood features, graph (spectral) clustering for connected regions |
 | 4 | **Review insights** | See the real downsides without reading 100 reviews | Sentence-level sentiment, clustering of negative sentences, regression of complaints on ratings, LLM summaries |
@@ -35,7 +35,7 @@ Details, owners and to-do lists live in each module folder: [`modules/`](modules
 ## Data
 
 - **Source:** [Inside Airbnb](https://insideairbnb.com/get-the-data/), Los Angeles, four quarterly snapshots (past year).
-- **Size (Sep 2026 snapshot):** 43,781 listings, 1.89M reviews, 269 neighbourhoods.
+- **Size (Sep 2026 snapshot):** 43,781 listings, 1.89M reviews, 270 neighbourhood shapes (264 of them have listings).
 - **Data is NOT stored in git.** Download it from the team Google Drive. See [`data/README.md`](data/README.md).
 - **Known limits:**
   - 16% of listings have no price.
@@ -48,7 +48,6 @@ Details, owners and to-do lists live in each module folder: [`modules/`](modules
 staywise-la.github.io/
 ├── README.md               ← you are here
 ├── .gitignore              ← blocks data, secrets, .DS_Store, caches
-├── .env.example            ← copy to .env for local settings and keys
 ├── requirements.txt
 ├── pyproject.toml          ← lets you `pip install -e .`
 ├── data/                   ← local only (git-ignored), see data/README.md
@@ -67,10 +66,11 @@ staywise-la.github.io/
 ├── notebooks/              ← shared EDA only
 ├── web/                    ← the website (published with GitHub Pages)
 │   └── data/               ← small precomputed JSON the site reads
-├── worker/                 ← Cloudflare Worker for LLM search (option B)
+├── deploy/lambda/          ← search backend: Dockerfile and AWS Lambda handler
 ├── reports/                ← proposal, final report, slides, figures/
 ├── tests/                  ← tests for shared code
-└── .github/                ← Pages deploy workflow, PR template
+└── .github/                ← PR template, CODEOWNERS, workflows/
+    └── workflows/          ← pages.yml (website), lambda.yml (search backend)
 ```
 
 ## Getting started
@@ -152,5 +152,7 @@ staywise-la.github.io/
 ## Website
 
 - **Published with GitHub Pages** at https://staywise-la.github.io, from the `web/` folder by `.github/workflows/pages.yml`.
-- **All models run offline.** The site only reads precomputed JSON, plus in-browser search with transformers.js.
-- **Optional:** LLM query parsing through a Cloudflare Worker (`worker/`), which falls back to browser search if it fails.
+- **Search runs on AWS Lambda.** `.github/workflows/lambda.yml` builds the container in `deploy/lambda/` and deploys it to AWS Lambda (us-east-2) when the search code changes on `main`. The model files come from a private S3 bucket, never from git.
+- **The website calls it** through the Lambda Function URL set as `API_BASE` in `web/app/config.js`. The first search after an idle period can take about a minute.
+- **The other tabs** still read sample JSON from `web/data/mock/` until real files are exported.
+- **Not built yet:** LLM query parsing and the `/api/ask` question-answering endpoint.
