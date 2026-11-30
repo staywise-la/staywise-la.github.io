@@ -16,7 +16,7 @@ data/
 │       ├── listings.csv.gz          (detailed listings, ~27 MB)
 │       ├── reviews.csv.gz           (full review history, ~200 MB)
 │       ├── calendar.csv.gz          (availability next 365 days, no prices)
-│       └── neighbourhoods.geojson   (269 neighbourhood shapes)
+│       └── neighbourhoods.geojson   (270 neighbourhood shapes)
 ├── interim/             ← cleaned files you create
 └── processed/           ← built by python -m airbnb.clean and python -m airbnb.amenities all
     ├── listings/            (snapshot_date=<date>/part-0.parquet)
@@ -36,28 +36,36 @@ data/
 
 ## Loading
 
-Always load through the shared loader:
+Load the cleaned tables (from `data/processed/`) through the shared loader:
 
 ```python
-from airbnb.load import load_listings, load_reviews, load_calendar, short_stay_with_price
+from airbnb.load import load_processed
 
-listings = load_listings("latest")                     # newest snapshot
-history  = load_listings("all", latest_only=False)     # all snapshots, with a `snapshot` column
-reviews  = load_reviews(since="2024-01-01", english_only=True)
-prices   = short_stay_with_price(listings)              # price-module modelling set
+listings = load_processed("listings")                          # all 4 quarters, with snapshot_date
+latest   = load_processed("listings", snapshots="2026-09-14")  # one quarter
+attrs    = load_processed("listing_attributes")                # 30 amenity attributes
+reviews  = load_processed("reviews")                           # full review history
+calendar = load_processed("calendar", snapshots="2026-09-14")
+
+both = listings.merge(attrs, left_on=["id", "snapshot_date"], right_on=["listing_id", "snapshot_date"])
 ```
+
+The older `load_listings`, `load_reviews` and `load_calendar` read the raw CSVs in `data/raw/` and skip the cleaning. Use them only if you need the raw data.
 
 ## Things to know
 
-- **Reviews:** each snapshot's reviews file holds the full history, so load ONE snapshot (the latest) to avoid duplicates.
-- **Repeated listings:** the same listing appears in several snapshots. Use `latest_only=True` unless you are studying change over time.
+Full details, with numbers, are in [docs/data_processing.md](../docs/data_processing.md).
+
+- **Repeated listings:** the same listing appears in several quarters. Filter on `snapshot_date` unless you are studying change over time.
+- **Reviews:** `reviews.parquet` comes from the latest snapshot, which already holds the full history. Use `comments_clean`.
 - **Price:**
-  - `price` is text; use `price_num` or `log_price`.
-  - It is the quote for one check-in date (mostly mid-September).
-  - For listings that require 30+ nights, it is a monthly rate converted to a nightly price.
-- **Empty columns:** these are completely empty in the Sep 2026 snapshot: `host_since`, `host_response_rate`, `host_acceptance_rate`, `instant_bookable`, `neighborhood_overview`, and the numeric `bathrooms` (use `bathrooms_text` instead).
+  - Use `price_num` (a number), not `price` (text).
+  - It is a per-night value from a quote whose length varies (`price_quote_nights`, often 1, 2 or 30 nights).
+  - The 2025-12-04 quarter has no prices.
+- **Amenities:** use `listing_attributes`. Amenities are self-reported, so `False` means "not listed", not "does not have".
+- **Empty columns:** from 2026-03-16 on, many host columns are completely empty, for example `host_since`, `host_response_rate`, `host_acceptance_rate`, `instant_bookable` and `neighborhood_overview`. The numeric `bathrooms` is empty in 2026-09-14, so use `baths_num` instead.
 - **Estimated columns:** `estimated_occupancy_l365d` and `estimated_revenue_l365d` are Inside Airbnb's estimates from review counts, not real bookings.
-- **Calendar:** `available = f` does not always mean booked; the host may have blocked the date.
+- **Calendar:** `available = False` does not always mean booked; the host may have blocked the date.
 - **Photos:** only one cover photo URL per listing (`picture_url`). If you download photos, keep them in `data/images/` (ignored).
 
 ## Source and credit
