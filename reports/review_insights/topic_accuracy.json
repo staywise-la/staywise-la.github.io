@@ -1,0 +1,56 @@
+{
+ "summary": {
+  "test_sentences": 200,
+  "train_sentences": 990,
+  "labels": "AI-labelled (Claude), not checked by a person",
+  "baseline_accuracy": 0.595,
+  "baseline_ci": [
+   0.525,
+   0.66
+  ],
+  "model_accuracy": 0.715,
+  "model_ci": [
+   0.65,
+   0.775
+  ],
+  "model": "Logistic regression on bge-base sentence embeddings",
+  "C": 10.0
+ },
+ "methods": [
+  {
+   "method": "Keyword rules (baseline)",
+   "accuracy": 0.595,
+   "ci_low": 0.525,
+   "ci_high": 0.66,
+   "macro_f1": 0.5415418645032394
+  },
+  {
+   "method": "K-means clusters (K=20)",
+   "accuracy": 0.525,
+   "ci_low": 0.455,
+   "ci_high": 0.59,
+   "macro_f1": 0.36995859195107317
+  },
+  {
+   "method": "GMM clusters (K=20)",
+   "accuracy": 0.53,
+   "ci_low": 0.45987500000000003,
+   "ci_high": 0.6,
+   "macro_f1": 0.41095688449127105
+  },
+  {
+   "method": "Logistic regression on embeddings",
+   "accuracy": 0.715,
+   "ci_low": 0.65,
+   "ci_high": 0.775,
+   "macro_f1": 0.6103511551800432
+  },
+  {
+   "method": "Linear SVM on embeddings",
+   "accuracy": 0.73,
+   "ci_low": 0.67,
+   "ci_high": 0.785,
+   "macro_f1": 0.655176678285922
+  }
+ ]
+}
