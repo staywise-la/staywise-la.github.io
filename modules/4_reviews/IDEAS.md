@@ -13,10 +13,14 @@ Ideas only, nothing built yet. Written 2026-11-30 against `main` at `827a548`.
 ## Step 0: translate every review to English (required for everything below)
 
 1. **Detect language properly.** Run fastText `lid.176` (or `lingua`) on `comments_clean`. Store `lang` and `lang_conf`. Replace the ASCII rule. Report the language mix (share of reviews per language) on the report page; it is a nice data fact by itself.
-2. **Limit scope to what we show.** Reviews since 2024-01-01, at most the 100 most recent per listing. This keeps translation to a few hundred thousand sentences.
+2. **Translate only non-English reviews, in two passes.** English reviews need no translation, so "translate everything" really means "translate every non-English review". No per-listing cap.
+   - **Pass 1 (needed for the site):** every non-English review since 2024-01-01. This is what topics, drivers and the listing panel use.
+   - **Pass 2 (background, overnight):** non-English reviews before 2024, only for the 2021–2026 trend chart. The site does not wait for it.
+   - **Rough cost (a guess until step 1 gives real counts):** if 10–15% of the 1.89M reviews are non-English at about 4 sentences each, that is roughly 0.8–1.1M sentences in total. NLLB-600M on Apple MPS does very roughly 15–30 sentences a second, so about 8–20 hours for everything, with pass 1 a fraction of that. Write results in chunks of 10k sentences so a stopped run resumes where it left off.
+   - **If that is too slow:** use MarianMT `opus-mt-<lang>-en` (about 3× faster) for the top 5 languages and NLLB only for the rest; or deduplicate identical sentences first ("Great place!" in many languages repeats a lot).
 3. **Split into sentences first, then translate sentences.** Sentence-level translation is more accurate, and the rest of the pipeline works on sentences anyway.
 4. **Translator (pick one):**
-   - **Recommended: NLLB-200 distilled 600M** (or MarianMT `opus-mt-<lang>-en` for the top 5 languages). Runs locally on a Mac with MPS, free, reproducible, and it is a pretrained Transformer used by transfer learning, which is a syllabus topic.
+   - **Chosen (Kevin, 2026-11-30): local NLLB-200 distilled 600M** (or MarianMT `opus-mt-<lang>-en` for the top 5 languages). Runs locally on a Mac with MPS, free, reproducible, and it is a pretrained Transformer used by transfer learning, which is a syllabus topic.
    - Alternative: Claude Haiku through the Batch API. Better on slang and mixed-language reviews, small cost, but adds an API key and a non-reproducible step.
 5. **Quality check:** embed source and translation with LaBSE (a multilingual sentence encoder) and flag pairs with low cosine similarity; hand-check 50 translated sentences across languages and report the pass rate.
 6. **Output:** `data/processed/review_sentences.parquet` with `review_id, listing_id, date, sent_idx, lang, text_orig, text_en, translated (bool), mt_score`. Everything downstream reads `text_en` only, so all results are English.
@@ -100,7 +104,7 @@ Only listings with at least 10 used reviews get an entry, which keeps the file w
 
 ### Order of work
 
-1. Language detection + sentence split + translation → `review_sentences.parquet` (longest compute; start first, run in background).
+1. Language detection (gives real counts and a time estimate), sentence split, then translation pass 1 (2024+) → `review_sentences.parquet`; start pass 2 (pre-2024) overnight.
 2. Keyword baseline + hand labels (while translation runs).
 3. Sentiment, embeddings, K-means/GMM, supervised topic classifier, accuracy table.
 4. Shrinkage + driver regression.
@@ -108,6 +112,6 @@ Only listings with at least 10 used reviews get an entry, which keeps the file w
 
 ## Open questions for Kevin
 
-- Translator: local NLLB (recommended, free, reproducible) or Claude Haiku batch (better quality, needs a key)?
-- Is it OK to cap at 100 recent reviews per listing since 2024, or must every review ever be translated?
+- Decided: translate locally with NLLB.
+- Decided: no per-listing cap; translate all non-English reviews, 2024+ first, older ones in a background pass.
 - The Google Drive folder needed a Google sign-in in my browser, so I worked from the repo's data docs. If the reviews there differ from `data/processed/reviews.parquet` as documented, tell me.
