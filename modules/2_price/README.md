@@ -36,7 +36,7 @@
 - [ ] Random forest and LightGBM
 - [ ] Quantile models + coverage check
 - [ ] Deal flag + next-quarter validation
-- [ ] Export per-listing fair price range to `web/data/prices.json`
+- [ ] Export per-listing fair price range to `web/data/price.json` (shape: see "Data files" in `web/README.md`)
 
 ## Reminders
 
