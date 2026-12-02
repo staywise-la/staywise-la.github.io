@@ -74,6 +74,42 @@ def score(texts: list[str], tag: str, batch: int = 64, save_every: int = 20_000)
               flush=True)
 
 
+def fit_filter(sample):
+    """TF-IDF + logistic regression that imitates the Transformer on the scored sample.
+
+    Returns (vectorizer, classifier, threshold, report). The threshold keeps
+    RECALL_TARGET of the Transformer's negatives on a held-out quarter of the sample.
+    """
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import average_precision_score
+    from sklearn.model_selection import train_test_split
+
+    sc = load_scores()
+    lab = sc[sc["text_en"].isin(set(sample))]
+    y = (lab["p_neg"] >= P_NEG).to_numpy()
+    tr, te = train_test_split(np.arange(len(lab)), test_size=0.25, random_state=C.SEED, stratify=y)
+    vec = TfidfVectorizer(ngram_range=(1, 2), min_df=3, sublinear_tf=True, max_features=300_000)
+    Xtr = vec.fit_transform(lab["text_en"].iloc[tr])
+    Xte = vec.transform(lab["text_en"].iloc[te])
+    clf = LogisticRegression(C=4.0, max_iter=2000, class_weight="balanced").fit(Xtr, y[tr])
+    pte = clf.predict_proba(Xte)[:, 1]
+    thr = float(np.quantile(pte[y[te]], 1 - RECALL_TARGET))      # keeps RECALL_TARGET of held-out negatives
+    report = {
+        "transformer": MODEL, "sample": int(len(lab)), "negative_share_in_sample": float(y.mean()),
+        "filter": "TF-IDF (1-2 grams) + logistic regression", "threshold": thr,
+        "held_out_recall": float((pte[y[te]] >= thr).mean()),
+        "held_out_pass_share": float((pte >= thr).mean()),
+        "held_out_average_precision": float(average_precision_score(y[te], pte)),
+    }
+    return vec, clf, thr, report
+
+
+def sample_texts():
+    done = sorted(C.INTERIM.glob("sentiment_scores_sample_*.parquet"))
+    return pd.concat([pd.read_parquet(f, columns=["text_en"]) for f in done])["text_en"] if done else None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=int, default=120_000)
@@ -97,28 +133,8 @@ def main() -> None:
         score(sample.tolist(), "sample")
 
     # 2. logistic regression imitates the Transformer
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.metrics import average_precision_score
-    from sklearn.model_selection import train_test_split
-
+    vec, clf, thr, report = fit_filter(sample)
     sc = load_scores()
-    lab = sc[sc["text_en"].isin(set(sample))]
-    y = (lab["p_neg"] >= P_NEG).to_numpy()
-    tr, te = train_test_split(np.arange(len(lab)), test_size=0.25, random_state=C.SEED, stratify=y)
-    vec = TfidfVectorizer(ngram_range=(1, 2), min_df=3, sublinear_tf=True, max_features=300_000)
-    Xtr = vec.fit_transform(lab["text_en"].iloc[tr])
-    Xte = vec.transform(lab["text_en"].iloc[te])
-    clf = LogisticRegression(C=4.0, max_iter=2000, class_weight="balanced").fit(Xtr, y[tr])
-    pte = clf.predict_proba(Xte)[:, 1]
-    thr = float(np.quantile(pte[y[te]], 1 - RECALL_TARGET))      # keeps RECALL_TARGET of held-out negatives
-    report = {
-        "transformer": MODEL, "sample": int(len(lab)), "negative_share_in_sample": float(y.mean()),
-        "filter": "TF-IDF (1-2 grams) + logistic regression", "threshold": thr,
-        "held_out_recall": float((pte[y[te]] >= thr).mean()),
-        "held_out_pass_share": float((pte >= thr).mean()),
-        "held_out_average_precision": float(average_precision_score(y[te], pte)),
-    }
     print(json.dumps(report, indent=1), flush=True)
 
     # 3. Transformer on everything the filter lets through
