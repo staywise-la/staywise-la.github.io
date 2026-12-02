@@ -183,5 +183,8 @@ Translated reviews are 8.7% of the data and 9.8% of the reviews with a negative 
 **How do you know shrinkage is not just hiding real problems?**
 On later reviews it predicts better than the raw share for every topic. And the panel still shows the raw count next to the flag.
 
+**Complaints rise every year in your trend chart. Are stays getting worse?**
+We cannot say that. The share of reviews mentioning a complaint goes from 7.3% (2021) to 11.5% (2026), but the data holds only listings that still existed in September 2026. Listings that closed, which may have had more complaints, are missing from the early years, and that alone can create an upward slope. 2026 is also a partial year. The safe statement is "among surviving listings, recent reviews complain more".
+
 **What would you do with another month?**
 Human labels for the test set, multi-label topics, measure sentiment recall on a hand-labelled sample, and match the time window of scores and complaints using review dates across the four quarterly snapshots.

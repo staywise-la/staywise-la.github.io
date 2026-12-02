@@ -30,6 +30,7 @@ Small result tables and the labelled sentences are in `reports/review_insights/`
 - 4.6% of sentences are negative; 6.2% of reviews mention one of the 20 complaint topics.
 - Topic accuracy on 200 held-out sentences: keyword rules 59.5%, K-means clusters 55.0%, logistic regression on embeddings **71.5%** [65.0%, 77.5%].
 - Each sub-score is hit hardest by its own topic (cleanliness by "Cleanliness", check-in by "Check-in and access", and so on). For the overall rating: cleanliness, small space and "not as described" cost the most.
+- Trend: the share of reviews mentioning a complaint topic rises from 7.3% (2021) to 11.5% (2026, to mid-September). Caveat: only listings still alive in September 2026 are in the data.
 - 14,801 listings with 10+ reviews are on the site; 5,835 have at least one recurring complaint; 2,287 are flagged above their area on some topic.
 
 ## How to run

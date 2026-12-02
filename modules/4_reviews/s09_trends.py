@@ -59,18 +59,30 @@ def main() -> None:
     t["untranslated_sentences_left"] = waiting
     t.to_csv(C.OUT / "trends.csv", index=False)
 
+    plot(t)
+
+
+def plot(t: pd.DataFrame) -> None:
     top = t.groupby("topic")["reviews_mentioning"].sum().sort_values(ascending=False).index[:8]
-    fig, ax = plt.subplots(figsize=(8, 4.4), dpi=160)
+    fig, ax = plt.subplots(figsize=(8.4, 4.6), dpi=160)
     colors = plt.cm.tab10(np.linspace(0, 1, 10))
+    ends = []
     for i, tp in enumerate(top):
         d = t[t["topic"] == tp].sort_values("year")
         ax.plot(d["year"], d["share"] * 100, "o-", color=colors[i], lw=1.8, ms=4)
         ax.fill_between(d["year"], d["ci_low"] * 100, d["ci_high"] * 100, color=colors[i], alpha=0.12)
-        ax.annotate(tp, (d["year"].iloc[-1], d["share"].iloc[-1] * 100), xytext=(6, 0),
-                    textcoords="offset points", va="center", fontsize=8.5, color=colors[i])
-    ax.set_xlim(2020.8, 2027.6)
-    ax.set_xticks(sorted(t["year"].unique()))
-    ax.set_xticklabels([f"{y}*" if y == 2026 else str(y) for y in sorted(t["year"].unique())])
+        ends.append([d["share"].iloc[-1] * 100, tp, colors[i], d["year"].iloc[-1]])
+    ends.sort(key=lambda e: e[0])
+    gap = (ax.get_ylim()[1] - ax.get_ylim()[0]) * 0.045          # keep labels from overlapping
+    y_prev = -1e9
+    for y, tp, col, x in ends:
+        y_lab = max(y, y_prev + gap)
+        ax.annotate(tp, (x, y), xytext=(x + 0.12, y_lab), textcoords="data", va="center", fontsize=8.5, color=col)
+        y_prev = y_lab
+    years = sorted(t["year"].unique())
+    ax.set_xlim(years[0] - 0.2, years[-1] + 1.7)
+    ax.set_xticks(years)
+    ax.set_xticklabels([f"{y}*" if y == 2026 else str(y) for y in years])
     ax.set_ylabel("Reviews mentioning the problem (%)")
     ax.set_title("Complaint topics over time (band = 95% interval; * 2026 runs to mid-September)", loc="left", fontsize=11)
     ax.spines[["top", "right"]].set_visible(False)
@@ -80,4 +92,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if "--plot-only" in sys.argv:
+        plot(pd.read_csv(C.OUT / "trends.csv"))
+    else:
+        main()
