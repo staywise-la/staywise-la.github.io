@@ -1,0 +1,11 @@
+method,accuracy,ci_low,ci_high,macro_f1
+Always 'Other' (most common class),0.225,0.17,0.285,0.01749271137026239
+Keyword rules (baseline),0.595,0.525,0.66,0.5415418645032394
+Naive Bayes on words (TF-IDF),0.48,0.41,0.55,0.3530300900636131
+Logistic regression on words (TF-IDF),0.54,0.47,0.61,0.41691446624322215
+kNN on embeddings,0.745,0.685,0.805,0.6354817700195852
+Random forest on embeddings,0.56,0.49,0.625,0.4274522024215276
+"SVM, RBF kernel, on embeddings",0.745,0.685,0.805,0.6485103628179651
+"SVM, linear, on embeddings",0.73,0.67,0.79,0.655176678285922
+Logistic regression on embeddings (site model),0.715,0.65,0.78,0.6103511551800432
+Logistic regression on MiniLM embeddings,0.665,0.6,0.725,0.5531815596343245

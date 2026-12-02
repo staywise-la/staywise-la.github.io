@@ -1,0 +1,2 @@
+difference,ci_low,ci_high,model_right_keywords_wrong,keywords_right_model_wrong,mcnemar_exact_p
+0.12,0.04,0.195,45,21,0.004272405031651674

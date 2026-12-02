@@ -1,0 +1,3 @@
+needs_mt,ASCII rule: English,ASCII rule: not English
+fastText: English,1754674,13370
+fastText: not English,63550,58184

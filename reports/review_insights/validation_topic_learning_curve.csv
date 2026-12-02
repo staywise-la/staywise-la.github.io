@@ -1,0 +1,6 @@
+train_sentences,kind,accuracy
+100,random,0.49799999999999994
+200,random,0.593
+400,random,0.652
+600,random,0.661
+990,random 600 + 390 aimed at rare topics,0.71

@@ -4,7 +4,7 @@
 
 **Owner:** Kevin
 
-The plan and the options we did not build are in [IDEAS.md](IDEAS.md). Results are on the report page (`web/report/#reviews`) and in the Reviews tab of the app.
+The plan and the options we did not build are in [IDEAS.md](IDEAS.md). Why each model was chosen, whether it helped, and likely Q&A are in [MODEL_RATIONALE.md](MODEL_RATIONALE.md). Results are on the report page (`web/report/#reviews`) and in the Reviews tab of the app.
 
 ## What is built
 
@@ -19,6 +19,8 @@ The plan and the options we did not build are in [IDEAS.md](IDEAS.md). Results a
 | C, B | `s06_rates_drivers.py` | beta-binomial shrinkage; Lasso with bootstrap intervals | listing and area rates, `drivers.csv` |
 | export | `s07_export.py` | | `web/data/reviews.json` |
 | figures | `s08_figures.py` | | `reports/figures/reviews_*.png` |
+| trends | `s09_trends.py` | same models on reviews since 2021 | `reports/figures/reviews_trends.png` |
+| checks | `s10_validation.py` | each model against simpler and stronger alternatives | `reports/review_insights/validation_*.csv` |
 
 Small result tables and the labelled sentences are in `reports/review_insights/`.
 
