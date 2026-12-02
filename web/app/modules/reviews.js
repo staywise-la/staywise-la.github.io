@@ -2,7 +2,7 @@
 // Reads reviews.json, built by modules/4_reviews/s07_export.py:
 //   { "meta":      { n_reviews, n_translated_reviews, n_listings, since, labels_note, ... },
 //     "listings":  { "<listing_id>": { n_reviews_used, n_translated,
-//                      cons: [{ topic, share, share_raw, above_area, example,
+//                      cons: [{ topic, n_mentions, share, share_raw, above_area, example,
 //                               example_lang?, example_orig? }] } },
 //     "areas":     { "<neighbourhood>": { "<topic>": share, ... } },
 //     "area_n":    { "<neighbourhood>": n_reviews },
@@ -47,8 +47,9 @@ const STYLE = `<style>
   .rv-card h2 { font-size: 20px; margin-bottom: 4px; }
   .rv-card > p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; max-width: 720px; }
   .rv-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end; }
-  .rv-head label { font-size: 14px; color: var(--ink-soft); }
-  .rv-head select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; max-width: 100%; }
+  .rv-head > * { min-width: 0; max-width: 100%; }
+  .rv-head label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-soft); }
+  .rv-head select { flex: 1; min-width: 0; max-width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
   .rv-row { display: grid; grid-template-columns: 170px 1fr 150px; gap: 10px; align-items: center; font-size: 14px; padding: 4px 0; }
   .rv-row .val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rv-track { position: relative; height: 14px; background: var(--bg-alt); border-radius: 7px; }
@@ -201,15 +202,19 @@ export default {
     if (!r.cons?.length) return `<p class="muted">No recurring complaints found.</p>
       <p class="muted" style="margin-top:8px;font-size:13px">${based}</p>`;
     return `<ul>${r.cons.map((c) => {
-      const share = c.share < 0.01 ? "under 1%" : `about ${Math.round(c.share * 100)}%`;
+      const count = c.n_mentions
+        ? `${num(c.n_mentions)} of ${num(r.n_reviews_used)} reviews`
+        : `${Math.round(c.share * 100)}% of reviews`;
+      const badge = c.above_area
+        ? ` <span style="font-size:12px;font-weight:600;color:var(--warm);border:1px solid var(--warm);border-radius:999px;padding:1px 8px;white-space:nowrap">Above typical for ${esc(l.neighbourhood || "its area")}</span>`
+        : "";
       const tag = c.example_lang
         ? ` <span class="muted" style="font-size:13px">Translated from ${esc(c.example_lang)}.</span>
            <details style="font-size:13px"><summary class="muted" style="cursor:pointer">Show original</summary>${esc(c.example_orig || "")}</details>`
         : "";
-      return `<li style="margin-bottom:8px"><b>${esc(c.topic)}</b> (${share} of reviews)${
-        c.above_area ? ` <span style="font-size:12px;font-weight:600;color:var(--warm);border:1px solid var(--warm);border-radius:999px;padding:1px 8px;white-space:nowrap">Above typical for ${esc(l.neighbourhood || "its area")}</span>` : ""
-      }${c.example ? `: “${esc(c.example)}”` : ""}${tag}</li>`;
+      return `<li style="margin-bottom:10px"><b>${esc(c.topic)}</b> <span class="muted">· ${count}</span>${badge}${
+        c.example ? `<br>“${esc(c.example)}”` : ""}${tag}</li>`;
     }).join("")}</ul>
-      <p class="muted" style="margin-top:8px;font-size:13px">${based}${isReal ? " Shares are estimates that lean toward the area average when a listing has few reviews." : ""}</p>`;
+      <p class="muted" style="margin-top:8px;font-size:13px">${based}${isReal ? " A complaint is listed when at least 2 reviews mention it. “Above typical” compares the listing with its area after allowing for how few reviews it has." : ""}</p>`;
   },
 };

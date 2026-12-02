@@ -55,7 +55,8 @@ def main() -> None:
         if len(entry) >= MAX_CONS or (r.listing_id, r.topic) not in ex.index:
             continue
         e = ex.loc[(r.listing_id, r.topic)]
-        c = {"topic": r.topic, "share": round(float(r.share), 4), "share_raw": round(float(r.share_raw), 4),
+        c = {"topic": r.topic, "n_mentions": int(r.y), "share": round(float(r.share), 4),
+             "share_raw": round(float(r.share_raw), 4),
              "above_area": bool(r.above_area), "example": e["text_en"]}
         if e["translated"]:
             c["example_lang"] = C.LANG_NAME.get(e["lang"], e["lang"])

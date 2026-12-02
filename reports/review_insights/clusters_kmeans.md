@@ -1,379 +1,455 @@
-## cluster 15: 502 sentences (7.6%)
+## cluster 13: 8,956 sentences (6.4%)
 
-**words:** justice, pictures, worth, price, don, listing, photos, disappointed, review, stars, just, book, reviews, view
+**words:** house, property, apartment, room, home, building, amenities, walls, living, rooms, bedrooms, maintenance, bedroom, furniture
 
-- Ridiculous.
-- Are you kidding me?
-- Unfortunately.
-- No credibility!
-- I found this very aggresive.
-- What a mistake.
-- I’m sorry but being honest
-- sickening
-- this is a just one bad thing.
-- This is just nitpicking though.
-- Very concerning.
-- Which is insane to me.
-- So confused !
-- Not my fault!
+- This house, with some TLC could be a real gem, but it felt neglected and unwelcoming.
+- Though Sam's place is fairly located,(that's the only plus point), the rooms looks dingy bcos of poor lighting, and the table lamps provided were not working, the bedroom is very congested, the floor in the rooms were very dirty, the sofa isn't clean and is smelly, the property is overpriced and I wouldn't recommend the place to my family and friends
+- My room lacked the amenities I've come to expect from BnBs ..
+- Some things to be aware of - the condo is in an older building so a lot of amenities were broken, or broke while I was there.
+- Unfortunately, the house was not always designed for 15 people.
+- However, there were some maintenance concerns: loose/uneven flooring, inadequate seating in the living room, overly firm pillows, supplies left in front of door and entry way, and the building is actually a converted garage.
+- 2 drawbacks that must challenge Nathan are an ancient building, that, though it has been spruced up nicely with great lighting, wi-fi, state of the art washer and dryer, good flooring and floor coverings, is still kind of slowly falling apart — and a Santa Monica neighborhood that isn’t quite as desirable to navigate due to a steady stream of unhoused folks who are quite clearly suffering from
+- Living room overlooked wall of next apartment building - not ideal.
+- - All the apartment its build with low quality materials, making this place not private and confortable.
+- There is construction right next door that wasn't ideal but Mimi was more than accommodating.
+- Naibe’s place was a bit difficult to locate, and the home felt more like someone’s personal space than a dedicated vacation rental—it was cluttered and lacked the usual feel of a getaway.
+- I underestimated the importance of this amenity in a 3 story home and that's my bad.
+- Nothing against the condo itself, it was as advertised but it wasn’t quite enough space for our family of 5 with our youngest being 7 months old.
+- * The advertised outdoor space is just the backyard of the main house and it feels awkwardly intrusive to use it.
 
-## cluster 0: 489 sentences (7.4%)
+## cluster 5: 8,695 sentences (6.2%)
 
-**words:** house, property, room, furniture, apartment, rooms, photos, walls, listing, maintained, space, home, amenities, bedroom
+**words:** experience, felt, uncomfortable, feel, didn, disappointing, disappointed, felt like, things, wasn, communication, bad, horrible, unsafe
 
-- The front house that we walked past is sketchy, looking like a frat house with no window shades.
-- ⭐️Large closets Cons- 😕Location (Area seemed sketchy at first, once inside, house was nice and didn’t “fit” neighborhood.
-- Views from the apt were not ideal- staring at another building from both bedrooms.
-- The best way to describe it “landlord special”, you can see right away that nobody takes care of the place, everything is 40 years old, not neatly repainted multiple times, caulked everywhere and everything.
-- they oversold the room that was advertised in this listing so that downgraded the experience completely
-- Misleading Listing & Poor Building Conditions We (2 couples) stayed at this apartment in West Hollywood, and unfortunately, our experience fell far short of expectations.
-- - While the apartment does appear to have been recently renovated, some things were a bit slapdash.
-- My family and I were in town for my father’s funeral, and instead of providing a comfortable place to stay during a difficult time, this property added unnecessary stress.
-- Raz's apartment is fine, but not worth the price we paid.
-- The cvs got robbed every time we were in it, which is kiddy corner but the apartment building.
-- It is a townhouse so we understand, but not an ideal situation.
-- Despite the house being a nice space, I would not recommend this listing.
-- This whole place is a lie, the bricks are cheap wallpaper, the coffee table was broken and propped up to appear fine.
-- The interiors could use some updating, we were underwhelmed by the quality of the amenities in the kitchen and bathroom.
-
-## cluster 10: 468 sentences (7.1%)
-
-**words:** dirty, clean, floors, stains, cleaned, cleaning, dusty, cleanliness, floor, dust, trash, stained, walls, hair
-
-- furniture was filthy as well as carpet.
-- The den floor was quite dirty.
-- I really do believe in cleanliness, though, so that was definitely a downer.
-- However, upon my arrival, I was shocked to find everything extremely dirty, with mold in every corner.
-- We did book last minute so we did encounter dirty floors and washcloths.
-- Cleanliness could be improved as the floor and carpet surrounding the glass table was dirty.
-- There were some hairs on the pillow so we didn’t feel the place was super clean.
-- The rug in the main area was so stained, it looked like it had never been cleaned.
-- But there were quite some places that were very dusty including the handle on windows, and there needs vacumming also under the bed.
-- The patio furniture were dirty too.
-- The only comment I have is about the bathroom - there were some hairs left behind and it wasn’t completely clean.
-- The outside table was completely filthy and unusable.
-- Although I was assured that the place was cleaned prior to our arrival, it was very dust and dirty.
-- The floors were clearly not cleaned, and there appeared to be dog poop/staining on a baseboard in the front room.
-
-## cluster 5: 441 sentences (6.7%)
-
-**words:** experience, felt, uncomfortable, feel, unsafe, night, felt like, didn feel, situation, like, did feel, unsettling, didn, sleep
-
-- I was cranky.
-- I could’ve cried.
+- This was far from it.
+- Ernesto had a really nice place but he was on-site more than expected and it gave me and my family an uneasy feeling.
+- Just an incident that happened in the room during my stay where we had to call 911 qur ruined my experience a little bit, if it wasn't for that 10/10.
+- I was shocked, literally, to day the least.
+- Do that really sucked.
+- An unfortunate experience.
+- (That was a bit hard for my comfort).
+- This was unreal to me.
 - This was a nightmare situation.
-- That episode made me fell unsafe.
-- Although that’s not the end of the world, a heads up would have been more appropriate than me just walking in to someone.
-- To say I was shocked is an understatement.
-- I was frightened and unaware of what was happening or why.
-- Hard to imagine a better experience.
-- و لو كنت بتتكلم عربى هشرحلكم بالتفصيل اللى حصل معايا تحت Worst experience whyy !!
-- Didn’t feel privet at all .
-- This all felt very intrusive.
-- Felt like I was in a treehouse.
-- But now was doubley annoyed.
-- Freaked me out the first night.
+- That part was honestly shocking to me.
+- I was cranky.
+- I didn’t love that.
+- This was very inconvenient.
+- Even with a heads about it, it was just a pain to do.
 
-## cluster 1: 432 sentences (6.6%)
+## cluster 18: 8,301 sentences (5.9%)
 
-**words:** place, location, area, neighborhood, la, recommend, homeless, best, beach, people, great, safe, isn, recommend place
+**words:** recommend, don, book, review, stars, bad, reviews, just, say, star, think, listing, negative, sorry
 
-- The place needs a lot of TLC.
-- I don’t recommend this location for those with children.
-- West Hollywood is a convenient neighborhood due to its proximity to tourist spots, but the area itself isn't very pleasant.
-- This place as has it all.
-- However, I wouldn’t recommend this part of LA to families.
-- This place is all of that.
-- The place is more like a hostel than a bnb.
-- I wouldn’t recommend this place
-- The place needed some TLC and our neighbors who also rented where peculiar but overall I'm sure there are worse places to stay.
-- Absolutely not a bad thing to say about this place.
-- Area around building is not exciting for tourists but is convenient for Hollywood & walk of fame.
-- I have stayed at another of Aubrey’s places and it was fine but this location was pretty bad.
-- There basically is nothing worth seeing in that area unless you walk 2 miles.
-- I dislike the small garages at other Abnb’s .
+- So silly.
+- What a joke.
+- Silly me!
+- are you serious???
+- Unfortunately …..
+- Too bad
+- Not this time.
+- How stupid.
+- Ridiculous.
+- not damn...
+- This is bullshit.
+- Are you kidding me?!!!
+- Just confusing!
+- Not sure if there's a better way to explain that.
 
-## cluster 13: 417 sentences (6.3%)
+## cluster 19: 7,851 sentences (5.6%)
 
-**words:** check, told, checkout, refund, respond, asked, sent, day, booked, response, hour, requested, early, owner
+**words:** place, location, neighborhood, area, la, recommend, homeless, safe, recommend place, people, walk, beach, best, homeless people
+
+- I don't think there's a better location in the South Bay area.
+- DTLA is a bit of a lackluster neighborhood to stay in.
+- As advertised, this location could really not be better for it's proximity to Santa Monica Beach and pier.
+- This may be obvious to others due to its location in Topanga Hills but we didn’t know anything about the area (coming from the UK) so it was as a little inconvenient for us as we only had a two night stay here.
+- Now the area isn't that appealing being that it's right off PCH in the heart of Long beach..
+- Just a reminder, if you are not used to big cities or unhoused people, DTLA in general is not for you, but we knew what to expect.
+- this location is kinda sketchy.
+- If you’re not ok with “city life” then the location is not for you I’m not going to elaborate.
+- Let's just say this is not a place for everyone - a 120 yrs old wooden cabin in the middle of Topanga Canyon.
+- That being said, it does not seem like the best part of town.
+- The location is a bit of a worrying part, like there's a cabin near the house, and when you get home late at night, there's some bad guys around, but it's less than 10 minutes away by car to Japanese supermarkets like Tokyo Central or Nijiya.
+- - The surrounding area is a little rough but I did not go for that area we went to Santa Monica and The Observatory.
+- The immediate surroundings are not great by foot, but in L.A.
+- do not go south of this area, it's a bit sketchy.
+
+## cluster 4: 7,690 sentences (5.5%)
+
+**words:** check, refund, address, response, late, asked, instructions, time, hours, booking, day, booked, received, told
 
 - I messaged Robert on my phone during my check out day but he didn’t even respond to what procedure I should do.
+- Couldn’t get in contact with him until the day before checkout.
+- Couldn’t take a work call because of this.
+- I never got a call after that to inform me what the decision was from the manager.
+- At first on check in he couldn’t find my reservation, but then he did, after a few minutes and said he had upgraded me -that was a lie and there was no need for that.
+- Ed and Terry were not home when we arrived and had a glitch with the August app (it was our issue).
 - Denied 30 minute late checkout.
-- We messaged Keith and he stated he would fix it the next day, but he never came.
-- Manager Sun claimed he sent two emails, but I never received them.
-- So they sent us on the street with a baby of nine months old, cause for the next check in I have to wait until 4:00 pm.
-- I checked in late and asked for a late checkout or discount , I understood she couldn’t do it .
-- I complained to Andy yet he never resolved.
-- This was misleading and caused me some inconvenience.
-- She didn't realize we reserved the bnb on 1/11/25 and not 1/12/25 through 1/16/25. She seemed very confused when I finally reached her.
-- During my two-month stay, there were no check-ins on his end, and some of my questions went unanswered, which took away from the experience.
-- After several messages back and forth, management called SoCalGas to check out the problem—but they wanted me to stay at the unit during the gas company's 4-hour service window because "nobody from management was available.
-- I messaged Tiffany immediately and she alerted her maintenance man but I never received any follow up on this matter.
-- They said they would talk to the owner and get back to us, but they did not get back to us about this.
-- american express gold card is going to refund all this bullshit.
+- Also I made an error during checkout and Linda graciously resolved with utmost attention.
+- I messaged Greg about this on the second day and didn’t get a response for over 12 hours later which at that time we had already checked out.
+- Within an hour after booking Coco's place, she contacted me and indicated there was a power loss, which did cause us to look elsewhere.
+- I flagged this with a staff member over the phone on our first night yet nothing was done about it over the next 5 days.
+- We informed Charie that due to the poor responses we would leave a day early and requested 1 day's refund.
+- We messaged Sydney about it the day before check in (because my sister new about this rule) and he did not respond.
+- Also, sent someone out to no avail.
 
-## cluster 11: 407 sentences (6.2%)
+## cluster 11: 7,202 sentences (5.1%)
 
-**words:** shower, bathroom, water, tub, pressure, toilet, water pressure, hot, bathrooms, curtain, cold, hot tub, broken, bathtub
+**words:** stay, leave, staying, sad, stayed, sad leave, want, longer, want leave, hotel, unfortunately, wouldn, regret, recommend
 
-- We did however notice slow drains in the bath and some broken/ poorly fitted electrical covers.
-- The showerhead in the bathroom was a bit clogged with limescale, resulting in a weak water flow.
-- In my second room, the shower didn’t drain, my daughter slipped on the water, and staff showed no concern.
-- The master shower had very low pressure and the sink was clogged.
-- Tub stopper didn’t work so the kids had to shower instead of bathe (not the end of the world).
-- The shower stall was too small.
-- Bath tab was not presentable, shower nozzle was leaking.
-- The bathroom is a little rusty and the pressure of the shower was too high.
-- And the restroom shower head was green from mildew and build up ..
-- The property itself had several issues: cabinets would fall when opened, the main shower did not work properly, and the second bathroom would clog and fill with water during showers.
-- Also the shower is very small (my wife couldn’t fit with a bathroom chair and a boot for the leg) and it dripped all the time.
-- There was clear water damage in the bathrooms on the walls near the shower, the toilets did not flush even the smallest amount of toilet paper therefore we had to use the facilites at the venue for the event we were in town for.
-- Plumbing issues that’s caused flooding and didn’t get any help on it so I had to just lay towels down and direct guest to the master bathroom which also had a flooding shower with lots of hair in it that was not mine!
-- I couldn't even use restroom because the water kept overflowing, the dirty toilet water would overflow also on the bathtub.
-
-## cluster 8: 345 sentences (5.2%)
-
-**words:** stay, leave, stayed, hotel, staying, longer, want, unfortunately, booked, night, time, disappointing, overall, nights
-
-- I don’t even know where to begin, this was the worst stay I’ve ever had.
-- and this is saying a lot since i was sick and miserable for my stay.
+- I didn’t want to leave this oasis at the end of my stay.
+- I’m gonna guess that this was a fluke, but my stay wasn’t great.
+- Hygine is top priority in a stay so i didn’t enjoy that.
+- All of this made the stay less than pleasant.
+- This stay was a disaster and a reminder to just stick to hotels.
+- I was not gonna be able to stay there for the 10 days that I had planned.
+- Not an enjoyable stay, and we left a day earlier than planned.
+- Our family of 7 stayed for a week and we didn’t want to leave.
+- If someone hadn’t beaten us to extending our stay, we would have been on cloud nine!
 - We stayed for 13 days and so sad to leave.
-- Stayed for 2+ weeks and didn’t want to leave.
-- Seeing how this pretty much ruined most of our stay we didn't have a great staycation we had hoped.
-- The accomodation was a downgrade to our lifestyle.
-- This completely ruined our stay.
-- I stayed for 10 days and didn’t want to leave.
-- Unfortunately we were only here for one night which is an extra shame as it's such a great stay.
-- This stay was a nightmare.
-- My only regret about my stay was that I couldnt stay longer.
-- I thought about abandoning my family and just staying.
-- I was really dissapointed with my stay.
-- It’s a shame because my family stayed here and recommended him to me highly.
+- I spent six weeks here and didn’t want to leave.
+- This was my longest stay thus far .....
+- I want to thank Betty, sucks that we had to cut our stay short for medical reasons out of our control.
+- At that point, we no longer felt comfortable staying there and ultimately left after three nights, finding another place to stay for the remainder of our trip.
 
-## cluster 17: 341 sentences (5.2%)
+## cluster 15: 7,162 sentences (5.1%)
 
-**words:** parking, street, car, park, difficult, street parking, driveway, spot, parking difficult, garage, narrow, parked, parking spot, tricky
+**words:** shower, bathroom, water, toilet, pressure, sink, bathrooms, water pressure, drain, shower head, head, showers, tub, bathtub
 
-- Street parking is a bit tricky, had to park a couple blocks away.
-- The parking situation is dreadful and so bad I would not even attempt at pulling your car into the carport.
+- The sinks were so clogged with hair that the shower overflowed.
+- The shower in teh master bedroom bathroom was unusable, as tegre was a huge leak in the hose.
+- Just a few things: 1. One of the tubs took forever to drain so we decided not to use that bathroom.
+- A few smaller issues: one bathroom didn't have a bath mat, and access was more involved than expected.
+- The bathroom was dirty and the shower had not been cleaned in years to the point only three or four of the holes on the shower head worked.
+- The middle room’s shower was broken, and the master shower had drainage issues.
+- Bathrooms are always super wet everywhere to the point I couldn’t even change.
+- The shower pressure is not great and when we arrived there was still stains inside the toilet that we cleaned ourselves.
+- The bathrooms plumbing was not great with water leaking around it.
+- The bathroom could use a little love (looked like water damage along the baseboards, loud pipes when the sink faucet was turned on) and there was lukewarm water only.
+- just the bathroom mirror, the sink was slow draining, when we got in,i just asked for drano, didn’t get it.
+- One of the bathroom was a bit hard to deal with since the shower never worked.
+- Also, the bathroom didn’t seem to vent out well after a hot shower and makes me wonder about possible things that could occur in the long run.
+- Lots of hair found in the room and the shower wouldn’t drain very well.
+
+## cluster 20: 7,042 sentences (5.0%)
+
+**words:** parking, street, park, car, street parking, driveway, difficult, spot, garage, parking spot, tight, parking situation, cars, parked
+
+- Parking was a hassle too, especially since we don’t live in LA and aren’t used to the parking around here for buildings.
+- Parking could be a hassle in the SoCal area but not with this Bnb!
 - The parking was the only issue as it is very small and cars are parked so it’s hard to reverse parking.
-- Parking was also tricky and we often had to leave the car further down the street.
-- Just the parking can get a little tricky.
-- Pro: Extremely difficult to find street parking.
-- Parking was a bit of a pain due to being in a separate building.
-- two things to note: the private parking spot is very difficult to get into and out of, especially if you have a SUV.
-- Street parking was easily available but given we landed on a very rainy night, getting in and out was a bit of a pain.
-- Street parking was a pain 2 of the 4 nights, but we found a place to park a couple of blocks away.
-- Parking is nightmare if you have a car do not come to this Neighbourhood.
-- Double-parking on both sides of the street also made access very difficult.
-- Parking is a major inconvenience!!!
-- Yes, parking is hard to find and pricey.
+- Street parking is a bit tricky, had to park a couple blocks away.
+- That sounds awkward but understand: parking is not easy in Beverly Hills.
+- Parking is difficult in DTLA.
+- Since I drove, the parking options weren't the best situation.
+- Parking is definitely a challenge..
+- the only qualm I have is the parking situation.
+- Also parking is extremely limited on the street, some Antoinette made clear from the get go.
+- Parking can be tricky, and is beyond Crystal's control.
+- Here’s my caveat: the parking situation sucks.
+- The parking situation is dreadful and so bad I would not even attempt at pulling your car into the carport.
+- The description was correct that a Ford expedition wouldn’t fit in the garage which was fine but all the visitor parking fills up very quickly especially late afternoon so there is no where to park except the street.
 
-## cluster 9: 306 sentences (4.7%)
+## cluster 12: 6,595 sentences (4.7%)
 
-**words:** bed, beds, mattress, comfortable, uncomfortable, sleep, pillows, couch, sofa, hard, mattresses, sheets, bedding, sleeping
+**words:** noise, loud, noisy, night, hear, neighbors, sleep, upstairs, sound, quiet, morning, walls, music, neighbor
 
-- Beds were not comfortable and the spare blow up bed had a hole in it.
-- One thing I’d note though, two of the beds are what seems like box springs with a thin mattress pad & the bed in the master bedroom was not comfortable.
-- Secondly, the bed was also very uncomfortable and shook every time we moved, not great for people who may have any back problems or light sleepers.
-- 😞 In addition, the beds were very hard which were uncomfortable.
-- The bed was not comfortable for us and we couldn’t use the heavy blanket as it didn’t feel clean.
-- First, I think the beds and pillows were not the best quality to sleep on.
-- Unfortunately, the bed and pillows were not comfortable for us.
-- One of the home ‘s beds was low to the floor and had an uncomfortable mattress.
-- Additionally, the beds were not very comfortable, which impacted our rest.
-- The negatives: The beds were hard and uncomfortable.
-- The second bed is a not very glamorous fold out couch and was not set up with bedding etc on our arrival.
-- Mattresses could have been nicer.
-- Pillows were bad - very flat and cheap which made sleeping an issue.
-- I’m never one to complain about beds but these were really uncomfortable.
-
-## cluster 19: 289 sentences (4.4%)
-
-**words:** noise, loud, noisy, night, neighbors, hear, sleep, morning, door, upstairs, quiet, downside, sensitive, barking
-
-- Although my wife wanted me to call Andy to complain, I failed to see the point unless he moved us to another property, which I saw unlikely once I saw a "white noise generator" in the master bedroom upstairs.
+- Sadly, I had some very noisy neighbours in the room next door in the BnB.
+- I found that block a bit noisier than expected- there was a note about an elderly neighbor and to keep it quiet but in reality you are surrounded by apartment complexes- one of them had a pretty loud evening that bothered me but most nights were quiet enough.
 - The construction next door was pretty noisy on weekdays and woke one of our guests facing that side of the house.
-- However, the noise from upstairs was much more extreme than we expected based on their description, and often fell outside of the stated “quiet hours”.
+- And yes, the 10 fwy can get a bit noisy, but nothing that jolted me out of bed.
+- Only negative part of the stay was the neighbours blaring music so loud it shook the walls of the house from 10:00-2:00 am.
+- Some noise at night with the elevator and some neighbors, but nothing that I would fault the owners for.
+- The noise level was kinda bad with neighbors blasting music late at night but it may have been because of the holiday season.
+- could hear people in next unit and children crying and excessive construction noise the entire 3 days I rented this place, not ideal for a romantic weekend getaway with my girlfriend at all.
+- Although my wife wanted me to call Andy to complain, I failed to see the point unless he moved us to another property, which I saw unlikely once I saw a "white noise generator" in the master bedroom upstairs.
+- Our only complaint was that we could hear someone snoring upstairs really loud for this week.
+- The noise of the chicha next door with music in the background every day from 9pm is unbearable.
 - I could also hear the people in the unit next door arguing loudly at 5am.
-- However, the bar on the terrace was exceptionally loud therefore we had a disturbed sleep.
-- One annoyance is the upstairs neighbors could be loud with stomping and natural noise of having upstairs neighbors(there are a few dogs too), this isn’t a reflection of the bnb or anything IMO, as it’s not it their control, but it was annoying for me personally when trying to fall asleep.
-- The only thing I can say is that the walls are a little thin and it was a little noisy while trying to sleep since it is an apartment building and there are other residents.
-- Unfortunately our neighbors were a bit loud in the morning but that does not reflect on the room at all.
-- One other minor criticism I’ve seen others mention is that because this room faces the back of the building, you will hear the garbage trucks around 7-8am each morning.
-- neighborhood is a bit noisy, literally heard fireworks right as we arrived and loud dogs next door.
-- In addition, there was ongoing construction directly across from the villa, with noise starting early every morning, which significantly affected our ability to relax.
-- There are ongoing constructions and major renovations in and nearby buildings so it was very noisy during our stay.
-- I heard construction noise all day from inside my unit.
-- Only complaint is that one bedroom was behind redecorated(loudly) past 8pm in the evening
+- There was frequent noise from neighbours, and construction work next door on most weekday mornings from 7am, including heavy machinery, which was quite disruptive.
+- Unhoused people screaming, horns, just city noise.
 
-## cluster 3: 287 sentences (4.4%)
+## cluster 6: 6,370 sentences (4.5%)
 
-**words:** host, hosts, responsive, guests, communication, fault, response, check, rude, host did, respond, host responsive, refund, communication host
+**words:** clean, dirty, cleaning, cleaned, cleanliness, trash, place, kitchen, cleaner, wasn clean, dishes, wasn, filthy, arrived
 
+- Unfortunately there were some dirty spots in the kitchen but Yodi offered to bring a cleaning service in.
+- First off, the cleanliness really fell short.
+- Doesn’t even feel like the owner did any deep cleaning to the room whatsoever.
+- The entire place was filthy, looking like it hadn't been cleaned in months.
+- This place definitely could’ve been cleaned better for sure.
+- Sadly, cleanliness fell short.
+- The place wasn’t as clean as i hoped but im also kind of a clean freak and we were also left with a dust pan but no broom.
+- It was mostly as expected besides the place generally not being very clean.
+- Upon arrival, the cleanliness was not satisfactory (leftover hash browns in the oven, dirty drains, visible crumbs underneath cabinets.
+- However, the shared areas (kitchen, bathroom, refrigerator) were not clean.
+- Davids place was not clean when we arrived.
+- I don't think anyone has cleaned under there.
+- If thought the place could’ve just been cleaned a little better.
+- overall place was not the cleanest, found some trash around door / under bath mats.
+
+## cluster 1: 6,282 sentences (4.5%)
+
+**words:** dirty, stains, floors, floor, stained, dusty, hair, furniture, sheets, dust, walls, bed, carpet, couch
+
+- There were stains EVERYWHERE, the rug, walls, bed frame.
+- Floors and pillows were dirty .
+- The rugs in the room needed to be cleaned better as it was stained.
+- The pillows on the patio furniture were very dirty, and the iron was not operable when we retrieved it from the closet.
+- furniture was filthy as well as carpet.
+- The entry mat was dirty, old slippers were left by the door, and the walls, couch, carpets need a deep cleaning.
+- The rugs and mat were also dirty and tacky.
+- Rug was filthy, burn marks on cover, HEAVY mold smell.
+- Floors and carpets appeared worn out and corners / under bed space looked dusty and unclean.
+- The floor was also very dirty with trash under the living room ottoman.
+- Walls and baseboards were dirty, cobwebs were behind the fridge and near high ceilings, and mirrors, especially in the primary bedroom, had stains.
+- Fourth floor carpet was very dirty and some loose ones were badly washed.
+- When I extracted them from the exterior room closet, the high chair was dirty.
+- There was long black hair on the towels, bed sheets, and floor, and some dust on the tables and plants.
+
+## cluster 0: 6,127 sentences (4.4%)
+
+**words:** bed, uncomfortable, beds, comfortable, mattress, sleep, couch, pillows, sofa, hard, sleeping, soft, mattresses, sofa bed
+
+- Futon in bedroom not as comfortable as a bed.
+- Usually a bed feels flimsy weak and no support BUT Chateau TNT has changed the game.
+- I’m not picky at all when it comes to beds and can pretty much sleep anywhere so this bed was considerably uncomfortable.
+- But since we couldn't all fit on the bed my husband had to sleep on the futon couch which was not very comfortable.
+- While the master bedroom’s bed was very nice, the two sofa beds were rather uncomfortable.
+- We have a queen bed at home and this wasn’t the right size.
+- One of the beds was a little too soft for my back.
+- * the beds were extremely uncomfortable, tried both.
+- The trundle bed probably would’ve been uncomfortable for adults though.
+- Mattress insanely uncomfortable even after topper was provided, slept on couch most nights.
+- My only word of warning is that the trundle beds are not quite what was pictured - while still decently comfortable, it was a bit flimsy, and we opted to use the sofa bed instead, which made it harder to relax indoors.
+- Bunk bed was creaky and low clearance - not comfortable.
+- The only comment we had was that the extra foldout bed was uncomfortable.
+- One of the beds was missing a support slats which made sleeping on an angle a bit uncomfortable !
+
+## cluster 21: 5,795 sentences (4.1%)
+
+**words:** host, hosts, responsive, fault, response, respond, communication, guests, host did, guest, host responsive, communication host, unresponsive, host didn
+
+- The co host was pretty unkind to us so I had to report the situation to b&b .
 - Have not had a host that was this unwilling to even consider a resolution.
+- Host was pretty avoidant whenever I brought this up and never rectified the situation.
+- The host responded professionally, but disregarded and downplayed our inconvenience.
+- The co-host was polite and friendly but appeared to be out of the loop and unable to provide clear answers.
+- One thing I shouldn’t be asking the host for things that they said they should’ve had and they didn’t have .
+- Didn't meet host, so can't comment.
+- i the host really didn’t do anything or offer anything about this.
+- The host wasn’t as communicative especially at the beginning when we first purchased the bnb.
+- The host repeatedly dodged my requests.
+- The host lied, casually messaging "Fixed.
+- Again no fault of host.
 - To be clear, I do not blame the host for this.
-- This made communication awkward and the hosting 'remote.
-- Obviously this is not the hosts fault but it’s something to consider.
-- Although the host was responsive to my messages, no effective action was taken.
-- We told the host but unfortunately she was out of town so it wasn’t fixed during our 3D2N stay here.
-- It is insane that the “host” Anne refused to refund us after this happene.
-- The host is out of the country and the co host lives in the building but was slow to respond.
-- was ok host never responded
-- The host was then overly aggressive after not responding for several hours after check in, causing me to have to block the host from messaging me further.
-- Co-Host didn't seem to believe us.
-- Dishonest hosts like this don’t deserve guests support.
-- When I raised the issue, the host deflected responsibility.
-- The host was off the grid this long weekend, making communication less ideal.
+- Host was a little slow to respond but it was also Christmas week.
 
-## cluster 2: 273 sentences (4.2%)
+## cluster 17: 5,543 sentences (4.0%)
 
-**words:** door, lock, gate, open, code, key, broken, keys, garage, stairs, locked, elevator, lockbox, doors
+**words:** kitchen, coffee, cooking, cook, oven, food, dishwasher, dishes, stove, utensils, pans, fridge, microwave, pots
 
-- Couldn’t get inside the door key didn’t work had to call their number to get in.
-- Also, the entrance doorknob just fell off at one point and we had to be very careful opening and closing it.
-- First night we felt trapped, due to lots of activity outside the garage for 15 minutes and didn't want to injure anyone by opening the solid garage door.
-- When arriving you receive codes to door and gate lol a joke security gate is broke, they changed lock on doors because it looks like it has been kicked in.
-- Similar layout On our 2nd night, after 4 in/outs from the garage, the garage gate wouldn’t open.
-- The only part I didn’t like was picking the key from a different location and that we couldn’t order any deliveries to the house
-- The main gate had been broken previously and not having that extra security was a little worrisome.
-- We had trouble with the lock on the front door and trying to get in, it didn’t work for a long time and we attempted to open the door for about 15 minutes.
-- We did not see any other way out, no code or manual handle to open the door.
-- My 5 year old grandson managed to get us locked out for a while.
-- Our visit started out rocky when the keys weren’t in the lockbox.
-- The landlord confirmed the keypad did not work.
-- I saw a review that said the unit didn’t have a lock on the inside!
-- I had to request a key after being locked out multiple times (not knowing they were changed).There was animal hair all over the room when I arrived.
-
-## cluster 14: 267 sentences (4.1%)
-
-**words:** ac, hot, heater, cold, air, room, unit, cool, work, working, heating, thermostat, heat, conditioning
-
-- Sadly, the air conditioner in the bedroom did not work properly, it consistently blew out hot air.
-- Coming home in the evening, heat stayed in the unit and the A/C was unable to cool the home.
-- It was hot when we stayed there so it was tough to cool the apartment down without a/c.
-- It was a little cold in the unit the first two nights and the space heater provided did not work.
-- When we arrived after driving 14 hours we found the house closed up and the A/C turned off, it was hotter inside than the triple digits outside, it didn't cool off until afer midnight.
-- It was my fault I did not read that the place does not have AC...it was quite hot in the afternoons.
-- The portable A/C faces away from the bed, the ceiling fan was broken, and the room stayed hot for hours.
-- • The AC does not properly cool the upstairs even while it’s freezing downstairs.
-- The heater quit working and it was 58 degrees in the bungalow.
-- The house gets very hot due to no ceiling fans and AC is set at 74 degrees.
-- The air conditioning needs improvement as it was really hot and the ac was not cooling the room enough to sleep comfortably
-- The heat went out he literally had someone there that day to put in a new HVAC.
-- When we finally got to the apartment, the air conditioning wasn’t working.
-- However, I was disappointed when I found out that the thermostat was restricted to not set below 70. When we arrived after a long drive, we had to wait for couple of hours for the house to cool down.
-
-## cluster 18: 237 sentences (3.6%)
-
-**words:** wifi, tv, work, internet, slow, issues, working, service, communication, fi, wi, wi fi, did work, remote
-
-- Only complaint would be that the internet barely worked.
-- Our only trouble was with the wifi -- Gerardo's team tried to troubleshoot with us, but ultimately struggled with spotty wifi during the duration of our stay while in town for work.
-- There were a couple challenges: I work remotely and the internet was not as reliable as I needed it to be for all day video calls (Richard was very kind and helped us troubleshoot it and try a different network, but it still kept going out.
-- Oh, and the Wi-Fi wasn’t working.
-- I had some issues with the Wi-Fi, where it wouldn’t connect to either one.
-- The internet was a bit faulty
-- TV service is lacking, but that was not important to me.
-- 4) the tv was extremely slow due to poor wifi connectivity.
-- The internet was a bit laggy , but not to the point I couldn’t stream/use it.
-- It struggled to stay connected on our devices, and when it did, it’d be very slow.
-- After that the only thing that sporadically did not work was TV service.
-- Workstation Setup: I was excited about the extra monitor for work, but it wasn’t usable—it wasn’t connected to a power source and had no cables (HDMI, etc.).
-- Additionally, the WiFi was extremely unreliable and not strong enough to support work meetings, which was a major issue for me.
-- Reason being : My phone was offline for some weird reason.
-
-## cluster 4: 236 sentences (3.6%)
-
-**words:** kitchen, oven, cook, dishes, coffee, pans, cooking, food, microwave, pots, utensils, use, dishwasher, stove
-
+- One other thing to note was the lack of dishes that could be used in the microwave - the dish set was melamine.
+- The kitchen can be better stocked and the microwave handle was missing.
+- Definitely could have used a toaster and some additional pans in the kitchen.
 - Good kitchen, but only a teflon pot while only having metal spatulas, weird.
-- The kitchen was also missing simple essentials like cooking oil, which made cooking anything on the hotplate a challenge since purchasing a full bottle for minimal use didn’t feel practical.
-- The kitchen needs to be restocked, there wasn't even a strainer for us when we cooked pasta.
-- Some of the sheet pans were dirty and there were no large bowls for us to cook with/toss a salad.
-- The kitchen was nice, but the oven was basically useless as there were no kirchen utilities, which is a same.
-- The kitchen was unusable.
-- and the nonstick cookware in the kitchen was badly scratched enough that we didn’t feel it was usable.
-- The kitchen is limited, with no cooking utensils or stove, and a few pots were scratched, so bring your own basics if you plan to cook.
-- The kitchen didn’t have any of the right tools to cook, aside from like three pots.
-- After we mentioned this to Vi, he said a delivery with the missing items was on its way, but nothing ever arrived during our entire 5-day stay — so the kitchen was essentially unusable.
-- Kitchen was not well stocked and the coffee maker was broken.
-- The first shelf for pots and pans was broken, and b
-- The coffee maker in the breakfast nook was hard to use because of the shelf above it.
-- The backsplash in the kitchen had grease and food splatters.
+- Absolutely not it had no pots and pans no glassware brought pots and pans.
+- The kitchen lacked enough silverware for a family of four for 2 meals without washing and had no colander
+- Lastly, the kitchen had an oven and stove but no oven mitts, which made cooking a little inconvenient.
+- The set back for us was the kitchen, it was not properly cleaned (dirty dishes put away), there were issues with oven not working, and the microwave had bubbles on the inside to the plastic which kept us from feeling comfortable using it.
+- Kitchen wasn't stocked very well other than some pots.
+- The only thing that I could say that wasn't top tier was the fact that there was no stove, but we may do with the microwave and the fridge but we ate out most of the time anyway...
+- Didn't have a dishwasher nor tea spoons and the garden space was unkempt.
+- It was a bummer to not have even a kitchenette but it was stated in the description.
+- Kitchenette was also tiny and impractical with a huge sink and no surface space to even butter toast.
+- We still didn't get a toaster, or a colander or a pot large enough to boil pasta.
 
-## cluster 6: 234 sentences (3.6%)
+## cluster 10: 5,161 sentences (3.7%)
 
-**words:** towels, dryer, washer, wash, washing, washer dryer, paper, laundry, towel, machine, shampoo, provided, washing machine, clothes
+**words:** door, lock, gate, open, key, code, locked, garage, doors, broken, keys, elevator, door lock, entrance
 
-- Sometimes they forgot to add a trash bag and the bath mat.
-- Towels, shampoo/conditioner and toilet paper was low quality.
-- The towels were yellow and a bit dirty…
-- Also stated that towels were destroyed that were regular used regularly with the exception of a hand towel used to clean a spill on the floor due to no mop being available.
-- And the fact that theirs also no washer and dryer isn’t ideal.
-- We were only given 2 towels for 3 people with no other towels or wash clothes.Dirty coffee cups in the dish strainer.
-- The towels provided were also used, with hair and stains on them.
-- We had to go out and purchase buckets just to wash ourselves, which is not something anyone expects to deal with while on holiday.
-- we found out dryer broke down after we washed our clothes, that was inconvenient.
-- The towels and rags were either not always available (rags) and or not clean or worn out.
-- Could not hang up towels 3. No washcloths out.
-- Towels , linen , toiletries were not up the mark
-- The only small inconvenience was that there is no washing machine but there are many laundromats near by!
-- Just couldn’t find the washer and dryer when needed it.
+- The garage fob didn’t work, and we had to rely on other residents to open the door each time.
+- The automatic garage door was not functioning during our stay, which was inconvenient (although Larissa was able to find a workaround).
+- I let Tony know I had a difficult experience getting the key fob outside the apartment at night due to folks having a rough time right by where the key was hidden in its lock box.
+- I had to call Posh in to replace the batteries in the smart lock,would not let me into the house late in the evening.
+- French doors never locked, I told him and he didn’t bother to come and check out the problem or even bother to make the drive and resolve the issue, so it was a sleepless night for me.
+- I had a problem with the QR code scanning the outside door.
+- Again, nonetheless, the door of the unit did not lock and I had to put chairs in front because I did not feel safe.
+- However, the lock malfunctioned again the next day, forcing us to lock the front door from the inside and leave the back door unlocked.
+- The door did not open properly, and we were not provided with keys, so we had to rely on Antonieta being available to let us in.
+- The front door lock was broken, would not lock from either outside or inside.
+- The entrance through the alley was slightly off putting, and the keypad needs to be replaced.
+- The lock wasn’t working and needs Maintanence and then we realized they had left the back door open for us to get in and out but didn’t say that.
+- Upon arrival -couldn't get into the place - the lock needed re-setting.
+- Two of the four patio doors -- which everyone in Hamilton Cove has access to from the outside stairwell -- did not actually lock due to a combination of structural misalignments and a rusty, corroded lower bolt.
 
-## cluster 16: 221 sentences (3.4%)
+## cluster 22: 5,018 sentences (3.6%)
 
-**words:** smell, smelled, smells, odor, bad, strong, musty, smelled like, like, house, unpleasant, smoke, room, noticeable
+**words:** ac, air, conditioning, air conditioning, hot, cold, heater, heat, room, unit, cool, fan, working, work
 
-- The entire place smelled like mildew.
+- I ran it constantly and the wall thermostat still read 80+, and the bedroom, not having a separate AC and merely a ceiling fan, was worse.
+- There is a sign posted not to have the AC down past 70, but there are no fans and no circulation in any of the rooms so it got stuffy a few times, especially while sleeping.
+- Couldn’t control central air and lack of insulation made the reversible Ac unit struggle to heat up the place.
+- The only thing is arriving on a 98 degree day with no air turned on in the unit was not to my liking.
+- The air conditioner couldn't keep up despite the outside temp being only 85 tops.
+- A/C in the house does not work so was extremely hot.
+- The air conditioning didn’t seem to be working well and our room was hot throughout the night.
+- During an exceptionally hot week, the garden-level unit stayed over 80 degrees with very little airflow and no portable/window AC, making it nearly unbearable.
+- The A/C only cooled half the house, and there weren't enough fans.
+- The room was cold and we had to you tube directions on how to work the over head heater.
+- Small challenges: the AC in my room never actually cooled lower that 72, not a big deal but didn't seem to work well.
+- Heating via the AC unit was ineffective, warming only one area and leaving the space chilly.
+- They refilled the Freon in the air conditioning unit on the roof but it didn’t solve the heat in the small bedroom.
+- I felt that the central air conditioning was not working during the day and it used to get hot.
+
+## cluster 14: 4,412 sentences (3.2%)
+
+**words:** smell, smelled, odor, strong, smells, like, smelled like, bad, musty, unpleasant, room, house, mold, smoke
+
+- Very strong smell of pet urine in the room I was assigned (805).
+- Not to mention the whole room smelt like mildew.
+- Unfortunately, there was also an unbearable disgusting smell in the room - the smell has not gone away.
+- But there was an AirWick stink-maker that made the place smell like a cross between my grandmother's lilac perfume and Dow Chemicals and which set off my scent-sensitivities; my sinuses went into overdrive.
+- The weird petroleum smell from the basement was a little off-putting when we arrived.
+- Unfortunately, there was an unpleasant smell in the living room.
 - There are cats running around everyone and there was a gross musky smell.
-- The house inside had this really bad stench.
-- There was a noticeable smell that could be described as musty or damp There was brown “stuff” on the baseboards Spiderwebs and spiders in the corners in several rooms.
-- this caused the apartment to begin to smell like mildew as well.
-- Place got stuffy easy and started to emit an unpleasant odor, like a wet dog.
-- The entire place smelled of body odor, figured just old beach home but could be mold which is concerning.
-- it smelled very strongly of a bad smelling cleaner due to the mop.
-- There was a really strong cat pee odor when we got there.
-- The bathroom was molding on the ceiling and had a noticeable mildew smell around the house.
-- The carpet in the room was pretty gross and had a heavy chemical smell that gave me a headache.
-- The condo could use a good cleaning and had a very musty smell on upon entering.
-- However there was a noticeable smell of trapped moisture and subsequent mold lingering in the air & linen.
-- Upon entering, there was an unpleasant stench throughout the home, and it did not smell as though it had been cleaned the day prior as the owner had mentioned.
+- First, when we walked in the entire building smells like mildew.
+- The smell inside the home was more of a sour smell as if it had not been properly mopped in months!
+- - The house had very unpleasant, uncomfortable smell which didn’t go away even after using our room freshener.
+- Room had a strong ammonia cleaner smell, almost reminded me of a local bathroom that just got finished cleaning -- smell got on my clothes which is not ideal.
+- After removing plug-ins (almost every room had one) there was a noticeable musty smell.
+- At check in to the room, the smell of whatever pine cleaning agent that they used permeated the space so bad that we had to open every door and window to air out the apartment for over 2 hours.
+- The entire place smelled like mildew.
 
-## cluster 7: 215 sentences (3.3%)
+## cluster 16: 4,286 sentences (3.1%)
 
-**words:** airbnb, host, airbnbs, experience, ve, worst, refund, worst airbnb, airbnb experience, booked, standards, stayed, contact, choose
+**words:** airbnb, experience, worst, ve, worst airbnb, host, airbnbs, airbnb experience, support, airbnb support, airbnb host, refund, address, experience airbnb
 
+- I would have picked a different AIRBNB if that was the case.
+- Everyone I brought over said the same thing and couldn’t believe it was on Airbnb.
+- This has been the most unacceptable Airbnb experience I’ve ever had!
+- I really can't say much about this Airbnb because my visit was so brief.
+- Had a terrible experience with airbnb last time and Juan made that completely go away for me!
+- Airbnb is clearly no providing Bonvoy points so I asked the hotel when we arrived.
+- This was one of my few bad Airbnb experiences.
+- This has been the worse experience that I have ever had with Airbnb!!
+- TLDR- This is a poorly done Airbnb flip.
+- This was our first negative experience with AirBnB.
+- Often airbnbs are soul-less but this one was quite the opposite.
+- I don’t trust Airbnb anymore.
 - Having said that this was not one of my favorite Airbnbs.
-- I always book with Airbnb this was the worse experience do not book with them!
-- We had to book this Airbnb literally at the last minute after arriving at a previously booked rental that was completely unacceptable.
-- My family and I ran into an issue with airbnb and if it wasn’t for Joe being so quick with responding, our trip would’ve been even more stressful.
-- Thankfully, Airbnb covered the hotel and price difference, but this host’s irresponsibility ruined our experience, 3 lost days!
-- This was one of the worst experiences I’ve ever had with Airbnb completely unacceptable.
-- Seems like a conflict of Airbnb rules.
-- Airbnb is a bad company!
-- This was the worst Airbnb experience I've ever had.
-- Our original airbnb in Topanga cancelled on us due to poor road conditions.
-- Our experience was so egregious that AirbnB had to get involved and the host was ordered to issue us a full refund!
-- This was honestly one of the worst Airbnb experiences we have ever had.
-- We are sad to see that Airbnb has not flagged this place, we should have read last year’s reviews.
-- I am an Airbnb host myself in the UK and this property was SO disappointing.
+- It's a horror that we contact Airbnb and they offer us another place to stay at our expense without any problem.
 
-## cluster 12: 166 sentences (2.5%)
+## cluster 9: 4,127 sentences (2.9%)
 
-**words:** ants, bugs, cockroaches, ant, flies, roaches, house, spiders, bug, infestation, kitchen, spider, inside, problem
+**words:** towels, dryer, laundry, paper, towel, washer, wash, washing, clothes, provided, machine, toilet paper, washing machine, washer dryer
 
-- We found ants in our clothing, in the room balcony closet, in the bed while we were sleeping, and it seriously disturbed our stay/rest.
-- There was a constant stream of ants during my stay throughout my room, the bathroom, the kitchen.
-- While staying at Ruth’s home for ONLY 2 nights, we came back from our outing and our room was infested with ants.
-- There were bugs throughout the house.
-- We also saw insects inside and even mice in the garden, which made the place feel unhygienic.
-- The take aways from the house was a mouse in the house (kitchen) some of our food was ruined the first night as we didn’t know there was a mouse in the house.
-- In the master bedroom there was a good amount of spider webs that were not cleaned.
-- We found a live spider in the house, and my children were bitten by something during the stay, which was very concerning.
-- There was a bag of molded potatoes that have been there for probably over a year that have caused so many fruit flies around the house.
-- Ants were throughout the property, including in the bed, and my wife and I were actually bitten by ants while sleeping.
-- There were ants and potato bugs inside and outside.
-- Found 3 roaches and one of the room smelt like cigarettes
-- Sadly, my experience was ruined by a flea infestation.
-- Bathrooms kept having bugs and flies even if you get rid of them.
+- Suvda did bring towels the next day 7 bath & hand towels with 2 WASH CLOTHS (still not enough) that were new and full of lint.
+- My only note is that upon arrival I learned the towels were dirty and some had brown stains (including the make up towel that had hair in it) dream offered to switch out the towels so I did appreciate that but I declined because I had a very short trip and wouldn’t be able to stay home to wait for housekeeping.
+- Also it says there is a washer and dryer but there was only one pod left and there were gross blankets on the ground.
+- Sometimes they forgot to add a trash bag and the bath mat.
+- The only thing was they didn’t quite finish the housekeeping service so we didn’t have towels.
+- Didnt get new towels during the 3day stays.
+- Additionally there were no paper towels to clean up so we had to resort to using bath towels or tp.
+- Just one suggestion, there was not enough small wash up towels for everyone.
+- shirts for pillow cases as the sheets didn’t dry quick enough Also had to clean the toilet to use because nothing was cleaned at all Host was kind enough to fully refund us but it was a pain to have to find another place to stay while on vacation If ever back in the area I would give it another try but wasn’t happy with it this time around
+- In my four days there, no one changed the towels or took out the trash.
+- Every towel in the accommodation was still wet in the dryer, had to buy new towels as just traveled from Europe.
+- We had no hairdryer - filthy towels - which luckily was rectified.
+- I missed the laundry information that I only saw later in someone's comments.
+- There wasn’t any paper towels, or enough toilet paper or bath towels for the number of family members we had.
+
+## cluster 8: 4,087 sentences (2.9%)
+
+**words:** wifi, tv, work, internet, working, slow, wi fi, wi, fi, didn work, remote, connection, spotty, did work
+
+- Unfortunately the WiFi wasn't working but that's nothing the just could control.
+- One thing to note is that cellular service was essentially non-existent and Wi-Fi was spotty, which could be a concern for remote work.
+- Phone was on SOS majority of the time and couldn’t receive or make calls.
+- couldn't get the roku to work kept getting no signal but I am not technology smart at all so probably my fault.
+- - the internet box was running intermittently from day two, not finding why it wasn't working.
+- For some reason the internet was quite weak when I went, and Ken immediately sent a signal strengthener.
+- The wifi was kinda spotty at times, at one point we had to ask King to reset his router to get a connection again.
+- The only bad thing is that Silvio takes a long time to answer, I was never able to make the wifi they provided me work, in 3 days of stay it didn't help me solve it, I was left without being able to use an internet connection.
+- After the outage, we had difficulty using the smart TV, as it no longer connected correctly (despite us reconnecting it to both WiFi networks).
+- The wifi was average didn’t really work, a few powerpoints didn’t work.
+- The internet was having issues because the people who stayed before me took the power cord for the booster.
+- just had some issues getting the tv to connect to the internet so we couldn't watch the world cup games
+- Shocking - The internet wasn't working which is critical now a days for remote work.
+- The internet was a poor connection which doesn't help when the smart tv is connected to it.
+
+## cluster 7: 3,852 sentences (2.8%)
+
+**words:** price, worth, paid, expensive, money, overpriced, pay, fee, fees, cost, worth price, charge, scam, charged
+
+- But still $800 for 3 days is pricey.
+- Totally false pricing and the can get I.
+- Not even close to worth $4100!
+- Definitely not worth the $2300 for 3 days
+- Definitely not worth over the 15,000 I paid.
+- If you expect a lot when spending 8k then this might not be the place.
+- Overall, not worth $800.
+- I mean If I knew that the bill would be inflated by 25% I wouldn’t have booked it, as it was above my budget…
+- For almost 800 dollars, this is not worth your money at all!
+- Not worth $1700+ in my opinion.
+- If I could complain about one thing, it’d be the $18 M&Ms. That about blew me away.
+- Not what I expected for $75 bucks
+- Didn’t expect the $200 US/day DD.
+- I paid $758 (Sun–Fri) and it wasn’t worth it.
+
+## cluster 23: 3,698 sentences (2.6%)
+
+**words:** ants, bugs, spiders, roaches, cockroaches, ant, flies, spider, bug, infestation, kitchen, bites, dead, cockroach
+
+- There were cobwebs, lots of dirt/dust bunnies, mold in the brita and we immediately found a dead cockroach in the living room.
+- We also had two cockroach sightings the day before checkout—one in a bedroom and one in the kitchen—and had to remove them ourselves.
+- There were also a lot of cobwebs when we arrived (in bedrooms etc. and a pretty significant ant problem in one of the bathrooms.
+- There were also tons of gnats inside the house.
+- The disappointing thing was that since we walked in, we noticed quite a few roaches everywhere (bed, dining room, drawers) and all they did was leave us an insecticide for us to do.
+- We saw roaches almost 90% of the days.
+- When we arrived, the home was not properly cleaned, the bathrooms were dirty, and there were gnats flying throughout the property.
+- First, we frequently found bugs in the house.
+- Unfortunately, we saw a big roach in the kitchen and the a rat in the patio.
+- We had minor trouble with some honey bees coming into the house, we also found cockroaches in the room.
+- There were traps set all over the house and we set a couple more, but my kids were crying the second night because there were still ants in their bed and suitcases and they didn't want to sleep there again.
+- We had to kill three flies in the bathroom immediately after check-in, and additional flies and gnats continued to appear throughout our stay.
+- Unfortunately, on day 2 of our 1 mo stay we found Sharon’s place was infested with tiny ants:( They were on: coffee table , living & d/r room floors , kitchen & bathroom counters, walls and floors & stove .
+- Only scary thing happened on last day is that we found out 2 crickets one in bathroom and another in bedroom along with one small worm.
+
+## cluster 3: 3,289 sentences (2.3%)
+
+**words:** pool, water, hot, hot water, tub, hot tub, cold, use, jacuzzi, shower, use pool, heated, warm, weather
+
+- Few things to nitpick, upon arrival the hot tub water was green and a little cloudy, we didn’t want to get into it.
+- The sauna could’ve been a lot hotter and it was kind of flooded up there from previous rain so my gf had to literally remove the water with a broom so that we wouldn’t step in large puddles.
+- First night jacuzzi wasn't heating and Irma was ready to come fix.
+- We were unable to use the hot tub because the water was cloudy.
+- The hot tub wasn’t working unfortunately but that wasn’t a dealbreaker.
+- Furthermore, the jacuzzi did not work when we used it wildly.
+- The hot tub didn’t work 90% of the time.
+- We were also unable to use the hot tub on our last night because the water appeared unclean.
+- Due to poor weather conditions, didn’t get a chance to utilize the hot tub or the fire pit.
+- Had to call about the jacuzzi because the one assigned to us had no water in it.
+- Too bad we weren't able to use the swimming pool as the heater was not working properly.
+- I couldn’t get the Jacuzzi to heat up could’ve been user error or site related not sure…
+- At its worst there was no hot water for a full week.
+- We opted not to use the jacuzzi because it had too many chemicals in it that were causing skin issues for some of the guests.
+
+## cluster 2: 2,475 sentences (1.8%)
+
+**words:** pictures, justice, photos, don, don justice, pictures don, match, place justice, photos don, place, listing, pictures justice, misleading, don place
+
+- Pictures don't do justice to Max's place.
+- I know it sounds cliche but the pictures really don’t do this place justice.
+- Honestly, the listing photos don’t do the place justice.
+- Like others have said, the photos don't do Jin's place justice!
+- Do not believe the photos.
+- The photos are accurate but don’t do David’s place justice.
+- The picture doesn't really match the reality.
+- The photos don’t do Nash’s place justice.
+- Like a previous reviewer mentioned, the photos don’t do Roger’s space justice.
+- The pictures do not even do this listing justice.
+- The photos don’t do this cabin justice.
+- I'm not even sure the pictures do it justice.
+- Photos on the listing don’t do justice.
+- The pictures don’t do Paulette’s place justice.

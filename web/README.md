@@ -81,7 +81,7 @@ The app reads JSON from `config.js → DATA_DIR`. It is `../data/mock/` now; swi
 | `listings.json` | Joey | `{listings: [{id, name, neighbourhood, room_type, accommodates, bedrooms, price, min_nights, rating, n_reviews, is_bookable_next_year, attrs: {...}, text}]}` |
 | `price.json` | Price owner | `{"<id>": {low, mid, high, comps: ["<id>", ...]}}` |
 | `market.json` | Map owner | `{"<neighbourhood>": {market_type, median_price, short_stay_share, n_listings}}` |
-| `reviews.json` | Reviews owner | `{listings: {"<id>": {n_reviews_used, cons: [{topic, share, example}]}}, areas: {"<neighbourhood>": {"<topic>": share}}}` |
+| `reviews.json` | Reviews owner | `{meta, listings: {"<id>": {n_reviews_used, n_translated, cons: [{topic, n_mentions, share, share_raw, above_area, example, example_lang?, example_orig?}]}}, areas: {"<neighbourhood>": {"<topic>": share}}, area_n, city, drivers: {"<score>": [{topic, coef, ci}]}, languages}`. The real file is `web/data/reviews.json`; `reviews.js` loads it directly even while `DATA_DIR` points at mock data |
 
 Keep each file under 20 MB. Never include reviewer names or host photos.
 

@@ -7,7 +7,7 @@ C. Fair complaint rates (beta-binomial empirical Bayes)
    (fitted by maximum likelihood, one per topic) says how tightly. The shrunk
    share is the posterior mean (y + m*k) / (n + k): few reviews -> close to the
    area, many reviews -> close to the listing's own share. A listing is flagged
-   "above typical for its area" when P(true rate > area rate | data) > 0.9.
+   "above typical for its area" when P(true rate > area rate | data) > 0.9 and at least 3 of its reviews mention it.
    Area rates are shrunk toward the city rate the same way.
 
 B. Drivers (Lasso + bootstrap)
@@ -99,7 +99,7 @@ def main() -> None:
         strength.append({"topic": t, "city_share": city, "k_listing": k, "k_area": k_area,
                          "reviews_for_half_weight": k})
     LT = pd.concat(rows, ignore_index=True)
-    LT["above_area"] = (LT["p_above"] > 0.9) & (LT["y"] >= 2)
+    LT["above_area"] = (LT["p_above"] > 0.9) & (LT["y"] >= 3)
     LT.to_parquet(C.INTERIM / "listing_topics.parquet", index=False)
     pd.concat(area_rows, ignore_index=True).to_parquet(C.INTERIM / "area_topics.parquet", index=False)
     st = pd.DataFrame(strength).sort_values("city_share", ascending=False)

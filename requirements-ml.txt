@@ -13,3 +13,7 @@ folium
 
 # Module 4: reviews
 transformers
+sentencepiece
+ctranslate2
+fasttext-wheel
+certifi
