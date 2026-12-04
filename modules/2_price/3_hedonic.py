@@ -41,7 +41,7 @@ def run_hedonic_regression() -> None:
     X = sm.add_constant(df[base_vars + room_cols + neigh_cols].astype(float))
     y = df["log_price"].astype(float)
 
-    ols = sm.OLS(y, X).fit(cov_type="HC3")  # Apply heteroskedasticity-consistent robust standard errors (HC3)
+    ols = sm.OLS(y, X, missing="drop").fit(cov_type="HC3")  # Apply heteroskedasticity-consistent robust standard errors (HC3))  # Apply heteroskedasticity-consistent robust standard errors (HC3)
     median_price = df["price_num"].median()
 
     targets = ["bedrooms", "bathrooms_num", "kw_pool", "kw_hot_tub", "kw_pets_allowed", "kw_waterfront", "is_superhost"]

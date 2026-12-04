@@ -18,6 +18,7 @@ import pandas as pd
 import seaborn as sns
 import statsmodels.api as sm
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Lasso, Ridge
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
@@ -27,7 +28,6 @@ from airbnb import config
 from airbnb.evaluate import mae, mape
 from airbnb.load import list_snapshots, load_listings, short_stay_with_price
 
-# Load the `build_features` function from `1_features.py` in the same directory
 _feat_path = Path(__file__).resolve().parent / "1_features.py"
 _spec = importlib.util.spec_from_file_location("price_features", _feat_path)
 _price_features = importlib.util.module_from_spec(_spec)
@@ -57,9 +57,6 @@ def set_paper_style() -> None:
     })
 
 
-# ---------------------------------------------------------------------------
-# Figure 1: Model Performance Comparison (Neighbourhood-Grouped 5-Fold CV)
-# ---------------------------------------------------------------------------
 def plot_model_comparison(df: pd.DataFrame, out_dir: Path) -> None:
     meta_cols = {"id", "snapshot", "neighbourhood_cleansed", "price_num", "log_price", "raw_rating"}
     feature_cols = [c for c in df.columns if c not in meta_cols and not c.startswith("neigh_")]
@@ -72,17 +69,27 @@ def plot_model_comparison(df: pd.DataFrame, out_dir: Path) -> None:
 
     results = []
 
-    # Baseline: Median
     oof_med = np.zeros(len(df))
     for tr_idx, va_idx in gkf.split(X, y_log, groups=groups):
         oof_med[va_idx] = np.median(y_dollar[tr_idx])
     results.append({"Model": "Median\nBaseline", "MAE": mae(y_dollar, oof_med), "MAPE": mape(y_dollar, oof_med)})
 
     models = {
-        "Ridge\nRegression": make_pipeline(StandardScaler(), Ridge(alpha=100.0, random_state=config.RANDOM_SEED)),
-        "Lasso\nRegression": make_pipeline(StandardScaler(), Lasso(alpha=0.01, random_state=config.RANDOM_SEED)),
-        "Random\nForest": RandomForestRegressor(
-            n_estimators=200, max_depth=15, min_samples_leaf=5, n_jobs=-1, random_state=config.RANDOM_SEED
+        "Ridge\nRegression": make_pipeline(
+            SimpleImputer(strategy="median"),
+            StandardScaler(),
+            Ridge(alpha=100.0, random_state=config.RANDOM_SEED),
+        ),
+        "Lasso\nRegression": make_pipeline(
+            SimpleImputer(strategy="median"),
+            StandardScaler(),
+            Lasso(alpha=0.01, random_state=config.RANDOM_SEED),
+        ),
+        "Random\nForest": make_pipeline(
+            SimpleImputer(strategy="median"),
+            RandomForestRegressor(
+                n_estimators=200, max_depth=15, min_samples_leaf=5, n_jobs=-1, random_state=config.RANDOM_SEED
+            ),
         ),
         "LightGBM\n(Ours)": lgb.LGBMRegressor(
             n_estimators=600, learning_rate=0.05, num_leaves=31, random_state=config.RANDOM_SEED, verbose=-1
@@ -101,7 +108,6 @@ def plot_model_comparison(df: pd.DataFrame, out_dir: Path) -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
 
-    # Left: MAE ($)
     bars1 = axes[0].bar(res_df["Model"], res_df["MAE"], color=palette, width=0.58)
     axes[0].set_title("Out-of-Fold MAE ($ USD, Lower is Better)", pad=12)
     axes[0].set_ylabel("Mean Absolute Error ($)")
@@ -110,7 +116,6 @@ def plot_model_comparison(df: pd.DataFrame, out_dir: Path) -> None:
         h = bar.get_height()
         axes[0].text(bar.get_x() + bar.get_width() / 2, h + 3.5, f"${h:.1f}", ha="center", va="bottom", fontweight="bold")
 
-    # Right: MAPE (%)
     bars2 = axes[1].bar(res_df["Model"], res_df["MAPE"], color=palette, width=0.58)
     axes[1].set_title("Out-of-Fold MAPE (%, Lower is Better)", pad=12)
     axes[1].set_ylabel("Mean Absolute Percentage Error (%)")
@@ -126,9 +131,6 @@ def plot_model_comparison(df: pd.DataFrame, out_dir: Path) -> None:
     print("[1/4] Saved: price_model_comparison.png")
 
 
-# ---------------------------------------------------------------------------
-# Figure 2: Regional Fairness (Under- vs Over-Predicted Neighbourhoods)
-# ---------------------------------------------------------------------------
 def plot_regional_fairness(pred_df: pd.DataFrame, out_dir: Path) -> None:
     pred_df = pred_df.copy()
     pred_df["pct_error"] = (pred_df["pred_mid"] - pred_df["price_num"]) / pred_df["price_num"] * 100
@@ -149,7 +151,7 @@ def plot_regional_fairness(pred_df: pd.DataFrame, out_dir: Path) -> None:
 
     ax.set_title("Regional Prediction Bias: Top Under- vs. Over-Predicted Areas (n ≥ 30)", pad=12)
     ax.set_xlabel("Median Percentage Error: (Predicted − Actual) / Actual (%)")
-    ax.set_xlim(extremes["median_err"].min() * 1.28, extremes["median_err"].max() * 1.28)
+    ax.set_xlim(extremes["median_err"].min() * 1.48, extremes["median_err"].max() * 1.32)
 
     for bar, (_, row) in zip(bars, extremes.iterrows()):
         w = bar.get_width()
@@ -171,9 +173,6 @@ def plot_regional_fairness(pred_df: pd.DataFrame, out_dir: Path) -> None:
     print("[2/4] Saved: price_fairness_by_area.png")
 
 
-# ---------------------------------------------------------------------------
-# Figure 3: Hedonic Regression Marginal Dollar Effects (95% CI)
-# ---------------------------------------------------------------------------
 def plot_hedonic_effects(df: pd.DataFrame, out_dir: Path) -> None:
     base_vars = [
         "accommodates", "bedrooms", "beds", "bathrooms_num", "is_shared_bath",
@@ -186,7 +185,7 @@ def plot_hedonic_effects(df: pd.DataFrame, out_dir: Path) -> None:
 
     X = sm.add_constant(df[base_vars + room_cols + neigh_cols].astype(float))
     y = df["log_price"].astype(float)
-    ols = sm.OLS(y, X).fit(cov_type="HC3")
+    ols = sm.OLS(y, X, missing="drop").fit(cov_type="HC3")
 
     median_price = df["price_num"].median()
     ci = ols.conf_int()
@@ -255,9 +254,6 @@ def plot_hedonic_effects(df: pd.DataFrame, out_dir: Path) -> None:
     print("[3/4] Saved: price_hedonic_effects.png")
 
 
-# ---------------------------------------------------------------------------
-# Figure 4: Next-Quarter Validation of "Good Deal" Flags
-# ---------------------------------------------------------------------------
 def plot_next_quarter_validation(out_dir: Path) -> None:
     snaps = list_snapshots()
     if len(snaps) < 2:
@@ -309,7 +305,6 @@ def plot_next_quarter_validation(out_dir: Path) -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.5))
 
-    # Left: Mean New Reviews Gained
     bars1 = axes[0].bar(
         labels, summary["mean_reviews"], yerr=1.96 * summary["se_reviews"],
         color=colors, width=0.5, capsize=5, error_kw={"elinewidth": 1.5}
@@ -321,7 +316,6 @@ def plot_next_quarter_validation(out_dir: Path) -> None:
         h = bar.get_height()
         axes[0].text(bar.get_x() + bar.get_width() / 2, h + 0.35, f"{h:.2f}", ha="center", va="bottom", fontweight="bold")
 
-    # Right: % of Hosts Raising Price
     bars2 = axes[1].bar(labels, summary["pct_raised"], color=colors, width=0.5)
     axes[1].set_title("Price Correction: Hosts Raising Price (%)", pad=12)
     axes[1].set_ylabel("Listings with Price Increase (%)")
