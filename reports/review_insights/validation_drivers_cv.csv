@@ -1,0 +1,37 @@
+score,model,cv_r2
+rating,1 feature: share of reviews with any negative sentence (OLS),0.49399113925188926
+rating,"20 topic shares, OLS",0.5798751886465154
+rating,"20 topic shares, Lasso (CV penalty)",0.5798111830650641
+rating,"20 topic shares, ridge (CV penalty)",0.579894755134935
+rating,"20 topic shares, random forest",0.5511169359053175
+rating,"20 topic shares, gradient boosting",0.5633143196698033
+cleanliness,1 feature: share of reviews with any negative sentence (OLS),0.33758046367700106
+cleanliness,"20 topic shares, OLS",0.5034654189376584
+cleanliness,"20 topic shares, Lasso (CV penalty)",0.5034027073233909
+cleanliness,"20 topic shares, ridge (CV penalty)",0.5035232270937058
+cleanliness,"20 topic shares, gradient boosting",0.5002113104601638
+accuracy,1 feature: share of reviews with any negative sentence (OLS),0.43453222488379917
+accuracy,"20 topic shares, OLS",0.5257441748067113
+accuracy,"20 topic shares, Lasso (CV penalty)",0.5256960024485121
+accuracy,"20 topic shares, ridge (CV penalty)",0.5256879619134815
+accuracy,"20 topic shares, gradient boosting",0.509690136785548
+checkin,1 feature: share of reviews with any negative sentence (OLS),0.29660856022408766
+checkin,"20 topic shares, OLS",0.4316114577068079
+checkin,"20 topic shares, Lasso (CV penalty)",0.43164291699982316
+checkin,"20 topic shares, ridge (CV penalty)",0.4317391719160525
+checkin,"20 topic shares, gradient boosting",0.4214245234434674
+communication,1 feature: share of reviews with any negative sentence (OLS),0.34630461113676364
+communication,"20 topic shares, OLS",0.4700278867111486
+communication,"20 topic shares, Lasso (CV penalty)",0.4698282677307931
+communication,"20 topic shares, ridge (CV penalty)",0.4701905598953114
+communication,"20 topic shares, gradient boosting",0.4539713467848582
+location,1 feature: share of reviews with any negative sentence (OLS),0.22557624991246533
+location,"20 topic shares, OLS",0.32192032514584545
+location,"20 topic shares, Lasso (CV penalty)",0.32177789026128095
+location,"20 topic shares, ridge (CV penalty)",0.32186029450020004
+location,"20 topic shares, gradient boosting",0.32977101079748294
+value,1 feature: share of reviews with any negative sentence (OLS),0.4604354966118434
+value,"20 topic shares, OLS",0.5250778871812585
+value,"20 topic shares, Lasso (CV penalty)",0.5250279819634773
+value,"20 topic shares, ridge (CV penalty)",0.5250162941441398
+value,"20 topic shares, gradient boosting",0.5146744788113046

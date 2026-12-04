@@ -1,0 +1,18 @@
+{
+ "transformer": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+ "sample": 120000,
+ "negative_share_in_sample": 0.054775,
+ "filter": "TF-IDF (1-2 grams) + logistic regression",
+ "threshold": 0.15498651513732467,
+ "held_out_recall": 0.9695678636640293,
+ "held_out_pass_share": 0.1729,
+ "held_out_average_precision": 0.7350653885786325,
+ "sentences": 3075355,
+ "distinct_sentences": 2533928,
+ "transformer_calls": 543485,
+ "negative_sentences": 140016,
+ "negative_sentence_share": 0.045528402412079255,
+ "reviews": 869743,
+ "reviews_with_a_negative_sentence": 68529,
+ "share_reviews_with_a_negative_sentence": 0.07879224092634261
+}
