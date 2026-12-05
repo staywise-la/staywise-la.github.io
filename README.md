@@ -27,7 +27,7 @@ Find a good-value stay in Los Angeles with one sentence. Built on public Inside 
 |---|--------|------------------------|--------------|
 | 1 | **Search** (core) | Type one sentence, get matching listings | MiniLM text embeddings + 30 logistic regression attribute heads to find candidates (BM25 baseline), then a MiniLM cross-encoder reranker; served on AWS Lambda. Planned: LLM query parsing, filters, image features |
 | 2 | **Price evaluation** | See if a listing is fairly priced ("14% below similar stays") | Linear regression, Lasso, random forest, boosting, kNN, quantile regression |
-| 3 | **Market map** | Understand each area at a glance | K-means and GMM on neighbourhood features, graph (spectral) clustering for connected regions |
+| 3 | **Market map** | Understand each area at a glance | K-means on shrunk neighbourhood features (GMM as a check), contiguous regions (Ward vs. spectral), and a test at the City of LA line |
 | 4 | **Review insights** | See the real downsides without reading 100 reviews | Sentence-level sentiment, clustering of negative sentences, regression of complaints on ratings, LLM summaries |
 
 Details, owners and to-do lists live in each module folder: [`modules/`](modules/).

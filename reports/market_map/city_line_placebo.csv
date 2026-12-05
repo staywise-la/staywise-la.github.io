@@ -1,0 +1,8 @@
+test,where,estimate,ci_low,ci_high,n
+fake line,2.0 km inside the City,0.0472,-0.0635,0.1336,21687
+fake line,1.5 km inside the City,-0.0303,-0.1450,0.1009,21687
+fake line,1.5 km outside the City,0.0678,-0.1648,0.3144,22094
+fake line,2.0 km outside the City,-0.0162,-0.2117,0.1380,22094
+border gap,across the city line,0.4712,0.4045,0.5359,34
+border gap,both inside the City,0.1077,0.0828,0.1355,39
+border gap,both outside the City,0.1542,0.1117,0.2000,30

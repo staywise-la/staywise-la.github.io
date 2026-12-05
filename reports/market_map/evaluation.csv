@@ -1,0 +1,4 @@
+method,k,silhouette,sil_ci_low,sil_ci_high,stability_ari_mean,stability_ari_p025,stability_ari_p975,quarter_ari_mar,quarter_ari_jun,smallest_cluster
+baseline: K-means on raw features,5,0.0306,0.0147,0.0466,0.4289,0.3087,0.6027,0.4765,0.5388,7
+first pass: standardized raw features,5,0.2070,0.1874,0.2252,0.7494,0.4951,0.8879,0.8039,0.8219,15
+"ours: shrunk features + price index, standardized",5,0.2303,0.2118,0.2480,0.8177,0.6666,0.9204,0.8383,0.9119,14

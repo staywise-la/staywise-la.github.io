@@ -80,7 +80,8 @@ The app reads JSON from `config.js → DATA_DIR`. It is `../data/mock/` now; swi
 |---|---|---|
 | `listings.json` | Joey | `{listings: [{id, name, neighbourhood, room_type, accommodates, bedrooms, price, min_nights, rating, n_reviews, is_bookable_next_year, attrs: {...}, text}]}` |
 | `price.json` | Price owner | `{"<id>": {low, mid, high, comps: ["<id>", ...]}}` |
-| `market.json` | Map owner | `{"<neighbourhood>": {market_type, median_price, short_stay_share, n_listings}}` |
+| `market.json` | Map owner | `{meta: {types: [{name, color, color_dark, blurb, n_areas, n_listings, median_price, price_vs_la, short_stay_share, ..., examples}], la_average, evaluation, city_line: {jump, jump_ci, bins, boundary, ...}, notes}, areas: {"<neighbourhood>": {group, region, n_listings, market_type, confidence, median_price, price_vs_la, short_stay_share, entire_home_share, private_room_share, pro_host_share, pool_share, beach_share, rating, hsr_share_short}}}`. `market_type` is null below 10 listings ("not enough data"); `confidence` is `"low"` for 10–29. Built by `modules/3_market_map/s05_export.py`; `map.js` loads the real file directly even while `DATA_DIR` points at mock data |
+| `neighbourhoods.geojson` | Map owner | Area shapes `{features: [{properties: {neighbourhood, group}, geometry: MultiPolygon}]}`, simplified (shared borders kept shared), 4 decimals |
 | `reviews.json` | Reviews owner | `{meta, listings: {"<id>": {n_reviews_used, n_translated, cons: [{topic, n_mentions, share, share_raw, above_area, example, example_lang?, example_orig?}]}}, areas: {"<neighbourhood>": {"<topic>": share}}, area_n, city, drivers: {"<score>": [{topic, coef, ci}]}, languages}`. The real file is `web/data/reviews.json`; `reviews.js` loads it directly even while `DATA_DIR` points at mock data |
 
 Keep each file under 20 MB. Never include reviewer names or host photos.

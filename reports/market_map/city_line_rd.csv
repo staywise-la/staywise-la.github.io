@@ -1,0 +1,14 @@
+outcome,label,jump,ci_low,ci_high,listings_inside,listings_outside,areas_inside,areas_outside,bandwidth_km,donut_km
+short,Short stays (under 30 nights),0.5471,0.4706,0.6631,6012,4589,64,40,1.0000,0.1500
+hsr,Shows a City of LA registration number,-0.3218,-0.3890,-0.2492,6012,4589,64,40,1.0000,0.1500
+entire,Entire home,-0.0344,-0.1200,0.0736,6012,4589,64,40,1.0000,0.1500
+guests,Guests,0.0259,-0.5102,0.7648,6012,4589,64,40,1.0000,0.1500
+bedrooms,Bedrooms,-0.2561,-0.5303,0.1268,6012,4589,64,40,1.0000,0.1500
+pool,Pool,0.1734,-0.1050,0.3432,6012,4589,64,40,1.0000,0.1500
+pro,Professional host (10+ listings),0.1550,-0.0015,0.2597,6012,4589,64,40,1.0000,0.1500
+rating,Rating,-0.0527,-0.1123,0.0297,6012,4589,64,40,1.0000,0.1500
+short_entire_homes,"Short stays, entire homes only",0.5210,0.4320,0.6538,4687,3638,62,40,1.0000,0.1500
+short_bw0.5_donut0.15,"Short stays, 0.5 km bandwidth, 150 m donut",0.5054,0.3991,0.6659,2579,2809,52,36,0.5000,0.1500
+short_bw2.0_donut0.15,"Short stays, 2.0 km bandwidth, 150 m donut",0.5830,0.5016,0.6894,9811,7068,81,49,2.0000,0.1500
+short_bw1.0_donut0.0,"Short stays, 1.0 km bandwidth, 0 m donut",0.3668,0.2566,0.4930,7234,6042,66,42,1.0000,0.0000
+short_bw0.5_donut0.0,"Short stays, 0.5 km bandwidth, 0 m donut",0.2422,0.0948,0.3961,3801,4262,56,38,0.5000,0.0000
