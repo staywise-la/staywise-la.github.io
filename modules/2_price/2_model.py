@@ -215,3 +215,6 @@ def run_pipeline() -> None:
     size_mb = web_out_path.stat().st_size / 1e6
     df.to_parquet(config.PROCESSED_DIR / "price" / "predictions.parquet", index=False)
     print(f"\n[Done] Exported web JSON to: {web_out_path} ({size_mb:.2f} MB)")
+
+if __name__ == "__main__":
+    run_pipeline()

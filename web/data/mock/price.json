@@ -7,7 +7,9 @@
   "comps": [
    "mock-2",
    "mock-3"
-  ]
+  ],
+  "good_deal": false,
+  "pct_vs_similar": 4.5
  },
  "mock-2": {
   "low": 240,
@@ -24,7 +26,9 @@
   "high": 240,
   "comps": [
    "mock-1"
-  ]
+  ],
+  "good_deal": true,
+  "pct_vs_similar": -18.0
  },
  "mock-4": {
   "low": 390,
