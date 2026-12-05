@@ -7,6 +7,8 @@ open-clip-torch
 
 # Module 2: price
 lightgbm
+statsmodels
+seaborn
 
 # Module 3: market map
 folium

@@ -2,7 +2,7 @@
 
 **Goal:** tell users whether a listing's price is fair, e.g. "14% below similar stays", with a price range instead of one number.
 
-**Owner:** _name_
+**Owner:** Jinseo
 
 ## Inputs
 
@@ -29,14 +29,28 @@
 - **Hedonic regression:** how many dollars per night a pool, pets allowed or an extra bedroom adds, with confidence intervals.
 - **Validate deal flags with the next quarter:** did flagged listings get more reviews, or did hosts raise prices?
 
+## How to run
+
+```bash
+pip install -r requirements-ml.txt      # LightGBM needs OpenMP: on a Mac, `brew install libomp`
+python modules/2_price/1_features.py    # data/processed/price/features.parquet
+python modules/2_price/2_model.py       # CV results, CQR range, kNN, good deals, web/data/price.json
+python modules/2_price/3_hedonic.py     # hedonic regression and next-quarter check (printed)
+python modules/2_price/4_figures.py     # reports/figures/price_*.png
+```
+
+Results and figures are on the report page (`web/report/#price`) and in the Fair price tab of the app.
+
 ## To-do
 
-- [ ] Feature table saved to `data/processed/price/`
-- [ ] Baselines + grouped CV
-- [ ] Random forest and LightGBM
-- [ ] Quantile models + coverage check
-- [ ] Deal flag + next-quarter validation
-- [ ] Export per-listing fair price range to `web/data/price.json` (shape: see "Data files" in `web/README.md`)
+- [x] Feature table saved to `data/processed/price/`
+- [x] Baselines + grouped CV
+- [x] Random forest and LightGBM
+- [x] Quantile models + coverage check (CQR)
+- [x] Deal flag + next-quarter validation
+- [x] Export per-listing fair price range to `web/data/price.json` (shape: see "Data files" in `web/README.md`)
+- [ ] Confidence intervals for MAE and MAPE
+- [ ] Choose the top amenities inside each fold (small leak today)
 
 ## Reminders
 
