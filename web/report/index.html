@@ -34,6 +34,25 @@
   table { min-width: 560px; }
   .todo { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--muted); background: var(--surface); margin-top: 14px; max-width: 720px; }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 0; } .toc { display: none; } .kv { grid-template-columns: repeat(2, 1fr); } }
+  /* Search report only: responsive, accessible HTML pipeline; no external diagram runtime. */
+  #search .search-flow { margin: 24px 0; }
+  #search .search-flow ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  #search .search-flow li { position: relative; padding: 14px 10px; border-top: 3px solid var(--accent); background: var(--surface); font-size: 14px; }
+  #search .search-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 45%; color: var(--accent); }
+  #search .search-flow strong, #search .search-flow span { display: block; }
+  #search .search-flow strong { color: var(--ink); margin-bottom: 8px; }
+  #search figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  #search caption { text-align: left; padding: 12px 16px; color: var(--ink); font-weight: 600; }
+  #search th[scope="row"] { text-transform: none; letter-spacing: normal; font-size: 14px; color: var(--ink-soft); }
+  #search .search-example { margin: 24px 0; padding: 4px 20px 12px; border-left: 3px solid var(--accent); background: var(--surface); }
+  #search blockquote { margin: 14px 0; color: var(--ink); }
+  #search .search-evidence { margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+  #search summary { cursor: pointer; font-weight: 600; }
+  #search code { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    #search .search-flow ol { grid-template-columns: 1fr; gap: 24px; }
+    #search .search-flow li:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -24px; }
+  }
 </style>
 </head>
 <body>
@@ -110,15 +129,107 @@
 
     <section id="search">
       <h2>1 · Natural-language search</h2>
-      <dl class="method">
-        <dt>Goal</dt><dd>Return the 10 listings whose descriptions best match a plain-language request.</dd>
-        <dt>Data split</dt><dd>Listings are grouped across all 4 quarters by listing ID and by exact description, so copies of the same text stay together. Groups are hashed into 70% train, 15% validation and 15% test. Models train on Dec and Mar, are tuned on Jun and are tested on Sep.</dd>
-        <dt>Stage 1: find candidates (v3)</dt><dd>A frozen MiniLM model turns each title and description into an embedding. On top of it, 30 logistic regression “attribute heads” learn to predict listed amenities from the text. BM25 keyword search is the baseline. Test answers come from each listing’s amenity list, which is never indexed as search text, so the search cannot see the answer. A query keeps the top 30 listings by embedding similarity plus the top 30 by attribute heads.</dd>
-        <dt>Stage 2: rerank (v6)</dt><dd>A MiniLM cross-encoder reads the query and each candidate description together and labels the pair <em>supported</em>, <em>contradicted</em> or <em>unknown</em>. Results are sorted by the supported score. It was trained on 233 real and 108 synthetic query–description pairs.</dd>
-        <dt>Serving</dt><dd>The model runs in a container on AWS Lambda (arm64), called from this website. It searches 5,010 bookable Sep 2026 listings (the test split), not every LA listing. The first query after an idle period can take about a minute while the model loads.</dd>
-        <dt>Not built yet</dt><dd>LLM query parsing, hard filters (area, price, guests, pets), review text and image features.</dd>
-      </dl>
-      <div class="todo">To add: query examples, Stage 1 test results.</div>
+      <p class="lead">Describe the stay you need. StayWise v30 combines explicit price and location filters with learned query understanding and listing-evidence models.</p>
+      <p>The research question is whether a system can distinguish what a traveler <em>requires</em> from what they merely <em>prefer</em>, then find descriptions that support those needs. Mentioning a dog does not always mean bringing one; mentioning parking does not establish that it is free overnight.</p>
+
+      <h3>Search scope and inputs</h3>
+      <div class="kv">
+        <div><b>39,386</b><span>eligible physical listings</span></div>
+        <div><b>33,257</b><span>description groups indexed</span></div>
+        <div><b>3</b><span>modeled semantic requirements</span></div>
+        <div><b>v30</b><span>integrated search release</span></div>
+      </div>
+      <p>The search corpus uses the <strong>2026-09-14 snapshot</strong>: 43,781 original rows, restricted to listings marked bookable in the next year with usable text. Four historical snapshots support data preparation and experiments; they are not combined as simultaneous inventory. Titles and descriptions provide semantic evidence. Generic template descriptions fall back to the listing title. Reviews are not yet used by the search model.</p>
+      <p>Prices, areas, guest capacity, bedrooms, stay length and room type are structured constraints. Amenity lists are never indexed as search text or used as oracle filters during semantic inference. The current learned concepts are ordinary guest-dog permission, a guest-usable cooking stove, and free overnight parking.</p>
+
+      <h3 id="search-pipeline">From a request to ranked results</h3>
+      <figure class="search-flow" aria-labelledby="search-flow-caption">
+        <ol>
+          <li><strong>1. Parse intent</strong><span>Separate hard filters, required needs and preferences.</span></li>
+          <li><strong>2. Filter the corpus</strong><span>Check physical listings first, then choose eligible duplicate-group representatives.</span></li>
+          <li><strong>3. Retrieve candidates</strong><span>Combine semantic similarity, learned attribute projections and topic routes.</span></li>
+          <li><strong>4. Assess evidence</strong><span>Predict supported, contradicted or unknown for each requested topic.</span></li>
+          <li><strong>5. Rank and explain</strong><span>Require all mandatory gates to pass. Keep uncertain candidates separate.</span></li>
+        </ol>
+        <figcaption id="search-flow-caption">Figure 1. Full-corpus retrieval followed by candidate-level evidence scoring. A missed first-stage candidate cannot be recovered by later scoring.</figcaption>
+      </figure>
+      <p>Hard filters run <strong>before deduplication</strong>: if an indexed representative fails a price or area constraint but another member passes, the eligible member can still be returned. Text and form constraints are combined by intersection or stricter bounds. When both budget and stay length are supplied, the historical quote must use the same number of nights, preventing a monthly per-night quote from being treated as a short-stay price.</p>
+      <p>Retrieval covers the entire eligible group index, rather than the old 5,010-listing test subset. It combines dense MiniLM similarity and learned attribute scores, with additional topic-centroid routes. Detailed evidence scoring is applied to the candidate union, not exhaustively to every listing. Full-corpus scope therefore does not imply perfect recall.</p>
+
+      <h3>What is learned, and what is filtered?</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Search model components"><table>
+        <caption>Components in integrated-v30</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Method</th><th scope="col">Decision</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Structured constraints</th><td>Explicit field parsing and comparisons</td><td>Price, listed area, excluded area, guests, bedrooms, nights and room type</td></tr>
+          <tr><th scope="row">Query understanding</th><td>Fine-tuned MiniLM heads for pets and kitchen; retained v21 heads for parking and unsupported requests</td><td>Absent, preferred or required per topic, plus an unsupported-request flag</td></tr>
+          <tr><th scope="row">Candidate retrieval</th><td>Frozen semantic encoder, learned attribute projection and topic routes</td><td>Candidate pool from the full hard-filtered index</td></tr>
+          <tr><th scope="row">Listing evidence</th><td>Validated supervised text classifiers and semantic features; kitchen retains its earlier text/context model</td><td>Support and contradiction thresholds selected in validation</td></tr>
+          <tr><th scope="row">Ranking</th><td>All required evidence gates must pass; preferences affect order</td><td>Model-accepted results and a separate needs-verification list</td></tr>
+        </tbody>
+      </table></div>
+      <p>The final system is a hybrid pipeline, not a single end-to-end cross-encoder. Earlier experiments used BM25 and a MiniLM cross-encoder as comparisons; v30 does not use BM25 at inference. Source-span patterns select potentially relevant sentences, while supervised classifiers make semantic decisions. Scores are not calibrated probabilities, and quoted source spans are not independently verified explanations.</p>
+
+      <h3>Training and annotation</h3>
+      <p>Query labels describe required topics, preferred topics and unsupported needs. Listing labels distinguish <strong>supported</strong>, <strong>contradicted</strong> and <strong>unknown</strong>. Missing evidence is not automatically a negative label. An owner's pet does not establish permission for guest dogs, and a bare mention of parking does not establish free overnight parking. The labeling policy permits inference from full or fully equipped kitchens, while a kitchenette alone can remain unknown.</p>
+      <p>We combined real listing evidence with AI-authored contrast examples for negation, context and necessity. Labels are primarily AI-authored or AI-assigned, with some user review; they are not a fully independent human benchmark. Previously inspected tests that informed improvements became development data. Listing experiments checked listing IDs, shared hosts across snapshots and near-duplicate descriptions to reduce leakage.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Final query model training split"><table>
+        <caption>Final query experiment: split and model selection</caption>
+        <thead><tr><th scope="col">Split</th><th scope="col">Queries</th><th scope="col">Use</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Training</th><td>3,267</td><td>Fit model parameters</td></tr>
+          <tr><th scope="row">Validation</th><td>86</td><td>Select checkpoint and combinations of old/new classification heads</td></tr>
+          <tr><th scope="row">Reserved new test</th><td>24</td><td>Evaluate after freezing model choices and file hashes</td></tr>
+        </tbody>
+      </table></div>
+      <p>All six MiniLM transformer layers and the classification heads were trained, with the embedding table frozen. The objective averages four class-weighted cross-entropy losses: three topic-state heads and one unsupported-request head. AdamW used an encoder learning rate of 10<sup>−5</sup>, a head learning rate of 3 × 10<sup>−4</sup>, batch size 24 and eight epochs. Validation selected epoch 7 and only the new pets/kitchen heads. The experiment used seed 271206. No threshold was fitted on the reserved 24-query test.</p>
+
+      <h3>Experiments and release decisions</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Search experiments and decisions"><table>
+        <caption>Changes were retained only when the evaluation supported them</caption>
+        <thead><tr><th scope="col">Experiment</th><th scope="col">Observation</th><th scope="col">Decision</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Larger candidate pools</th><td>Coverage gains can introduce more difficult cases and false matches.</td><td>Retain the validated retrieval settings.</td></tr>
+          <tr><th scope="row">More labels, partial-layer tuning and pairwise evidence models</th><td>No sufficiently consistent benefit to justify broad replacement.</td><td>Retain the baseline components.</td></tr>
+          <tr><th scope="row">Six-layer query fine-tuning</th><td>Selected pets/kitchen heads improved validation and the reserved query comparison.</td><td>Adopt these two heads in v30.</td></tr>
+          <tr><th scope="row">Calibrated NLI parking model</th><td>On 32 targeted sources, both models accepted 11 cases, all labeled supported.</td><td>No demonstrated improvement; retain the original evidence model.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="search-results">Results: query understanding</h3>
+      <p><strong>Exact match</strong> requires the complete set of required topics, preferred topics and the unsupported-request flag to match the annotation. This measures query interpretation, not whether every returned listing is suitable.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Query understanding results"><table>
+        <caption>Comparison on the same queries within each split</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Retained baseline parser</th><th scope="col">v30 query parser</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Validation exact match (model selection)</th><td>67/86 (77.9%)</td><td>77/86 (89.5%)</td></tr>
+          <tr><th scope="row">Reserved test exact match</th><td>12/24 (50.0%)</td><td>17/24 (70.8%)</td></tr>
+          <tr><th scope="row">Missed unsupported requests on the test</th><td>2</td><td>2</td></tr>
+        </tbody>
+      </table></div>
+      <p>Six test queries improved and one regressed, for a net gain of five. Seven queries still contain at least one error. The 20.8-percentage-point increase comes from a small AI-authored sample; we make no statistical-significance claim and do not report it as full-corpus accuracy. Confidence intervals and a larger independent human evaluation remain outstanding. This now-disclosed test must not be reused as an unseen test for future revisions.</p>
+      <div class="search-example">
+        <h3>A success and a remaining failure</h3>
+        <blockquote>“We are travelling without the dog this time. The car, however, needs somewhere free to stay overnight.”</blockquote>
+        <p>The new parser correctly retains parking without adding a pet requirement. Compound necessity remains difficult: wording that requires both dog permission and a stove before the trip can happen can still lose the kitchen requirement.</p>
+      </div>
+      <p>Listing evidence remains a separate bottleneck. In a targeted 32-source kitchen test, the retained model accepted 16 sources: 11 were labeled supported and five unknown. Unknown does not prove the property lacks a kitchen, but its text does not justify a confident match. These targeted-source counts are not population-level precision estimates.</p>
+
+      <h3>Implementation checks and limits</h3>
+      <p>Fourteen hard-filter tests and eight integrated search scenarios passed. Integration checks covered structured constraints, preference handling, unsupported requests, unknown locations and empty hard-filter results. Exported listing scores matched frozen reference outputs; HTTP search and a search from the extracted delivery package also passed. These checks validate implementation behavior, not general semantic accuracy.</p>
+      <ul>
+        <li>Supported semantic needs are limited to guest dogs, usable stove cooking and free overnight parking. Quietness, pools, detailed breed/size restrictions and arbitrary negative property requirements are not fully modeled.</li>
+        <li>Parsing can still miss unsupported requests. Users should check the interpreted requirements and use the manual correction controls when needed.</li>
+        <li>Historical quotes are not live prices, fees or date-specific availability. Area filters use listed neighbourhoods, not travel time or landmark-radius search.</li>
+        <li>Finite candidate retrieval can miss relevant listings. No confident result does not prove that no suitable listing exists in the corpus.</li>
+        <li>Full-corpus Recall@K, nDCG and representative end-to-end precision require stronger independent relevance judgments. Cold/warm latency and deployment load have not been benchmarked systematically.</li>
+      </ul>
+      <details class="search-evidence">
+        <summary>Experiment provenance and reproducibility</summary>
+        <p>Release: <code>integrated-v30</code>. Query adapter: <code>neural_query_v27</code>, with selected pets/kitchen heads. Listing models, gates, index and hard filters retain the validated v22 behavior. Model choices and test inputs were frozen before the final comparison.</p>
+        <p>The team delivery package contains <code>evaluation/evaluation.json</code>, <code>integration_verification.json</code>, <code>http_verification.json</code>, <code>release_decision.json</code> and <code>research/query_v27/protocol.json</code>, along with training/validation/test records and file hashes. These are experiment locators, not public downloads. The code archive is supplementary research provenance, not a standalone retraining environment for all historical models.</p>
+        <p>The core search runs locally without an external LLM API. The website uses a Python inference backend; GitHub Pages serves the frontend. Model weights and listing data stay outside GitHub. Team distribution: see the team Drive link in the pinned group message.</p>
+      </details>
     </section>
 
     <section id="price">
@@ -181,15 +292,16 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Module</th><th>Metric</th><th>Baseline</th><th>Ours</th></tr></thead>
         <tbody>
-          <tr><td>Search, stage 1</td><td>Recall@10 · nDCG@10 on the 5,010 Sep test listings</td><td class="pending">BM25 keyword: pending</td><td class="pending">Pending</td></tr>
-          <tr><td>Search, stage 2</td><td>Support@3 · contradiction@3 (AI-labelled, 34 listings, 3 intents)</td><td>Earlier learned ranker (v5): 33.33% · 33.33%</td><td>Cross-encoder (v6): 55.56% [33.33%, 66.67%] · 11.11% [0%, 33.33%]</td></tr>
+          <tr><td>Search, query understanding (v30)</td><td>Exact match on 24 reserved AI-authored queries</td><td>Retained parser: 12/24 (50.0%)</td><td>v30: 17/24 (70.8%); 6 improved, 1 regressed; CIs not estimated</td></tr>
+          <tr><td>Search, listing evidence (v30)</td><td>Targeted kitchen-source check, 32 sources</td><td>Retained model</td><td>16 accepted: 11 supported, 5 unknown; not a full-corpus estimate</td></tr>
+          <tr><td>Search, full-corpus retrieval (v30)</td><td>Recall@K · nDCG · representative end-to-end precision</td><td class="pending">Independent relevance judgments needed</td><td class="pending">Not established by the query test</td></tr>
           <tr><td>Search</td><td>Latency, cold start vs. warm</td><td>—</td><td class="pending">Pending</td></tr>
           <tr><td>Fair price</td><td>MAE · MAPE · 80% range coverage (neighbourhood-grouped 5-fold CV, 20,419 Sep 2026 short stays)</td><td>Median price: $208.55 · 71.4% · —</td><td>LightGBM: $103.82 · 26.7% · 80.3% after CQR (66.8% before); CIs pending</td></tr>
           <tr><td>Market map</td><td>Silhouette · bootstrap stability (ARI) · Jun vs. Sep agreement (ARI), K = 5, 184 areas</td><td>K-means on raw features: 0.03 [0.01, 0.05] · 0.43 [0.31, 0.60] · 0.54</td><td>Shrunk features + price index: 0.23 [0.21, 0.25] · 0.82 [0.67, 0.92] · 0.91</td></tr>
           <tr><td>Review insights</td><td>Topic accuracy on 200 held-out negative sentences (AI-labelled, 21 classes)</td><td>Keyword rules: 59.5% [52.5%, 66.0%]</td><td>Logistic regression on embeddings: 71.5% [65.0%, 77.5%] · K-means clusters (K=24): 55.0% [48.0%, 62.0%]</td></tr>
         </tbody>
       </table></div>
-      <p>Search, stage 2: support@3 is the share of the top 3 results whose description supports the request; contradiction@3 is the share that contradicts it. Brackets are 95% bootstrap intervals over only 3 intents (dogs, free overnight parking, stove cooking), so they are very wide and no significance is claimed. The cross-encoder was chosen after looking at these test results, so they are not an independent test. A frozen document-similarity baseline had higher support@3 (66.67%) but more contradictions (16.67%).</p>
+      <p>Search v30: query exact match requires all required topics, preferred topics and the unsupported-request flag to agree with the label. The 24-query comparison was evaluated after model choices were frozen; it is small and AI-authored, and no statistical significance is claimed. Validation results (67/86 to 77/86) were used for model selection, not independent testing. Listing-evidence checks and implementation tests measure different things. See <a href="#search-results">Search results and limitations</a> for definitions and failure cases.</p>
       <p>Market map: stability is the mean ARI between the full solution and K-means re-run on each of 200 resamples of listings within every area; its brackets span the middle 95% of those resamples, not a confidence interval of the mean. Silhouette brackets are 95% bootstrap intervals over areas, each computed on that method's own standardized features. Jun vs. Sep clusters the June snapshot separately and compares it with September. Our first pass (the same raw features, standardized, price on a log scale) scores 0.21 [0.19, 0.23] · 0.75 [0.50, 0.89] · 0.82; the gain from shrinkage and the price index is mostly stability.</p>
     </section>
 
@@ -199,8 +311,8 @@
         <li>Prices are scraped quotes for one date range, not booking prices.</li>
         <li>Inside Airbnb is a snapshot, so some listings may be gone.</li>
         <li>No reviewer names or host photos are shown; listing photos are not redistributed.</li>
-        <li>Search labels (training and test) were made by an AI model and have not been checked by people yet.</li>
-        <li>Search covers 5,010 bookable Sep 2026 listings, not every listing in LA. It ranks text only and can still put a listing that says “no pets” near the top for a dog query.</li>
+        <li>Search labels are primarily AI-authored or AI-assigned, with some user review; a larger independent human benchmark is still needed.</li>
+        <li>Search v30 indexes 39,386 eligible Sep 2026 listings in 33,257 description groups. It applies hard filters and learned evidence gates, but candidate omissions, negation errors and unsupported assumptions can still produce unsuitable results.</li>
         <li>Not affiliated with Airbnb.</li>
       </ul>
     </section>
