@@ -25,7 +25,7 @@ Find a good-value stay in Los Angeles with one sentence. Built on public Inside 
 
 | # | Module | What it does for users | Main methods |
 |---|--------|------------------------|--------------|
-| 1 | **Search** (core) | Type one sentence, get matching listings | MiniLM text embeddings + 30 logistic regression attribute heads to find candidates (BM25 baseline), then a MiniLM cross-encoder reranker; served on AWS Lambda. Planned: LLM query parsing, filters, image features |
+| 1 | **Search** (core) | Type one sentence, get matching listings | Integrated search v30: a learned query parser (no LLM) turns the sentence into hard filters (area, price, guests, bedrooms, nights, room type) and must-haves (dog, kitchen, free parking); MiniLM retrieval over 39,386 listings, then evidence checks on each description. Served on AWS Lambda. Earlier v6 (MiniLM cross-encoder) kept as a fallback |
 | 2 | **Price evaluation** | See if a listing is fairly priced ("14% below similar stays") | Linear regression, Lasso, random forest, boosting, kNN, quantile regression |
 | 3 | **Market map** | Understand each area at a glance | K-means on shrunk neighbourhood features (GMM as a check), contiguous regions (Ward vs. spectral), and a test at the City of LA line |
 | 4 | **Review insights** | See the real downsides without reading 100 reviews | Sentence-level sentiment, clustering of negative sentences, regression of complaints on ratings, LLM summaries |
@@ -70,7 +70,7 @@ staywise-la.github.io/
 ├── reports/                ← proposal, final report, slides, figures/
 ├── tests/                  ← tests for shared code
 └── .github/                ← PR template, CODEOWNERS, workflows/
-    └── workflows/          ← pages.yml (website), lambda.yml (search backend)
+    └── workflows/          ← pages.yml (website), lambda-v30.yml (search backend), lambda.yml (v6 fallback)
 ```
 
 ## Getting started
@@ -152,7 +152,7 @@ staywise-la.github.io/
 ## Website
 
 - **Published with GitHub Pages** at https://staywise-la.github.io, from the `web/` folder by `.github/workflows/pages.yml`.
-- **Search runs on AWS Lambda.** `.github/workflows/lambda.yml` builds the container in `deploy/lambda/` and deploys it to AWS Lambda (us-east-2) when the search code changes on `main`. The model files come from a private S3 bucket, never from git.
-- **The website calls it** through the Lambda Function URL set as `API_BASE` in `web/app/config.js`. The first search after an idle period can take about a minute.
+- **Search runs on AWS Lambda.** `.github/workflows/lambda-v30.yml` builds `deploy/lambda/Dockerfile.v30` and deploys the function `staywise-search-v30` (us-east-2) when the search code changes on `main`. The model files come from a private S3 bucket (`v30/`), never from git. The earlier v6 function (`lambda.yml`) still runs as a fallback.
+- **The website calls it** through the Lambda Function URL set as `API_BASE` in `web/app/config.js`. To roll back to v6, swap the two `API_BASE` lines there. The first search after an idle period can take about a minute, and at most 2 searches run at once (more get a "busy" message).
 - **The other tabs** still read sample JSON from `web/data/mock/` until real files are exported.
 - **Not built yet:** LLM query parsing and the `/api/ask` question-answering endpoint.

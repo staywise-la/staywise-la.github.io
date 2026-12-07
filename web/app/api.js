@@ -19,8 +19,10 @@ async function post(path, body) {
   }
 }
 
-// Learned search (MiniLM cross-encoder). Nonempty filters are rejected by the backend.
-// Response: { ok, model, results: [{ listing_id, listing, score, evidence_label, class_scores, why }], parsed, ms, corpus_size }
+// Integrated search v30 (deploy/lambda/handler_v30.py). The query text alone is enough:
+// the backend parses area, price, guests and must-haves from it. HTTP 429 = busy.
+// Response: { ok, version, status, message, original_messages, hard_filters, parsed, counts,
+//             results: [listing + conditions], needs_verification: [same], elapsed_seconds }
 export const search = (query, filters = {}) => post("/api/search", { query, filters });
 
 // NOT BUILT YET: no backend serves /api/ask, so this returns { ok: false } for now.
