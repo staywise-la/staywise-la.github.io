@@ -1,0 +1,29 @@
+# v30 integrated search for AWS Lambda (arm64). Build from the repository root:
+#   docker build --platform linux/arm64 -f deploy/lambda/Dockerfile.v30 .
+# The model files are NOT in git. The deploy workflow (lambda-v30.yml) downloads them
+# from S3 into data/lambda-model-v30/ (ignored by .gitignore) before building:
+#   data/lambda-model-v30/serving_integrated_v30/   manifest, catalog, models.pkl, query.pt, ...
+#   data/lambda-model-v30/minilm-local/             base MiniLM encoder and tokenizer
+# Python 3.13: the version Arfiace tested v30 with (3.13.1). The v6 image is unchanged.
+FROM public.ecr.aws/lambda/python:3.13
+
+# Lambda's file system is read-only except /tmp; the models are loaded offline.
+ENV HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    HF_HOME=/tmp/hf \
+    TOKENIZERS_PARALLELISM=false \
+    MODEL_DIR=/opt/model
+
+COPY deploy/lambda/requirements-v30.txt deploy/lambda/constraints-v30.txt /tmp/
+RUN pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu && \
+    pip install --no-cache-dir -r /tmp/requirements-v30.txt -c /tmp/constraints-v30.txt && \
+    python -c "import sklearn, torch, numpy; assert sklearn.__version__ == '1.9.1', sklearn.__version__; print('sklearn', sklearn.__version__, 'torch', torch.__version__, 'numpy', numpy.__version__)"
+
+# Arfiace's code, unchanged, in the same layout as the repo (staywise_release.py at the root).
+COPY staywise_release.py ${LAMBDA_TASK_ROOT}/
+COPY modules/1_search/integrated_search ${LAMBDA_TASK_ROOT}/modules/1_search/integrated_search
+COPY modules/1_search/parser_v21.py modules/1_search/scoped_v19.py modules/1_search/neural_query_v25.py ${LAMBDA_TASK_ROOT}/modules/1_search/
+COPY deploy/lambda/handler_v30.py ${LAMBDA_TASK_ROOT}/
+COPY data/lambda-model-v30/ /opt/model/
+
+CMD ["handler_v30.handler"]

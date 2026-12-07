@@ -1,0 +1,11 @@
+# v30 integrated search: the core packages Arfiace tested with
+# (StayWise-ML-v30 requirements.txt). torch is installed separately from the
+# CPU-only index (see Dockerfile.v30). scikit-learn must stay at exactly 1.9.1:
+# models.pkl is a pickle and only loads with the version that wrote it.
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+transformers==5.22.2
+sentence-transformers==6.2.0
+threadpoolctl==3.8.0
+safetensors==0.8.0

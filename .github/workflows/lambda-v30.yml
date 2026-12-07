@@ -1,0 +1,155 @@
+# Build the v30 integrated search backend and deploy it to AWS Lambda (us-east-2)
+# as a second function, staywise-search-v30. The v6 function and its workflow
+# (lambda.yml) are not touched. Runs when the v30 code or these deploy files
+# change on main, or by hand.
+#
+# Needs the same repository secrets as lambda.yml:
+#   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY  IAM user staywise-github-actions
+#   MODEL_BUCKET                              S3 bucket; v30 files under v30/
+# S3 layout: v30/serving_integrated_v30/ (7 files) and v30/minilm-local/ (10 files).
+# The Lambda runs as the IAM role staywise-search-lambda-role.
+# Actions logs are public for this repo, so the AWS account ID is masked and
+# no query text is printed.
+
+name: Deploy search backend v30
+
+on:
+  push:
+    # search/v30-integrated: lets the branch deploy the v30 function before the PR is
+    # merged (a hand-started run needs the workflow on main). It never touches v6.
+    branches: [main, search/v30-integrated]
+    paths:
+      - "staywise_release.py"
+      - "modules/1_search/integrated_search/**"
+      - "modules/1_search/parser_v21.py"
+      - "modules/1_search/scoped_v19.py"
+      - "modules/1_search/neural_query_v25.py"
+      - "deploy/lambda/handler_v30.py"
+      - "deploy/lambda/Dockerfile.v30"
+      - "deploy/lambda/requirements-v30.txt"
+      - "deploy/lambda/constraints-v30.txt"
+      - ".github/workflows/lambda-v30.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lambda-search-v30
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-2
+  FUNCTION: staywise-search-v30
+  ECR_REPO: staywise-search-v30
+  EXEC_ROLE: staywise-search-lambda-role
+  SITE_ORIGIN: https://staywise-la.github.io
+  MODEL_DIR: data/lambda-model-v30
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Mask the AWS account ID
+        run: |
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$ACCOUNT"
+          echo "ACCOUNT=$ACCOUNT" >> "$GITHUB_ENV"
+
+      - name: Download the v30 model files from S3 and check their hashes
+        run: |
+          aws s3 sync "s3://${{ secrets.MODEL_BUCKET }}/v30/" "$MODEL_DIR/" --only-show-errors --exclude "*.sqlite*"
+          for f in manifest.json catalog.json models.pkl query.pt query_config.json reference.json retrieval.npz; do
+            test -f "$MODEL_DIR/serving_integrated_v30/$f" || { echo "::error::Missing serving_integrated_v30/$f in S3 v30/"; exit 1; }
+          done
+          for f in config.json model.safetensors tokenizer.json tokenizer_config.json vocab.txt modules.json 1_Pooling/config.json; do
+            test -f "$MODEL_DIR/minilm-local/$f" || { echo "::error::Missing minilm-local/$f in S3 v30/"; exit 1; }
+          done
+          # The engine checks these hashes at startup too; failing here saves a build.
+          python3 - <<'EOF'
+          import hashlib, json, os, pathlib
+          root = pathlib.Path(os.environ['MODEL_DIR'])
+          m = json.loads((root / 'serving_integrated_v30/manifest.json').read_text())
+          checks = [(root / 'serving_integrated_v30' / n, h) for n, h in m['files'].items()]
+          checks += [(root / 'minilm-local' / n, h) for n, h in m['base_model_sha256'].items()]
+          bad = [str(p) for p, h in checks if hashlib.sha256(p.read_bytes()).hexdigest() != h]
+          assert not bad, f'hash mismatch: {bad}'
+          print(f"{m['version']}: {len(checks)} files match the manifest")
+          EOF
+          du -sh "$MODEL_DIR"/*
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push the image
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/$ECR_REPO:${GITHUB_SHA::12}"
+          docker build --platform linux/arm64 --provenance=false -f deploy/lambda/Dockerfile.v30 -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          echo "Image size (uncompressed): $(docker image inspect "$IMAGE" --format '{{.Size}}' | awk '{printf "%.2f GB", $1/1e9}')" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create or update the Lambda function
+        run: |
+          if aws lambda get-function --function-name "$FUNCTION" > /dev/null 2>&1; then
+            aws lambda update-function-code --function-name "$FUNCTION" --image-uri "$IMAGE" > /dev/null
+            aws lambda wait function-updated-v2 --function-name "$FUNCTION"
+          else
+            aws lambda create-function --function-name "$FUNCTION" \
+              --package-type Image --code "ImageUri=$IMAGE" \
+              --role "arn:aws:iam::$ACCOUNT:role/$EXEC_ROLE" \
+              --architectures arm64 --memory-size 3008 --timeout 120 > /dev/null
+            aws lambda wait function-active-v2 --function-name "$FUNCTION"
+          fi
+
+      - name: Reserve concurrency (2)
+        run: |
+          if aws lambda put-function-concurrency --function-name "$FUNCTION" --reserved-concurrent-executions 2 > /dev/null 2> concurrency.err; then
+            echo "Reserved concurrency: 2" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Could not reserve concurrency 2: $(cat concurrency.err)"
+            echo "Reserved concurrency: not set ($(cat concurrency.err))" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Create or update the public Function URL (CORS for the website only)
+        run: |
+          CORS="{\"AllowOrigins\":[\"$SITE_ORIGIN\"],\"AllowMethods\":[\"POST\"],\"AllowHeaders\":[\"content-type\"],\"MaxAge\":3600}"
+          if aws lambda get-function-url-config --function-name "$FUNCTION" > /dev/null 2>&1; then
+            aws lambda update-function-url-config --function-name "$FUNCTION" --auth-type NONE --cors "$CORS" > /dev/null
+          else
+            aws lambda create-function-url-config --function-name "$FUNCTION" --auth-type NONE --cors "$CORS" > /dev/null
+            aws lambda add-permission --function-name "$FUNCTION" --statement-id public-function-url \
+              --action lambda:InvokeFunctionUrl --principal "*" --function-url-auth-type NONE > /dev/null
+            aws lambda add-permission --function-name "$FUNCTION" --statement-id public-function-url-invoke \
+              --action lambda:InvokeFunction --principal "*" --invoked-via-function-url > /dev/null \
+              || echo "::warning::Could not add lambda:InvokeFunction for the Function URL; check the smoke test."
+          fi
+          URL=$(aws lambda get-function-url-config --function-name "$FUNCTION" --query FunctionUrl --output text)
+          echo "URL=$URL" >> "$GITHUB_ENV"
+          echo "Function URL: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test (cold start, warm latency, every status)
+        run: python3 deploy/lambda/smoke_v30.py "$URL" "$SITE_ORIGIN" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Memory used vs. configured
+        run: |
+          # One direct invocation with the log tail returns Lambda's REPORT line.
+          python3 -c "import json; print(json.dumps({'requestContext': {'http': {'method': 'POST'}}, 'rawPath': '/api/search', 'headers': {'content-type': 'application/json'}, 'body': json.dumps({'query': 'I need to bring my dog.', 'filters': {'areas': ['Pasadena']}})}))" > event.json
+          if aws lambda invoke --function-name "$FUNCTION" --payload fileb://event.json --log-type Tail \
+               --query LogResult --output text out.json > tail.b64 2> invoke.err; then
+            REPORT=$(base64 -d tail.b64 | grep -o 'Duration.*' | tail -1)
+            echo "Lambda report: $REPORT" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Could not read memory use: $(cat invoke.err)"
+          fi
+          aws ecr describe-images --repository-name "$ECR_REPO" --image-ids "imageTag=${GITHUB_SHA::12}" \
+            --query 'imageDetails[0].imageSizeInBytes' --output text \
+            | awk '{printf "Image size in ECR (compressed): %.2f GB\n", $1/1e9}' >> "$GITHUB_STEP_SUMMARY"
