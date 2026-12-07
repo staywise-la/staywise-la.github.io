@@ -1,0 +1,5 @@
+{
+  "query": "Strictly improve fresh exact count without increasing missed unsupported requirements.",
+  "documents": "Strictly reduce false acceptances, retain >=90% baseline supported, no more explicit contradictions. Ties do not justify replacing a component.",
+  "future": "After using these findings to tune, reserve new tests."
+}

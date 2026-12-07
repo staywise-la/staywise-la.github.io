@@ -1,0 +1,87 @@
+{
+  "query": {
+    "method": "neural_query_v27",
+    "validation_exact": 77,
+    "tie_priority": 1
+  },
+  "query_options": [
+    {
+      "method": "baseline",
+      "validation_exact": 67,
+      "tie_priority": 2
+    },
+    {
+      "method": "neural_query_v27",
+      "validation_exact": 77,
+      "tie_priority": 1
+    },
+    {
+      "method": "nli_calibrated_v29",
+      "validation_exact": 71,
+      "tie_priority": 0
+    }
+  ],
+  "documents": {
+    "parking": {
+      "method": "nli_calibrated_v29",
+      "config": {
+        "kind": "calibrated_nli",
+        "quadratic": false,
+        "C": 0.1,
+        "mode": "standalone",
+        "support_threshold": 0.55,
+        "contradiction_threshold": 0.1,
+        "validation": {
+          "accepted": 26,
+          "supported": 25,
+          "contradicted": 0,
+          "unknown": 1,
+          "precision": 0.9615384615384616
+        },
+        "stress": {
+          "accepted": 0,
+          "supported": 0,
+          "contradicted": 0,
+          "unknown": 0,
+          "precision": 0
+        }
+      }
+    },
+    "kitchen": {
+      "method": "baseline",
+      "config": {
+        "key": [
+          -2,
+          1,
+          52,
+          -5,
+          1
+        ],
+        "kind": "baseline",
+        "validation": {
+          "accepted": 57,
+          "supported": 52,
+          "contradicted": 0,
+          "unknown": 5,
+          "precision": 0.9122807017543859
+        },
+        "stress": {
+          "accepted": 3,
+          "supported": 1,
+          "contradicted": 0,
+          "unknown": 2,
+          "precision": 0.3333333333333333
+        }
+      }
+    }
+  },
+  "pets_document": "baseline",
+  "criteria": "Validation-only selection; tie favors baseline then smaller/faster local model. Do not choose components using test results.",
+  "source_freezes": {
+    "neural_query_v27": "bc71e2260bfdf14b64e48c41fdb04130d3ea90576cbe68ae7b69a58266af766f",
+    "pair_evidence_v26": "8e4f6f31da1920c4552f22623c9598fa72b97c38643f662bda3977639d38c6b0",
+    "nli_calibrated_v29": "ff8206e8e3baa8ebcffea213824814b327a982278769ffa62b4a45fb70a15292"
+  },
+  "query_test_sha256": "363e3fa25466df4f43927d16d6e19a28f0f456fec5e08907c298c8772498cb49",
+  "document_test_labels_sha256": "7eada0b902b97a83f083fd84cf9ef699c23daa809001f7778e1b9546f6f94956"
+}

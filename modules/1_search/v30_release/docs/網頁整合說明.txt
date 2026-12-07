@@ -1,0 +1,38 @@
+StayWise v30 網頁介接
+
+推薦：在團隊 Python 後端啟動時執行一次：
+    from staywise_release import load_search
+    engine = load_search()
+每次收到搜尋請求：
+    result = engine.search(query=payload['query'], filters=payload.get('filters'),
+                           semantic_override=payload.get('semantic_override'), limit=payload.get('limit',10))
+模型常駐記憶體，不要每次請求重新載入。此物件內部鎖定搜尋；避免啟動大量 worker 各自複製模型。服務需可寫入 bundle 目錄以建立 SQLite 快取。
+後端需自行處理驗證、請求長度、排隊／逾時、TLS、日誌與部署設定。此包沒有替團隊公開部署。
+
+現成本機 API（完整範例在 modules/1_search/integrated_server.py）
+GET /api/health：ready 為 true 才能查詢；info.areas 提供可選地區。
+POST /api/search，Content-Type: application/json：
+{"query":"I need to bring my dog and use a stove.","filters":{"areas":["Pasadena"],"max_price":350,"guests":2},"limit":10}
+
+可用 filters：min_price、max_price、min_price_exclusive、max_price_exclusive、areas、exclude_areas、guests、bedrooms、nights、room_type。
+areas/exclude_areas 為陣列，值須來自 info.areas。room_type 是 Entire home/apt、Private room、Shared room、Hotel room 之一。
+文字與表單硬條件取交集／更嚴格界限；衝突會報錯，不會默默放寬。預算與晚數同時指定時只接受相同報價晚數的歷史價格。
+手動修正語意條件可加：
+"semantic_override":{"requirements":["kitchen"],"preferences":["pets"]}
+此欄位取代文字推斷的設施需求，不取代硬條件。只允許 pets、parking、kitchen。不要默認傳空 override，否則會清除使用者的語意需求。
+
+回傳處理：
+status=matches：顯示 results；保留 parsed、hard_filters、notes。
+status=needs_clarification：顯示 issues，請使用者修改條件。
+status=no_hard_matches：硬條件後沒有房源。
+status=no_confident_matches：候選未通過模型；不可說全庫絕對沒有符合者。
+needs_verification 是另列待確認候選，不能混入「完全符合」清單。
+conditions 內的分數不是校準機率；source_spans 是原文片段，不是獨立驗證的理由。
+HTTP 400 請求錯誤、409 正在處理其他搜尋、503 未就緒、500 內部錯誤。
+examples/search_client.js 提供 fetch 包裝；處理結果時用 textContent 或框架安全文字渲染，勿將來源描述直接當 HTML。
+
+GitHub Pages 整合：
+不能只把此壓縮檔放進前端就上線。需將模型放在可跑 Python 的後端，前端呼叫該後端 URL。
+目前示範服務只綁定 127.0.0.1，限制 Host/Origin，未啟用跨來源。不要直接拿它當公開後端或單純關掉檢查。
+團隊後端可直接引用 load_search()，由原有框架處理公開端點；如跨來源，僅允許團隊前端來源並設定 HTTPS。
+公開網頁的 localhost 指的是訪客電腦，不能用來連線到模型提供者的電腦。

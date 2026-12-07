@@ -1,0 +1,6 @@
+MiniLM 基礎模型：sentence-transformers/all-MiniLM-L6-v2（模型上游標示 Apache-2.0）。
+來源：https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+本地檔案雜湊記錄於模型 manifest 與 SHA256.json。
+查詢頭以團隊專案資料微調；其他學習式分類器及檢索產物由專案建立。
+房源與描述來自團隊處理後資料，交付包不授予額外資料再散布權限；請依團隊既有資料來源與使用規範處理。
+未包含未採用的 DeBERTa 實驗模型；此交付不需要外部 LLM 服務。

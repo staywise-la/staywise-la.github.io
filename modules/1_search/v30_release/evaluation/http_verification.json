@@ -1,0 +1,21 @@
+{
+  "version": "integrated-v30",
+  "status": "matches",
+  "returned": 10,
+  "parsed": {
+    "requirements": [
+      "parking"
+    ],
+    "preferences": [],
+    "unsupported": false,
+    "needs_clarification": false,
+    "source": "learned_v27_hybrid"
+  },
+  "hard_filters": {
+    "areas": [
+      "Pasadena"
+    ],
+    "max_price": 300,
+    "max_price_exclusive": false
+  }
+}

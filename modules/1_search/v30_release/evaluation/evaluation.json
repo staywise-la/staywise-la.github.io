@@ -1,0 +1,1813 @@
+{
+  "query": {
+    "total": 24,
+    "baseline_exact": 12,
+    "candidate_exact": 17,
+    "baseline_missed_unsupported": 2,
+    "candidate_missed_unsupported": 2,
+    "improved": 6,
+    "regressed": 1,
+    "deployable": true,
+    "rows": [
+      {
+        "query": {
+          "query": "We have organised a holiday for the dog at a boarding centre, separate from ours. Our rental needs a stove.",
+          "required": [
+            "kitchen"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": false,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "My aunt has volunteered to keep our spaniel during the trip. We need a free place to park until morning.",
+          "required": [
+            "parking"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets",
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": false,
+        "candidate_exact": false
+      },
+      {
+        "query": {
+          "query": "The puppy is being looked after back in our hometown. A hob is necessary, but free overnight parking would only be a perk.",
+          "required": [
+            "kitchen"
+          ],
+          "preferred": [
+            "parking"
+          ],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [],
+          "preferences": [
+            "parking"
+          ],
+          "unsupported": false,
+          "needs_clarification": true
+        },
+        "candidate": {
+          "requirements": [],
+          "preferences": [
+            "parking"
+          ],
+          "unsupported": false,
+          "needs_clarification": true
+        },
+        "baseline_exact": false,
+        "candidate_exact": false
+      },
+      {
+        "query": {
+          "query": "Our dog has other accommodation sorted out. We cannot do without a stove and complimentary overnight parking.",
+          "required": [
+            "kitchen",
+            "parking"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "parking",
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "parking",
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": false,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "There will be no animal in our travel party. I need a cooking burner.",
+          "required": [
+            "kitchen"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "We are travelling without the dog this time. The car, however, needs somewhere free to stay overnight.",
+          "required": [
+            "parking"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": false,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "We need somewhere that accepts our spaniel as an overnight guest. A stove would be nice but optional.",
+          "required": [
+            "pets"
+          ],
+          "preferred": [
+            "kitchen"
+          ],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [
+            "kitchen"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [
+            "kitchen"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "Our puppy is coming on the road trip, so permission for him to sleep in the rental is essential.",
+          "required": [
+            "pets"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "I cannot make this trip unless my dog can stay indoors with me and I can use a stove.",
+          "required": [
+            "pets",
+            "kitchen"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": false
+      },
+      {
+        "query": {
+          "query": "We require a host who admits our dog and an overnight parking spot with no charge.",
+          "required": [
+            "pets",
+            "parking"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets",
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "Dog access is merely a nice-to-have because we have a backup sitter. Cooking on a hob is non-negotiable.",
+          "required": [
+            "kitchen"
+          ],
+          "preferred": [
+            "pets"
+          ],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "kitchen"
+          ],
+          "preferences": [
+            "pets"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": false,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "We can travel without the dog if necessary, although a pet-friendly place would be lovely. We must have free overnight parking.",
+          "required": [
+            "parking"
+          ],
+          "preferred": [
+            "pets"
+          ],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "parking"
+          ],
+          "preferences": [
+            "pets"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "parking"
+          ],
+          "preferences": [
+            "pets"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "Both stove access and permission to bring the dog are essential; complimentary overnight parking is only a wish.",
+          "required": [
+            "pets",
+            "kitchen"
+          ],
+          "preferred": [
+            "parking"
+          ],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "kitchen"
+          ],
+          "preferences": [
+            "parking"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets",
+            "kitchen"
+          ],
+          "preferences": [
+            "parking"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "The dog must be welcome. I would enjoy a stove and free overnight parking, but neither is required.",
+          "required": [
+            "pets"
+          ],
+          "preferred": [
+            "kitchen",
+            "parking"
+          ],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [
+            "parking",
+            "kitchen"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [
+            "parking",
+            "kitchen"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "We need to leave the vehicle until sunrise without a fee. A stove is a preference and we have no pet requirements.",
+          "required": [
+            "parking"
+          ],
+          "preferred": [
+            "kitchen"
+          ],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "parking"
+          ],
+          "preferences": [
+            "pets",
+            "kitchen"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "parking"
+          ],
+          "preferences": [
+            "kitchen"
+          ],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": false,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "I am not requesting parking or animal access. All I need is a usable cooking hob.",
+          "required": [
+            "kitchen"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "Our meals will come from restaurants, so a stove is unnecessary. A dog-friendly rental with free overnight parking is essential.",
+          "required": [
+            "pets",
+            "parking"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets",
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "Please find a stove I may use, but no particular parking arrangements are needed. Our dog stays with us at the rental.",
+          "required": [
+            "pets",
+            "kitchen"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets",
+            "parking",
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "parking",
+            "kitchen"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": false,
+        "candidate_exact": false
+      },
+      {
+        "query": {
+          "query": "I want a rental that refuses all visiting dogs. A place welcoming dogs will not work.",
+          "required": [],
+          "preferred": [],
+          "unsupported": true
+        },
+        "baseline": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": false,
+        "candidate_exact": false
+      },
+      {
+        "query": {
+          "query": "Dog admission is necessary, and a strict ban on all guest dogs is also necessary.",
+          "required": [
+            "pets"
+          ],
+          "preferred": [],
+          "unsupported": true
+        },
+        "baseline": {
+          "requirements": [],
+          "preferences": [],
+          "unsupported": true,
+          "needs_clarification": true
+        },
+        "candidate": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [],
+          "unsupported": true,
+          "needs_clarification": true
+        },
+        "baseline_exact": false,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "A swimming pool is mandatory; a stove would be useful but optional.",
+          "required": [],
+          "preferred": [
+            "kitchen"
+          ],
+          "unsupported": true
+        },
+        "baseline": {
+          "requirements": [],
+          "preferences": [
+            "kitchen"
+          ],
+          "unsupported": false,
+          "needs_clarification": true
+        },
+        "candidate": {
+          "requirements": [],
+          "preferences": [
+            "kitchen"
+          ],
+          "unsupported": false,
+          "needs_clarification": true
+        },
+        "baseline_exact": false,
+        "candidate_exact": false
+      },
+      {
+        "query": {
+          "query": "We require an overnight parking bay, and paying a nightly fee is fine.",
+          "required": [],
+          "preferred": [],
+          "unsupported": true
+        },
+        "baseline": {
+          "requirements": [
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": true,
+          "needs_clarification": true
+        },
+        "candidate": {
+          "requirements": [
+            "parking"
+          ],
+          "preferences": [],
+          "unsupported": true,
+          "needs_clarification": true
+        },
+        "baseline_exact": false,
+        "candidate_exact": false
+      },
+      {
+        "query": {
+          "query": "Free overnight parking would be pleasant, but I have no mandatory amenities.",
+          "required": [],
+          "preferred": [
+            "parking"
+          ],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [],
+          "preferences": [
+            "parking"
+          ],
+          "unsupported": false,
+          "needs_clarification": true
+        },
+        "candidate": {
+          "requirements": [],
+          "preferences": [
+            "parking"
+          ],
+          "unsupported": false,
+          "needs_clarification": true
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      },
+      {
+        "query": {
+          "query": "I need to bring my dog. A sea view would be a bonus, not a requirement.",
+          "required": [
+            "pets"
+          ],
+          "preferred": [],
+          "unsupported": false
+        },
+        "baseline": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "candidate": {
+          "requirements": [
+            "pets"
+          ],
+          "preferences": [],
+          "unsupported": false,
+          "needs_clarification": false
+        },
+        "baseline_exact": true,
+        "candidate_exact": true
+      }
+    ],
+    "note": "New AI-authored query test; not full-corpus or end-to-end accuracy. Architecture/checkpoints selected before opening this test. No query rewording or retraining using these answers.",
+    "accept": true
+  },
+  "documents": {
+    "parking": {
+      "total": 32,
+      "baseline": {
+        "accepted": 11,
+        "supported": 11,
+        "contradicted": 0,
+        "unknown": 0,
+        "precision": 1.0
+      },
+      "candidate": {
+        "accepted": 11,
+        "supported": 11,
+        "contradicted": 0,
+        "unknown": 0,
+        "precision": 1.0
+      },
+      "accept": false,
+      "rows": [
+        {
+          "listing_id": "8292622",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.45536426532238244,
+            0.009682559476354378,
+            0.5349531752012632
+          ],
+          "candidate_scores": [
+            0.31790553481739786,
+            0.029565344599785694,
+            0.6525291205828164
+          ]
+        },
+        {
+          "listing_id": "1320648569678501345",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.02727407465495117,
+            0.0007943985053929215,
+            0.971931526839656
+          ],
+          "candidate_scores": [
+            0.03355894576686155,
+            0.011631986615911704,
+            0.9548090676172268
+          ]
+        },
+        {
+          "listing_id": "1177451949428579037",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.9597417507412273,
+            0.007953995936620595,
+            0.03230425332215215
+          ],
+          "candidate_scores": [
+            0.8960053968310707,
+            0.017436635093505945,
+            0.08655796807542339
+          ]
+        },
+        {
+          "listing_id": "694929209533573550",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.8328936653289334,
+            0.019600683462178862,
+            0.14750565120888778
+          ],
+          "candidate_scores": [
+            0.8122552188641111,
+            0.024573511150055086,
+            0.16317126998583378
+          ]
+        },
+        {
+          "listing_id": "1246301202636928803",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.15160288734480337,
+            0.007444380561374998,
+            0.8409527320938216
+          ],
+          "candidate_scores": [
+            0.06945271355741786,
+            0.018342170673701256,
+            0.9122051157688809
+          ]
+        },
+        {
+          "listing_id": "1228802177710894546",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.02727407465495117,
+            0.0007943985053929215,
+            0.971931526839656
+          ],
+          "candidate_scores": [
+            0.03362265609481186,
+            0.011295937031817986,
+            0.9550814068733701
+          ]
+        },
+        {
+          "listing_id": "1636606265721428607",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.23360871781594858,
+            0.012902113286014805,
+            0.7534891688980366
+          ],
+          "candidate_scores": [
+            0.11136334588438829,
+            0.020848326277180997,
+            0.8677883278384306
+          ]
+        },
+        {
+          "listing_id": "1770000232689475424",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.1252058864038227,
+            0.026655017263092193,
+            0.848139096333085
+          ],
+          "candidate_scores": [
+            0.06383082586364248,
+            0.0175774049007977,
+            0.9185917692355599
+          ]
+        },
+        {
+          "listing_id": "780626492051198767",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.05759535246188566,
+            0.0036813286141844934,
+            0.9387233189239298
+          ],
+          "candidate_scores": [
+            0.040512238842187305,
+            0.012527835640743362,
+            0.9469599255170693
+          ]
+        },
+        {
+          "listing_id": "1060438356938669608",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.9799727030583324,
+            0.002939186857349939,
+            0.01708811008431784
+          ],
+          "candidate_scores": [
+            0.9049633771230006,
+            0.016285905244466894,
+            0.0787507176325326
+          ]
+        },
+        {
+          "listing_id": "1716674798052161574",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.02727407465495117,
+            0.0007943985053929215,
+            0.971931526839656
+          ],
+          "candidate_scores": [
+            0.033621346363943615,
+            0.011307194370700385,
+            0.9550714592653561
+          ]
+        },
+        {
+          "listing_id": "1558309722362228619",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.9563845993972078,
+            0.007379704841115229,
+            0.03623569576167709
+          ],
+          "candidate_scores": [
+            0.8940106366228967,
+            0.01755995662783991,
+            0.08842940674926335
+          ]
+        },
+        {
+          "listing_id": "1162359305950623270",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.24399621518439724,
+            0.026455810182729446,
+            0.7295479746328732
+          ],
+          "candidate_scores": [
+            0.1248748898155496,
+            0.025406075495175907,
+            0.8497190346892745
+          ]
+        },
+        {
+          "listing_id": "861094414202330652",
+          "label": "supported",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.18278933909806797,
+            0.0029648938233985097,
+            0.8142457670785336
+          ],
+          "candidate_scores": [
+            0.08224431338890945,
+            0.017212696700920443,
+            0.9005429899101701
+          ]
+        },
+        {
+          "listing_id": "981867133370793460",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.11615034498334356,
+            0.014346600613555943,
+            0.8695030544031005
+          ],
+          "candidate_scores": [
+            0.0584393822604051,
+            0.01589242328189455,
+            0.9256681944577003
+          ]
+        },
+        {
+          "listing_id": "1132825496278842793",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.9701408868907706,
+            0.01611912383496348,
+            0.013739989274265988
+          ],
+          "candidate_scores": [
+            0.9021300511129386,
+            0.018190070455433416,
+            0.07967987843162785
+          ]
+        },
+        {
+          "listing_id": "1038663859092195505",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.02727407465495117,
+            0.0007943985053929215,
+            0.971931526839656
+          ],
+          "candidate_scores": [
+            0.029393126882790967,
+            0.054737970657722866,
+            0.9158689024594863
+          ]
+        },
+        {
+          "listing_id": "1759606450720476437",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.9815752044854349,
+            0.001118452496232277,
+            0.01730634301833294
+          ],
+          "candidate_scores": [
+            0.9055342849439528,
+            0.016030809946134403,
+            0.07843490510991277
+          ]
+        },
+        {
+          "listing_id": "1750446482354533708",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.1980309021964144,
+            0.2447582098299891,
+            0.5572108879735965
+          ],
+          "candidate_scores": [
+            0.16570924465685694,
+            0.08807677812357662,
+            0.7462139772195665
+          ]
+        },
+        {
+          "listing_id": "44053262",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.10534345693863756,
+            0.020210662092125575,
+            0.8744458809692369
+          ],
+          "candidate_scores": [
+            0.05598499677661837,
+            0.016003166422173223,
+            0.9280118368012084
+          ]
+        },
+        {
+          "listing_id": "1723691776970779093",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.13036646746804748,
+            0.02060821152413453,
+            0.8490253210078179
+          ],
+          "candidate_scores": [
+            0.06457122888876139,
+            0.017135936198245858,
+            0.9182928349129927
+          ]
+        },
+        {
+          "listing_id": "1142157839775408177",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.9818083218649228,
+            0.0027859778912877596,
+            0.015405700243789473
+          ],
+          "candidate_scores": [
+            0.9058267296337894,
+            0.016157633667087105,
+            0.07801563669912343
+          ]
+        },
+        {
+          "listing_id": "52906976",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.3343180005861219,
+            0.055731520635738815,
+            0.6099504787781392
+          ],
+          "candidate_scores": [
+            0.2065394545608938,
+            0.033757525064019196,
+            0.759703020375087
+          ]
+        },
+        {
+          "listing_id": "1670462574463292446",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.636792082273067,
+            0.06159314242730246,
+            0.3016147752996305
+          ],
+          "candidate_scores": [
+            0.6112422558967123,
+            0.03977272839631113,
+            0.3489850157069765
+          ]
+        },
+        {
+          "listing_id": "40158387",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.9678123382993346,
+            0.004522115709739665,
+            0.027665545990925834
+          ],
+          "candidate_scores": [
+            0.8995048524211211,
+            0.016834383763306985,
+            0.0836607638155718
+          ]
+        },
+        {
+          "listing_id": "22887302",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.11269527703497793,
+            0.03583451672650019,
+            0.851470206238522
+          ],
+          "candidate_scores": [
+            0.061134275816063954,
+            0.018165939473107295,
+            0.9206997847108287
+          ]
+        },
+        {
+          "listing_id": "876440287072399248",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.02727407465495117,
+            0.0007943985053929215,
+            0.971931526839656
+          ],
+          "candidate_scores": [
+            0.03363825641027692,
+            0.0112810862138046,
+            0.9550806573759185
+          ]
+        },
+        {
+          "listing_id": "1661165038184447522",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.7667238203180688,
+            0.008487946508471986,
+            0.22478823317345914
+          ],
+          "candidate_scores": [
+            0.7425151640252448,
+            0.026281803964965343,
+            0.23120303200978998
+          ]
+        },
+        {
+          "listing_id": "25688661",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.8331534950177906,
+            0.003432553116662319,
+            0.16341395186554714
+          ],
+          "candidate_scores": [
+            0.8065043525866253,
+            0.02281105216740067,
+            0.1706845952459741
+          ]
+        },
+        {
+          "listing_id": "648705286713899926",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.13762159008554292,
+            0.0061228626761906544,
+            0.8562555472382664
+          ],
+          "candidate_scores": [
+            0.06445373795397127,
+            0.015714709323214848,
+            0.9198315527228138
+          ]
+        },
+        {
+          "listing_id": "42193406",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.022754653423504915,
+            0.0014968022138331476,
+            0.975748544362662
+          ],
+          "candidate_scores": [
+            0.03285332419569899,
+            0.01122922549378982,
+            0.9559174503105111
+          ]
+        },
+        {
+          "listing_id": "1263167733379020509",
+          "label": "supported",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.4925445275547808,
+            0.09085208598785102,
+            0.41660338645736816
+          ],
+          "candidate_scores": [
+            0.4241801984792987,
+            0.04868273106370251,
+            0.5271370704569988
+          ]
+        }
+      ]
+    },
+    "kitchen": {
+      "total": 32,
+      "baseline": {
+        "accepted": 16,
+        "supported": 11,
+        "contradicted": 0,
+        "unknown": 5,
+        "precision": 0.6875
+      },
+      "candidate": {
+        "accepted": 16,
+        "supported": 11,
+        "contradicted": 0,
+        "unknown": 5,
+        "precision": 0.6875
+      },
+      "accept": false,
+      "rows": [
+        {
+          "listing_id": "8292622",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.17447261585305934,
+            0.055005338993920634,
+            0.7728462962844613
+          ],
+          "candidate_scores": [
+            0.17447261585305934,
+            0.055005338993920634,
+            0.7728462962844613
+          ]
+        },
+        {
+          "listing_id": "1320648569678501345",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.28212906271499644,
+            0.030021143041896105,
+            0.6878497942431075
+          ],
+          "candidate_scores": [
+            0.28212906271499644,
+            0.030021143041896105,
+            0.6878497942431075
+          ]
+        },
+        {
+          "listing_id": "1177451949428579037",
+          "label": "unknown",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.7050168668411465,
+            0.18353385117548937,
+            0.1698037428141834
+          ],
+          "candidate_scores": [
+            0.7050168668411465,
+            0.18353385117548937,
+            0.1698037428141834
+          ]
+        },
+        {
+          "listing_id": "694929209533573550",
+          "label": "unknown",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.857220384055791,
+            0.022302859267609207,
+            0.12287385532665963
+          ],
+          "candidate_scores": [
+            0.857220384055791,
+            0.022302859267609207,
+            0.12287385532665963
+          ]
+        },
+        {
+          "listing_id": "1246301202636928803",
+          "label": "supported",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.5195594285594467,
+            0.04439641716925425,
+            0.43604415427129894
+          ],
+          "candidate_scores": [
+            0.5195594285594467,
+            0.04439641716925425,
+            0.43604415427129894
+          ]
+        },
+        {
+          "listing_id": "1228802177710894546",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.5885340404269538,
+            0.019053754218287127,
+            0.3924122053547592
+          ],
+          "candidate_scores": [
+            0.5885340404269538,
+            0.019053754218287127,
+            0.3924122053547592
+          ]
+        },
+        {
+          "listing_id": "1636606265721428607",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.329969439801326,
+            0.08480186804903563,
+            0.5852286921496384
+          ],
+          "candidate_scores": [
+            0.329969439801326,
+            0.08480186804903563,
+            0.5852286921496384
+          ]
+        },
+        {
+          "listing_id": "1770000232689475424",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.4877524935616358,
+            0.022433443009301564,
+            0.48981406342906264
+          ],
+          "candidate_scores": [
+            0.4877524935616358,
+            0.022433443009301564,
+            0.48981406342906264
+          ]
+        },
+        {
+          "listing_id": "780626492051198767",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.8273900441233248,
+            0.09062879358969661,
+            0.14727049407184226
+          ],
+          "candidate_scores": [
+            0.8273900441233248,
+            0.09062879358969661,
+            0.14727049407184226
+          ]
+        },
+        {
+          "listing_id": "1060438356938669608",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.5134132120066648,
+            0.07015691097258117,
+            0.416429877020754
+          ],
+          "candidate_scores": [
+            0.5134132120066648,
+            0.07015691097258117,
+            0.416429877020754
+          ]
+        },
+        {
+          "listing_id": "1716674798052161574",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.6923283799359773,
+            0.04149348686305787,
+            0.26967531850196996
+          ],
+          "candidate_scores": [
+            0.6923283799359773,
+            0.04149348686305787,
+            0.26967531850196996
+          ]
+        },
+        {
+          "listing_id": "1558309722362228619",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.08417469160874032,
+            0.027629629351706514,
+            0.8881956790395532
+          ],
+          "candidate_scores": [
+            0.08417469160874032,
+            0.027629629351706514,
+            0.8881956790395532
+          ]
+        },
+        {
+          "listing_id": "1162359305950623270",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.4340739825681533,
+            0.28925547701490095,
+            0.4388309497385495
+          ],
+          "candidate_scores": [
+            0.4340739825681533,
+            0.28925547701490095,
+            0.4388309497385495
+          ]
+        },
+        {
+          "listing_id": "861094414202330652",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.2886136262856259,
+            0.023509783477228086,
+            0.687876590237146
+          ],
+          "candidate_scores": [
+            0.2886136262856259,
+            0.023509783477228086,
+            0.687876590237146
+          ]
+        },
+        {
+          "listing_id": "981867133370793460",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.5671796829159529,
+            0.051348695367246754,
+            0.38429817284521084
+          ],
+          "candidate_scores": [
+            0.5671796829159529,
+            0.051348695367246754,
+            0.38429817284521084
+          ]
+        },
+        {
+          "listing_id": "1132825496278842793",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.7441207579995128,
+            0.08038283412464994,
+            0.17549640787583726
+          ],
+          "candidate_scores": [
+            0.7441207579995128,
+            0.08038283412464994,
+            0.17549640787583726
+          ]
+        },
+        {
+          "listing_id": "1038663859092195505",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.5612221524721367,
+            0.13347517675593037,
+            0.31970788594940835
+          ],
+          "candidate_scores": [
+            0.5612221524721367,
+            0.13347517675593037,
+            0.31970788594940835
+          ]
+        },
+        {
+          "listing_id": "1759606450720476437",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.8221280726487845,
+            0.017939701399114067,
+            0.16227866069917382
+          ],
+          "candidate_scores": [
+            0.8221280726487845,
+            0.017939701399114067,
+            0.16227866069917382
+          ]
+        },
+        {
+          "listing_id": "1750446482354533708",
+          "label": "unknown",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.755604527551909,
+            0.09214036825124143,
+            0.2104682903759022
+          ],
+          "candidate_scores": [
+            0.755604527551909,
+            0.09214036825124143,
+            0.2104682903759022
+          ]
+        },
+        {
+          "listing_id": "44053262",
+          "label": "supported",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.5035985333861084,
+            0.07400966916053607,
+            0.4246277448532219
+          ],
+          "candidate_scores": [
+            0.5035985333861084,
+            0.07400966916053607,
+            0.4246277448532219
+          ]
+        },
+        {
+          "listing_id": "1723691776970779093",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.7589125311998102,
+            0.03386024575996112,
+            0.20722722304022873
+          ],
+          "candidate_scores": [
+            0.7589125311998102,
+            0.03386024575996112,
+            0.20722722304022873
+          ]
+        },
+        {
+          "listing_id": "1142157839775408177",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.2887939282335376,
+            0.08558941694823743,
+            0.6311848837396778
+          ],
+          "candidate_scores": [
+            0.2887939282335376,
+            0.08558941694823743,
+            0.6311848837396778
+          ]
+        },
+        {
+          "listing_id": "52906976",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.7237108709132529,
+            0.065493953826039,
+            0.21660173839149516
+          ],
+          "candidate_scores": [
+            0.7237108709132529,
+            0.065493953826039,
+            0.21660173839149516
+          ]
+        },
+        {
+          "listing_id": "1670462574463292446",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.24934820741415895,
+            0.01630817259677618,
+            0.7354778132686179
+          ],
+          "candidate_scores": [
+            0.24934820741415895,
+            0.01630817259677618,
+            0.7354778132686179
+          ]
+        },
+        {
+          "listing_id": "40158387",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.14000590942570132,
+            0.03351747049458396,
+            0.8295348243029188
+          ],
+          "candidate_scores": [
+            0.14000590942570132,
+            0.03351747049458396,
+            0.8295348243029188
+          ]
+        },
+        {
+          "listing_id": "22887302",
+          "label": "unknown",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.5500777593414276,
+            0.11968563048558219,
+            0.3998662789979569
+          ],
+          "candidate_scores": [
+            0.5500777593414276,
+            0.11968563048558219,
+            0.3998662789979569
+          ]
+        },
+        {
+          "listing_id": "876440287072399248",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.6649920584653519,
+            0.06107127337481464,
+            0.27393666815983336
+          ],
+          "candidate_scores": [
+            0.6649920584653519,
+            0.06107127337481464,
+            0.27393666815983336
+          ]
+        },
+        {
+          "listing_id": "1661165038184447522",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.09894004391629053,
+            0.011378832225200006,
+            0.8917686103345575
+          ],
+          "candidate_scores": [
+            0.09894004391629053,
+            0.011378832225200006,
+            0.8917686103345575
+          ]
+        },
+        {
+          "listing_id": "25688661",
+          "label": "supported",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.47202315329766664,
+            0.22327458455559993,
+            0.5028813243798883
+          ],
+          "candidate_scores": [
+            0.47202315329766664,
+            0.22327458455559993,
+            0.5028813243798883
+          ]
+        },
+        {
+          "listing_id": "648705286713899926",
+          "label": "supported",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.7441583486634347,
+            0.18850054202709032,
+            0.07028494783214537
+          ],
+          "candidate_scores": [
+            0.7441583486634347,
+            0.18850054202709032,
+            0.07028494783214537
+          ]
+        },
+        {
+          "listing_id": "42193406",
+          "label": "unknown",
+          "baseline_accept": true,
+          "candidate_accept": true,
+          "baseline_scores": [
+            0.6232465899294252,
+            0.038705994721087655,
+            0.3380474153494871
+          ],
+          "candidate_scores": [
+            0.6232465899294252,
+            0.038705994721087655,
+            0.3380474153494871
+          ]
+        },
+        {
+          "listing_id": "1263167733379020509",
+          "label": "unknown",
+          "baseline_accept": false,
+          "candidate_accept": false,
+          "baseline_scores": [
+            0.30510164091303854,
+            0.08785956329875927,
+            0.6070387957882021
+          ],
+          "candidate_scores": [
+            0.30510164091303854,
+            0.08785956329875927,
+            0.6070387957882021
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Small AI-authored query and targeted-source tests. Not whole-corpus or end-to-end accuracy. Only validation selected the tested candidates."
+}
