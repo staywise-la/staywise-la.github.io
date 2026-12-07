@@ -98,7 +98,7 @@ Keep each file under 20 MB. Never include reviewer names or host photos.
 
 **Landing page:** explains the product in one screen; no fake functionality (the search box only forwards to `/app/`); results show headline numbers only and link to the report.
 
-**Search tab:** 10 results; each result says why it matched; says clearly that requirements are ranked by meaning, not applied as filters. Planned: "Understood as" filters once query parsing exists. The first search after an idle period can take about a minute (cold start).
+**Search tab:** shows "Understood as" chips (hard filters and must-haves parsed from the sentence), one English message per status (matches, needs clarification, no hard matches, no confident matches), up to 10 matches with a yes/no/unclear badge per must-have, and a separate "Needs checking" list that is not counted as matches. The listing panel quotes the description text the model used. The first search after an idle period can take about a minute (cold start); a busy backend (HTTP 429) gets its own message.
 
 **Fair price tab:** shows a range, not a single number, compared with the quote; "good deal" uses price and rating; 3–5 comparable listings; no verdict for 30+ night listings.
 
