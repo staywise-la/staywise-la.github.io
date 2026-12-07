@@ -58,57 +58,57 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
 // ---------------------------------------------------------------- 1. pipeline
 {
   const s = slide("Reviews: 1.89M Reviews to Real Complaints",
-    "Reviews are almost all positive: the median rating is 4.91. So we don't model whole reviews. We find the few negative sentences, sort them into complaint topics, and then ask two things: how often does each listing really get each complaint, and which complaints cost stars. There are six steps. Each one uses a method from the course, and for each one we compared it with a simpler alternative. I'll show you where the model helped, and I'll also tell you where it didn't.");
+    "Reviews are almost all positive: the median rating is 4.91. So we don't model whole reviews. We find the few negative sentences, sort them into complaint topics, and then ask two things: how often does each listing really get each complaint, and which complaints cost stars. There are six steps. Step one, language detection, is an off-the-shelf preprocessing tool. Every other step uses a method from this course: pretrained Transformers used through transfer learning, logistic regression, PCA, K-means and Gaussian mixtures, regularization with model selection, and linear regression with Lasso. For each step we compared the model with a simpler alternative. I'll show you where the model helped, and I'll also tell you where it didn't.");
   sub(s, "Research question: what do guests complain about, how often per listing, and which complaints cost stars?");
-  const steps = [["1. Detect", "language", "fastText"], ["2. Translate", "to English", "NLLB-200 Transformer"], ["3. Negative", "sentences", "RoBERTa + logistic filter"],
-    ["4. Topics", "20 complaints", "PCA, K-means, GMM → logistic regression"], ["5. Fair rates", "per listing", "Beta-binomial shrinkage"], ["6. Drivers", "of ratings", "Lasso + bootstrap"]];
+  const steps = [["1. Detect", "language", "Off-the-shelf tool (preprocessing)"], ["2. Translate", "to English", "Pretrained Transformer"], ["3. Negative", "sentences", "Transformer + logistic regression"],
+    ["4. Topics", "20 complaints", "PCA, K-means, mixture model → logistic regression"], ["5. Fair rates", "per listing", "Regularization + model selection"], ["6. Drivers", "of ratings", "Linear regression, Lasso"]];
   const w = 1.88, gap = 0.184, y = 1.95, h = 1.75;
   steps.forEach((st, i) => {
     const x = 0.55 + i * (w + gap), dark = i === 5;
     card(s, x, y, w, h, dark ? NAVY : CARD);
     txt(s, st[0], { x: x + 0.14, y: y + 0.16, w: w - 0.28, h: 0.36, fontSize: 17, bold: true, color: dark ? WHITE : NAVY });
     txt(s, st[1], { x: x + 0.14, y: y + 0.52, w: w - 0.28, h: 0.32, fontSize: 14, color: dark ? WHITE : INK });
-    txt(s, st[2], { x: x + 0.14, y: y + 0.95, w: w - 0.28, h: 0.7, fontSize: 12, color: dark ? "D6C58A" : OLIVE, bold: true });
+    txt(s, st[2], { x: x + 0.14, y: y + 0.92, w: w - 0.28, h: 0.78, fontSize: 11.5, color: dark ? "D6C58A" : OLIVE, bold: true });
     if (i < 5) s.addShape(pres.ShapeType.rightArrow, { x: x + w + 0.02, y: y + h / 2 - 0.1, w: gap - 0.04, h: 0.2, fill: { color: GOLD }, line: { color: GOLD, width: 0 } });
   });
   stat(s, 0.55, 4.05, 2.8, "869,743", "reviews since 2024\n(3.08M sentences)");
   stat(s, 3.65, 4.05, 2.8, "140,016", "negative sentences\n(4.6% of sentences)", OLIVE);
   stat(s, 6.75, 4.05, 2.8, "6.2%", "of reviews mention one of\n20 complaint topics");
   stat(s, 9.85, 4.05, 2.9, "14,801", "listings with 10+ reviews\nget a complaint panel", OLIVE);
-  soWhat(s, "How we judged each step:", "against a simpler alternative on held-out data. Where the bigger model did not help, we say so.", 5.72, 0.72);
-  foot(s, "Sep 2026 snapshot. Reviews since 2024-01-01 for 28,407 listings. All results reproducible from modules/4_reviews (s01–s10).");
+  soWhat(s, "Course methods used:", "Transformers and transfer learning · logistic regression · PCA · K-means · mixture models · LDA, SVM, kNN, random forest, boosting · regularization and model selection.", 5.7, 0.85);
+  foot(s, "Sep 2026 snapshot. Reviews since 2024-01-01 for 28,407 listings. Every step is compared with a simpler alternative on held-out data.");
 }
 
 // ---------------------------------------------------------------- 2. language + translation
 {
   const s = slide("Reviews: Everything in English First",
-    "Our first cleaning rule called a review English if 97% of its characters were ASCII. That only catches other alphabets. Spanish, French and German are mostly ASCII, so the rule labelled 52% of non-English reviews as English, and it also threw away thirteen thousand English reviews that had emoji. fastText, a linear classifier on character n-grams, fixed that. Then we translate with NLLB-200, a pretrained Transformer, running locally. That is transfer learning: we use the model as trained, we don't train it. Quality: a multilingual encoder called LaBSE gives a median similarity of 0.91 between a sentence and its translation, and of 50 pairs we read, 46 keep the meaning. It is not perfect. The French example on the slide is a real error. So a translated quote is only shown if it passes a similarity threshold, it is labelled as translated, and the original is one tap away.");
+    "Our first cleaning rule called a review English if 97% of its characters were ASCII. That only catches other alphabets. Spanish, French and German are mostly ASCII, so the rule labelled 52% of non-English reviews as English, and it also threw away thirteen thousand English reviews that had emoji. We replaced it with an off-the-shelf language detector. That is preprocessing, not something we model. Then we translate with a pretrained Transformer. This is deep transfer learning in its simplest form: we use the model exactly as trained, with no fine-tuning. To check quality we embed each sentence and its translation with a multilingual Transformer encoder and compare them: the median cosine similarity is 0.91. Of 50 pairs we read, 46 keep the meaning. It is not perfect. The French example on the slide is a real error. So a translated quote is only shown if it passes a similarity threshold, it is labelled as translated, and the original is one tap away.");
   sub(s, "The site shows every quote in English, and dropping foreign-language reviews would bias the sample");
-  txt(s, "Detect: fastText", { x: 0.55, y: 1.85, w: 5.6, h: 0.4, fontSize: 18, bold: true, color: NAVY });
+  txt(s, "Detect the language (preprocessing)", { x: 0.55, y: 1.85, w: 5.6, h: 0.4, fontSize: 18, bold: true, color: NAVY });
   stat(s, 0.55, 2.3, 2.6, "52%", "of non-English reviews were\ncalled English by our old\n“≥ 97% ASCII” rule");
   stat(s, 3.45, 2.3, 2.7, "13,370", "English reviews the rule\nrejected (emoji, curly quotes)", OLIVE);
-  txt(s, "fastText = linear classifier on character n-grams: 1.89M reviews in minutes. We require confidence ≥ 0.5 and never quote a review it was unsure about.",
+  txt(s, "An off-the-shelf language detector replaced the rule. It is a preprocessing tool, not a method we study. We never quote a review it was unsure about.",
     { x: 0.55, y: 4.2, w: 5.6, h: 0.95, fontSize: 13.5, color: INK });
-  txt(s, "Translate: NLLB-200, a pretrained Transformer", { x: 6.6, y: 1.85, w: 6.2, h: 0.4, fontSize: 18, bold: true, color: NAVY });
+  txt(s, "Translate: a pretrained Transformer", { x: 6.6, y: 1.85, w: 6.2, h: 0.4, fontSize: 18, bold: true, color: NAVY });
   table(s, [["Check", "Result"],
     ["Sentences translated", "352,502 (about 50 languages)"],
-    ["LaBSE similarity, source vs translation", "median 0.91; 0.9% below 0.6"],
+    ["Similarity of source and translation*", "median 0.91; 0.9% below 0.6"],
     ["50 random pairs read", "42 fine · 4 small errors · 4 wrong"],
     ["Weakest languages", "Chinese, Japanese, Korean (0.83–0.85)"]], 6.6, 2.35, 6.15, [3.2, 2.95], { fontSize: 12.5, rowH: 0.38 });
   card(s, 6.6, 4.48, 6.15, 0.82);
   txt(s, [{ text: "A real error:  ", options: { bold: true, color: NAVY } }, { text: "“On s’y sent tout de suite bien.” → “It smells good right away.”  (should be: you feel at home right away)", options: {} }],
     { x: 6.8, y: 4.48, w: 5.75, h: 0.82, fontSize: 12.5, valign: "middle" });
-  soWhat(s, "So what:", "translated quotes are shown only when LaBSE ≥ 0.6, are labelled “Translated from …”, and keep the original one tap away.", 5.55, 0.8);
-  foot(s, "ASCII rule vs fastText on 1,889,778 non-empty reviews: 63,550 of 121,734 non-English reviews labelled English. Translation check read by an AI assistant, not a person.");
+  soWhat(s, "So what:", "deep transfer learning: the translation model is used as trained, not fine-tuned. Translated quotes are labelled and keep the original one tap away.", 5.55, 0.8);
+  foot(s, "* Cosine similarity of the two sentences in a multilingual Transformer encoder; a translated quote is shown only when it is ≥ 0.6. 63,550 of 121,734 non-English reviews were labelled English by the rule. Translation check read by an AI assistant, not a person.");
 }
 
 // ---------------------------------------------------------------- 3. sentiment cascade
 {
   const s = slide("Reviews: Finding the Negative Sentences",
-    "Complaints hide inside positive reviews, in single sentences like 'the only downside was the noise'. We need a model that understands negation: 'could not have been cleaner' is praise. So the judge is a pretrained RoBERTa sentiment Transformer. The problem is cost: two and a half million distinct sentences is most of a day on a laptop. So we built a cascade. We scored a random 120,000 sentences with the Transformer, trained a TF-IDF logistic regression to imitate it, and set its threshold for high recall. The logistic regression only decides which sentences are worth the Transformer's time. It passes 17% of sentences and keeps 97% of the Transformer's negatives, measured on 30,000 held-out sentences. The final label always comes from the Transformer. Two honest points. First, logistic regression alone is not a substitute: its average precision against the Transformer is 0.74. Second, we measured how much the filter loses, but not how many real complaints the Transformer itself misses, so our complaint rates are lower bounds.");
-  sub(s, "A Transformer is the judge; logistic regression only decides which sentences are worth its time");
+    "Complaints hide inside positive reviews, in single sentences like 'the only downside was the noise'. We need a model that understands negation: 'could not have been cleaner' is praise. So the judge is a pretrained Transformer sentiment classifier, used as trained. That is transfer learning again. The problem is cost: two and a half million distinct sentences is most of a day on a laptop. So we built a cascade. We scored a random 120,000 sentences with the Transformer, trained a logistic regression on word counts to imitate it, and set its threshold for high recall. The logistic regression only decides which sentences are worth the Transformer's time. It passes 17% of sentences and keeps 97% of the Transformer's negatives, measured on 30,000 held-out sentences. The final label always comes from the Transformer. Two honest points. First, logistic regression on words is not a substitute, because it cannot see word order. Second, we measured how much the filter loses, but not how many real complaints the Transformer itself misses, so our complaint rates are lower bounds.");
+  sub(s, "A pretrained Transformer is the judge (transfer learning); logistic regression decides which sentences it reads");
   const bx = [["2.53M", "distinct sentences", CARD, NAVY], ["Logistic filter", "TF-IDF words, trained to\nimitate the Transformer", CARD, NAVY],
-    ["17% pass", "443,329 sentences scored\nby RoBERTa", CARD, NAVY], ["140,016", "negative sentences\nin 68,529 reviews", NAVY, WHITE]];
+    ["17% pass", "443,329 sentences scored\nby the Transformer", CARD, NAVY], ["140,016", "negative sentences\nin 68,529 reviews", NAVY, WHITE]];
   const w = 2.75, gap = 0.4, y = 1.95, h = 1.45;
   bx.forEach((b, i) => {
     const x = 0.55 + i * (w + gap);
@@ -117,26 +117,26 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
     txt(s, b[1], { x: x + 0.18, y: y + 0.72, w: w - 0.36, h: 0.65, fontSize: 12.5, color: b[3] === WHITE ? WHITE : INK });
     if (i < 3) s.addShape(pres.ShapeType.rightArrow, { x: x + w + 0.06, y: y + h / 2 - 0.13, w: gap - 0.12, h: 0.26, fill: { color: GOLD }, line: { color: GOLD, width: 0 } });
   });
-  titled(s, 0.55, 3.6, 3.9, 1.85, "Why a Transformer", ["Negation decides meaning: “could not have been cleaner”, “no noise at all”.", "Logistic regression alone reaches average precision 0.74 against it: not a substitute."], 13);
+  titled(s, 0.55, 3.6, 3.9, 1.85, "Why a Transformer", ["Negation decides meaning: “could not have been cleaner”, “no noise at all”.", "Word counts cannot see word order, so logistic regression on words is a filter, not the judge."], 13);
   titled(s, 4.7, 3.6, 3.9, 1.85, "Why the cascade", ["Scoring everything is most of a day on a laptop CPU.", "The filter keeps 97% of the Transformer’s negatives (30,000 held-out sentences)."], 13);
   titled(s, 8.85, 3.6, 3.9, 1.85, "What we checked by reading", ["Of 200 random flagged sentences, about 15 were not complaints (“we did not want to leave”).", "They fall into “Other” and are not shown."], 13);
   soWhat(s, "Limit:", "we measured what the filter loses (3%), not what the Transformer itself misses. Complaint rates are lower bounds.", 5.68, 0.75);
-  foot(s, "Model: cardiffnlp/twitter-roberta-base-sentiment-latest (3 classes); negative = P(negative) ≥ 0.5. Filter threshold set for 97% recall on a held-out quarter of the sample.");
+  foot(s, "Pretrained 3-class sentiment Transformer, used as trained; negative = P(negative) ≥ 0.5. Logistic regression on word-count features; threshold set for 97% recall on a held-out quarter of the sample.");
 }
 
 // ---------------------------------------------------------------- 4. clustering
 {
   const s = slide("Reviews: Clusters Find Topics, Cannot Classify",
-    "This is the unsupervised part. We embed each negative sentence with MiniLM, reduce 384 dimensions to 50 with PCA, and cluster with K-means and with a Gaussian mixture. What did each piece buy us? PCA gave the same cluster quality four times faster, and it makes a full-covariance GMM feasible. It did not improve the clusters. GMM was not better than K-means: silhouette is lower, and BIC keeps falling as K grows, so BIC never picks a K. We chose K equals 24 where the K-means silhouette peaks, but the curve is flat between 20 and 32. The clusters are readable: 19 of 24 are dominated by one topic, like parking, pests or hot water. But as a classifier, clusters score 55%, below simple keyword rules. So clustering was our exploration step. It confirmed the topic list and showed that complaints overlap. It is not what the website uses.");
-  sub(s, "MiniLM sentence embeddings (384-d) → PCA to 50-d (61% of variance) → K-means and GMM, K = 6 … 40");
+    "This is the unsupervised part. We turn each negative sentence into a vector with a pretrained Transformer encoder, reduce 384 dimensions to 50 with PCA, and cluster with K-means and with a Gaussian mixture model. What did each piece buy us? PCA gave the same cluster quality four times faster, and it makes a full-covariance mixture feasible. It did not improve the clusters. The mixture model was not better than K-means: silhouette is lower, and BIC keeps falling as K grows, so BIC never picks a K. We chose K equals 24 where the K-means silhouette peaks, but the curve is flat between 20 and 32. The clusters are readable: 19 of 24 are dominated by one topic, like parking, pests or hot water. But as a classifier, clusters score 55%, below simple keyword rules. So clustering was our exploration step. It confirmed the topic list, and the mixture's soft memberships showed that complaints overlap. It is not what the website uses.");
+  sub(s, "Transformer sentence embeddings (384-d) → PCA to 50-d (61% of variance) → K-means and Gaussian mixture, K = 6 … 40");
   table(s, [["Method (K = 24, 30,000 sentences)", "Silhouette", "Time"],
     ["K-means on raw 384-d", "0.082", "9.9 s"],
     ["K-means after PCA(50)", "0.081", "2.3 s"],
-    ["GMM, diagonal covariance, after PCA", "0.062", "3.8 s"],
-    ["GMM, full covariance, after PCA", "0.041", "33 s"]], 0.55, 1.95, 6.3, [3.9, 1.3, 1.1], { fontSize: 13, rowH: 0.42 });
+    ["Gaussian mixture, diagonal covariance", "0.062", "3.8 s"],
+    ["Gaussian mixture, full covariance", "0.041", "33 s"]], 0.55, 1.95, 6.3, [3.9, 1.3, 1.1], { fontSize: 13, rowH: 0.42 });
   txt(s, "Silhouette measured in the original space (cosine) so rows are comparable.", { x: 0.55, y: 4.18, w: 6.3, h: 0.3, fontSize: 11, color: MUTED });
-  const items = [["PCA", "same quality, 4× faster; makes a full GMM feasible"], ["GMM", "no better than K-means; BIC never picks a K"],
-    ["K = 24", "silhouette peak, but flat from 20 to 32"], ["Stability", "5 random seeds agree moderately (ARI 0.69)"], ["Readable", "19 of 24 clusters are one topic (parking, pests…)"]];
+  const items = [["PCA", "same quality, 4× faster; makes a full mixture feasible"], ["Mixture", "no better than K-means; BIC never picks a K"],
+    ["K = 24", "silhouette peak, but flat from 20 to 32"], ["Stability", "5 random starts agree only moderately"], ["Readable", "19 of 24 clusters are one topic (parking, pests…)"]];
   items.forEach((it, i) => {
     const y = 1.95 + i * 0.46;
     txt(s, it[0], { x: 7.2, y, w: 1.25, h: 0.4, fontSize: 14, bold: true, color: NAVY, valign: "middle" });
@@ -147,18 +147,18 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
   card(s, 7.2, 4.55, 5.55, 1.75, NAVY);
   txt(s, [{ text: "So what: ", options: { bold: true, color: "D6C58A" } }, { text: "clustering was exploration. It confirmed our topic list and showed that complaints overlap (23% of sentences have no clear cluster). The site uses the supervised model.", options: { color: WHITE } }],
     { x: 7.42, y: 4.55, w: 5.1, h: 1.75, fontSize: 14, valign: "middle" });
-  foot(s, "138,045 distinct negative sentences. “No clear cluster” = top GMM probability < 0.9 (diagonal model). Tables: reports/review_insights/validation_clustering.csv.");
+  foot(s, "138,045 distinct negative sentences. “No clear cluster” = highest mixture membership probability below 0.9 (diagonal model). Mixtures fitted after PCA.");
 }
 
 // ---------------------------------------------------------------- 5. supervised topics
 {
   const s = slide("Reviews: Topic Accuracy vs Ten Alternatives",
-    "This is the model the website uses: logistic regression on pretrained sentence embeddings, 21 classes, that is 20 complaint topics plus 'other'. We tested ten methods on the same 200 held-out sentences. Three things to notice. One: every model built on word counts, naive Bayes and logistic regression on TF-IDF, loses to hand-written keyword rules. 990 labels are not enough to learn 21 topics from sparse words. Two: on pretrained embeddings, four different classifiers land between 71 and 75%. So the representation matters more than the classifier, which is transfer learning doing the work. Random forest is the exception at 56%, because trees split one coordinate at a time and no single embedding coordinate carries a topic. Three: against keyword rules, our model wins 45 sentences and loses 21, a 12-point gain with a paired p-value of 0.004. Why logistic regression when SVM and kNN score higher? A 3-point gap on 200 sentences is 6 sentences, inside the confidence interval, so it is a tie, and logistic regression gives probabilities that we use to choose example quotes. The big caveat: the labels were written by an AI assistant, not by people.");
+    "This is the model the website uses: logistic regression on pretrained Transformer sentence embeddings, 21 classes, that is 20 complaint topics plus 'other'. It is transfer learning: the encoder is frozen and we train only a linear classifier on top. We tested eleven methods on the same 200 held-out sentences. Three things to notice. One: logistic regression on word counts loses to hand-written keyword rules. 990 labels are not enough to learn 21 topics from sparse words. Two: on pretrained embeddings, five different classifiers, logistic regression, LDA, linear SVM, kernel SVM and k-nearest neighbours, land between 71 and 75%. So the representation matters more than the classifier. Random forest is the exception at 56%, because trees split one coordinate at a time and no single embedding coordinate carries a topic. Three: against keyword rules, our model wins 45 sentences and loses 21, a 12-point gain whose bootstrap interval, 4 to 19.5 points, excludes zero. Why logistic regression when LDA, SVM and kNN score slightly higher? A 3-point gap on 200 sentences is 6 sentences, inside the confidence interval, so it is a tie, and logistic regression gives probabilities that we use to choose example quotes. The big caveat: the labels were written by an AI assistant, not by people.");
   sub(s, "Same 200 held-out negative sentences, 21 classes (20 topics + other); trained on 990 labelled sentences");
-  const names = ["Always “Other”", "Naive Bayes on words", "Logistic regression on words", "K-means clusters (K = 24)", "Random forest on embeddings", "Keyword rules (baseline)",
-    "Logistic reg., MiniLM embeddings", "Logistic reg., bge embeddings (site)", "Linear SVM on embeddings", "kNN on embeddings", "RBF SVM on embeddings"];
-  const vals = [22.5, 48.0, 54.0, 55.0, 56.0, 59.5, 66.5, 71.5, 73.0, 74.5, 74.5];
-  const cols = [SOFT, SOFT, SOFT, SOFT, SOFT, GOLD, SOFT, NAVY, SOFT, SOFT, SOFT];
+  const names = ["Always “Other”", "Logistic regression on word counts", "K-means clusters (K = 24)", "Random forest on embeddings", "Keyword rules (baseline)",
+    "Logistic regression, smaller embeddings", "Logistic regression on embeddings (site)", "Linear SVM on embeddings", "LDA on embeddings", "k-nearest neighbours on embeddings", "Kernel SVM (RBF) on embeddings"];
+  const vals = [22.5, 54.0, 55.0, 56.0, 59.5, 66.5, 71.5, 73.0, 74.0, 74.5, 74.5];
+  const cols = [SOFT, SOFT, SOFT, SOFT, GOLD, SOFT, NAVY, SOFT, SOFT, SOFT, SOFT];
   s.addChart(pres.charts.BAR, [{ name: "Accuracy (%)", labels: names.slice().reverse(), values: vals.slice().reverse() }], {
     x: 0.45, y: 1.75, w: 7.5, h: 4.75, barDir: "bar", chartColors: cols.slice().reverse(), barGapWidthPct: 45,
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", dataLabelFontSize: 11, dataLabelColor: INK, dataLabelFontFace: FONT,
@@ -168,47 +168,47 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
   });
   stat(s, 8.35, 1.8, 2.1, "71.5%", "site model\n95% CI 65–78");
   stat(s, 10.6, 1.8, 2.2, "59.5%", "keyword rules\n95% CI 53–66", OLIVE);
-  const pts = [["Paired test", "model right / keywords wrong on 45 sentences, the reverse on 21: +12.0 points [+4.0, +19.5], p = 0.004"],
-    ["Representation", "word-count models lose to keyword rules; four classifiers on embeddings reach 71–75%"],
-    ["Why not SVM", "a 3-point gap on 200 sentences is a tie; logistic regression gives probabilities that pick the quotes"]];
+  const pts = [["Paired comparison", "model right / keywords wrong on 45 sentences, the reverse on 21: +12.0 points, 95% bootstrap interval [+4.0, +19.5]"],
+    ["Representation", "logistic regression on word counts loses to keyword rules; five classifiers on embeddings reach 71–75%"],
+    ["Why logistic regression", "LDA, SVM and kNN are within 3 points: a tie on 200 sentences. It gives probabilities, which pick the quotes"]];
   pts.forEach((p, i) => {
     const y = 3.5 + i * 0.86;
     txt(s, p[0], { x: 8.35, y, w: 4.4, h: 0.3, fontSize: 13.5, bold: true, color: NAVY });
     txt(s, p[1], { x: 8.35, y: y + 0.29, w: 4.4, h: 0.55, fontSize: 12, color: INK });
   });
-  foot(s, "Labels were written by an AI assistant (Claude), not people: read accuracy as agreement with one annotator. Intervals: bootstrap over the 200 test sentences. Paired test: exact McNemar.");
+  foot(s, "Labels were written by an AI assistant, not people: read accuracy as agreement with one annotator. Intervals: bootstrap over the 200 test sentences. Embeddings: pretrained Transformer encoder (transfer learning). Hyperparameters by 5-fold CV.");
 }
 
 // ---------------------------------------------------------------- 6. shrinkage
 {
   const s = slide("Reviews: Fair Complaint Rates for Small Listings",
-    "Almost half the listings have fewer than ten recent reviews. If one of five reviews mentions noise, is that a 20% noise problem? No. So we use empirical Bayes. For each topic, the number of mentions follows a beta-binomial: the listing's true rate is drawn around its neighbourhood's rate, and one parameter k, fitted by maximum likelihood, says how tightly. The estimate is the posterior mean: y plus m times k, over n plus k. With few reviews you get the neighbourhood rate, with many reviews you get the listing's own rate. For noise, k is 122 reviews, so that one-in-five listing goes from 20% to about 1.4%. Does it work? We tested it out of time: fit on reviews before July 2025, then predict each listing's complaint rate in later reviews. Shrinkage has the best log loss on all 20 topics and 61% less squared error than the raw share. But I want to be straight: it beats simply using the neighbourhood rate by only 4%. Complaints are rare, so a listing's own history adds little. That is why our 'above typical' flag is strict, and why the panel shows the raw count, like 3 of 146 reviews.");
-  sub(s, "Beta-binomial empirical Bayes: pull each listing’s rate toward its neighbourhood, by how few reviews it has");
+    "Almost half the listings have fewer than ten recent reviews. If one of five reviews mentions noise, is that a 20% noise problem? No. This is an overfitting problem, and we treat it with regularization. For each topic we estimate a listing's complaint rate by least squares with a penalty, exactly like ridge regression, except the penalty pulls the estimate toward the neighbourhood's rate instead of toward zero. The solution is simple: y plus k times m, over n plus k. With few reviews you get the neighbourhood rate, with many reviews you get the listing's own rate. The penalty k is a hyperparameter, so we choose it by model selection: train on 2024, pick k on the first half of 2025, and test on reviews from July 2025. For noise, k is 138 reviews, so that one-in-five listing goes from 20% to about 1.3%. On the test period the regularized rate has 61% less squared error than the raw share and is best on 17 of 20 topics. But I want to be straight: it beats simply using the neighbourhood rate by only 4%. Complaints are rare, so a listing's own history adds little. That is why the site only flags a listing when at least three reviews mention the problem, and why the panel shows the raw count, like 3 of 146 reviews.");
+  sub(s, "Regularization: pull each listing’s rate toward its neighbourhood rate, with the strength chosen on validation data");
   card(s, 0.55, 1.9, 5.75, 3.3);
-  txt(s, "The model, per topic", { x: 0.77, y: 2.02, w: 5.3, h: 0.36, fontSize: 16, bold: true, color: NAVY });
-  txt(s, "Mentions:  y ~ BetaBinomial(n, m × k, (1 − m) × k)", { x: 0.77, y: 2.48, w: 5.3, h: 0.34, fontSize: 14, bold: true, color: NAVY, valign: "middle" });
-  txt(s, "Estimate:  (y + m × k) / (n + k)", { x: 0.77, y: 2.84, w: 5.3, h: 0.34, fontSize: 14, bold: true, color: NAVY, valign: "middle" });
-  txt(s, "n = reviews; y = reviews that mention the topic; m = neighbourhood rate; k = prior strength, fitted by maximum likelihood (66 to 220 reviews for the common topics).",
+  txt(s, "A ridge-style estimate, per topic", { x: 0.77, y: 2.02, w: 5.3, h: 0.36, fontSize: 16, bold: true, color: NAVY });
+  txt(s, "Minimize:  Σ (x − θ)²  +  k (θ − m)²", { x: 0.77, y: 2.48, w: 5.3, h: 0.34, fontSize: 14, bold: true, color: NAVY, valign: "middle" });
+  txt(s, "Solution:  θ = (y + k × m) / (n + k)", { x: 0.77, y: 2.84, w: 5.3, h: 0.34, fontSize: 14, bold: true, color: NAVY, valign: "middle" });
+  txt(s, "x = 1 if a review mentions the topic, else 0, summed over the listing’s n reviews; y = mentions; m = neighbourhood rate. Like ridge, but the penalty pulls toward m, not zero. k is chosen on a validation period: about 75 to 300 reviews for most topics.",
     { x: 0.77, y: 3.28, w: 5.3, h: 0.85, fontSize: 12.5, color: INK });
   s.addShape(pres.ShapeType.roundRect, { x: 0.77, y: 4.2, w: 5.3, h: 0.82, fill: { color: WHITE }, line: { color: LINE, width: 0.75 }, rectRadius: 0.06 });
-  txt(s, [{ text: "Example, noise: ", options: { bold: true, color: NAVY } }, { text: "1 of 5 reviews. Raw share 20%; estimate 1.4% (k = 122, LA rate 0.67%).", options: {} }],
+  txt(s, [{ text: "Example, noise: ", options: { bold: true, color: NAVY } }, { text: "1 of 5 reviews. Raw share 20%; estimate 1.3% (k = 138, LA rate 0.67%).", options: {} }],
     { x: 0.92, y: 4.2, w: 5.0, h: 0.82, fontSize: 12.5, valign: "middle" });
-  txt(s, "Out-of-time test: fit before Jul 2025, predict after", { x: 6.65, y: 1.9, w: 6.1, h: 0.4, fontSize: 16, bold: true, color: NAVY });
-  table(s, [["Estimate of a listing’s rate", "Squared error*", "Log loss"],
-    ["Raw share (y / n)", "5.57", "0.0427"],
-    ["City rate", "2.30", "0.0307"],
-    ["Neighbourhood rate", "2.25", "0.0304"],
-    [{ text: "Shrunk share (ours)", options: { bold: true, color: NAVY } }, { text: "2.17", options: { bold: true, color: NAVY } }, { text: "0.0300", options: { bold: true, color: NAVY } }]],
-    6.65, 2.4, 6.1, [3.0, 1.85, 1.25], { fontSize: 13, rowH: 0.42 });
-  txt(s, "* in units of 0.0001. 10,750 listings with at least 5 later reviews; average of 20 topics. Shrunk share has the best log loss on all 20.", { x: 6.65, y: 4.65, w: 6.1, h: 0.55, fontSize: 11.5, color: MUTED });
-  soWhat(s, "So what:", "61% less error than raw shares, but only 4% better than just using the neighbourhood rate. So the “above typical for its area” flag is strict: posterior probability > 0.9 and at least 3 mentions.", 5.42, 0.98);
-  foot(s, "Neighbourhood rates are themselves shrunk toward the city rate. Flags: 3,632 on 2,287 listings. Tables: validation_shrinkage_summary.csv, shrinkage_strength.csv.");
+  txt(s, "Train 2024 · choose k Jan–Jun 2025 · test from Jul 2025", { x: 6.65, y: 1.9, w: 6.1, h: 0.4, fontSize: 16, bold: true, color: NAVY });
+  table(s, [["Estimate of a listing’s rate", "Test squared error*"],
+    ["Raw share (y / n)", "5.57"],
+    ["City rate", "2.29"],
+    ["Neighbourhood rate", "2.25"],
+    [{ text: "Regularized rate (ours)", options: { bold: true, color: NAVY } }, { text: "2.17", options: { bold: true, color: NAVY } }]],
+    6.65, 2.4, 6.1, [3.9, 2.2], { fontSize: 13, rowH: 0.42 });
+  txt(s, "* in units of 0.0001, average of 20 topics. 10,750 listings with at least 5 test-period reviews. The regularized rate is best on 17 of 20 topics.", { x: 6.65, y: 4.65, w: 6.1, h: 0.55, fontSize: 11.5, color: MUTED });
+  soWhat(s, "So what:", "61% less error than raw shares, but only 4% better than just using the neighbourhood rate. So the site flags a listing as “above typical for its area” only when at least 3 reviews mention the problem.", 5.42, 0.98);
+  foot(s, "Neighbourhood rates are smoothed toward the city rate the same way. The website uses k fitted by maximum likelihood, which is close (median 184 vs 208 reviews). Flags: 3,632 on 2,287 listings.");
 }
 
 // ---------------------------------------------------------------- 7. drivers chart + model comparison
 {
   const s = slide("Reviews: Which Complaints Cost the Most Stars",
-    "Now the question hosts care about: what should I fix first? For 14,801 listings we regress the overall rating on the share of reviews that mention each topic. The unit is stars per ten percentage points. Cleanliness costs the most, about 0.16 stars, then small space and 'not as described'. Bed comfort costs the least. Now the model question. We used Lasso with the penalty chosen by cross-validation, and the honest result is that Lasso did nothing: it chose almost no penalty and matches ordinary least squares and ridge to three decimals. With 20 features and nearly fifteen thousand listings there is nothing to regularize. We also checked random forest and gradient boosting: both are worse out of sample, so a linear model is enough, and their importance ranking agrees with ours, Spearman 0.95. One more honest point: R-squared of 0.58 sounds high, but a single feature, the share of reviews with any negative sentence, already gives 0.49. That part is nearly circular. The value of topics is on the next slide. And this is association, not causation.");
+    "Now the question hosts care about: what should I fix first? For 14,801 listings we run a linear regression of the overall rating on the share of reviews that mention each topic. The unit is stars per ten percentage points. Cleanliness costs the most, about 0.16 stars, then small space and 'not as described'. Bed comfort costs the least. Now the model question. We used Lasso with the penalty chosen by cross-validation, and the honest result is that Lasso did nothing: it chose almost no penalty and matches ordinary least squares and ridge to three decimals. With 20 features and nearly fifteen thousand listings there is nothing to regularize. We also checked random forest and gradient boosting: both are worse out of sample, so a linear model is enough, and their importance ranking agrees with ours, with a rank correlation of 0.95. One more honest point: R-squared of 0.58 sounds high, but a single feature, the share of reviews with any negative sentence, already gives 0.49. That part is nearly circular. The value of topics is on the next slide. And this is association, not causation.");
   sub(s, "Listing score regressed on the share of its reviews that mention each topic (14,801 listings with 10+ reviews)");
   const t = ["Cleanliness", "Small space", "Not as described", "Pests", "Smell", "Host and communication", "Price and fees", "Temperature", "Noise", "Safety and surroundings", "Check-in and access", "Wifi and TV", "Parking", "Kitchen and supplies", "Broken or worn", "Bathroom and water", "Bed and sleep"];
   const v = [0.159, 0.153, 0.141, 0.135, 0.133, 0.128, 0.091, 0.090, 0.090, 0.085, 0.083, 0.073, 0.066, 0.064, 0.056, 0.055, 0.043];
@@ -228,7 +228,7 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
     ["20 topic shares, random forest", "0.551"],
     ["20 topic shares, gradient boosting", "0.563"]], 7.7, 2.3, 5.05, [3.95, 1.1], { fontSize: 12.5, rowH: 0.37 });
   txt(s, [{ text: "Lasso did nothing: ", options: { bold: true, color: NAVY } }, { text: "CV chose almost no penalty, so it equals OLS.", options: { breakLine: true, paraSpaceAfter: 4 } },
-    { text: "Linear is enough: ", options: { bold: true, color: NAVY } }, { text: "trees are worse and rank topics the same way (Spearman 0.95).", options: { breakLine: true, paraSpaceAfter: 4 } },
+    { text: "Linear is enough: ", options: { bold: true, color: NAVY } }, { text: "trees are worse and rank topics the same way (rank correlation 0.95).", options: { breakLine: true, paraSpaceAfter: 4 } },
     { text: "R² flatters us: ", options: { bold: true, color: NAVY } }, { text: "one feature already gives 0.49.", options: {} }],
     { x: 7.7, y: 5.08, w: 5.05, h: 1.4, fontSize: 12.5 });
   foot(s, "Lasso coefficients; 95% bootstrap intervals (500 resamples) exclude zero for all 20 topics; the 3 rarest are not drawn. Association, not cause: scores are all-time averages, complaints from 2024 on.");

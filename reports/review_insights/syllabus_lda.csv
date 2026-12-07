@@ -1,0 +1,2 @@
+method,accuracy,ci_low,ci_high,macro_f1,shrinkage
+Linear Discriminant Analysis on embeddings,0.74,0.675,0.795,0.7006021363077289,auto

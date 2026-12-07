@@ -1,0 +1,5 @@
+estimate,mean_test_mse_x1e4,topics_where_best
+city rate,2.292244207934734,3
+neighbourhood rate,2.247672459837132,0
+raw share,5.565880924021313,0
+regularized (k from validation),2.1656707380066713,17
