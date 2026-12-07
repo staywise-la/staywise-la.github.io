@@ -35,14 +35,23 @@ function titled(s, x, y, w, h, head, lines, size = 13.5) {
   txt(s, lines.map((l, i) => ({ text: l, options: { breakLine: i < lines.length - 1, paraSpaceAfter: 5 } })),
     { x: x + 0.22, y: y + 0.6, w: w - 0.44, h: h - 0.72, fontSize: size, color: INK });
 }
+// Fixed-geometry table drawn from shapes: rows cannot grow and push into what sits below,
+// whichever app or font renders the slide.
 function table(s, rows, x, y, w, colW, opts = {}) {
-  const head = rows[0].map((t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY }, fontFace: FONT } }));
-  const body = rows.slice(1).map((r, i) => r.map((c, j) => {
-    const o = typeof c === "object" ? c : { text: c };
-    return { text: o.text, options: Object.assign({ color: INK, fontFace: FONT, fill: { color: i % 2 ? CARD : WHITE }, bold: j === 0 && opts.boldFirst }, o.options || {}) };
-  }));
-  s.addTable([head, ...body], { x, y, w, colW, fontSize: opts.fontSize || 13, rowH: opts.rowH || 0.4, valign: "middle",
-    border: { type: "solid", color: LINE, pt: 0.75 }, margin: [0, 8, 0, 8] });
+  const rowH = opts.rowH || 0.4, headH = opts.headH || rowH, fs = opts.fontSize || 13;
+  const total = colW.reduce((p, c) => p + c, 0), k = w / total, cw = colW.map((c) => c * k);
+  s.addShape(pres.ShapeType.rect, { x, y, w, h: headH, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
+  rows.slice(1).forEach((r, i) => s.addShape(pres.ShapeType.rect, { x, y: y + headH + i * rowH, w, h: rowH, fill: { color: i % 2 ? CARD : WHITE }, line: { color: LINE, width: 0.75 } }));
+  rows.forEach((r, i) => {
+    let cx = x;
+    const cy = i === 0 ? y : y + headH + (i - 1) * rowH, ch = i === 0 ? headH : rowH;
+    r.forEach((c, j) => {
+      const o = typeof c === "object" ? c : { text: c };
+      const base = i === 0 ? { bold: true, color: WHITE } : { color: INK, bold: j === 0 && !!opts.boldFirst };
+      txt(s, o.text, Object.assign({ x: cx + 0.1, y: cy, w: cw[j] - 0.16, h: ch, fontSize: fs, valign: "middle" }, base, i === 0 ? {} : (o.options || {})));
+      cx += cw[j];
+    });
+  });
 }
 const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT" }); s.addText(title, { placeholder: "title" }); s.addNotes(notes); return s; };
 
@@ -86,10 +95,10 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
     ["LaBSE similarity, source vs translation", "median 0.91; 0.9% below 0.6"],
     ["50 random pairs read", "42 fine · 4 small errors · 4 wrong"],
     ["Weakest languages", "Chinese, Japanese, Korean (0.83–0.85)"]], 6.6, 2.35, 6.15, [3.2, 2.95], { fontSize: 12.5, rowH: 0.38 });
-  card(s, 6.6, 4.42, 6.15, 0.82);
+  card(s, 6.6, 4.48, 6.15, 0.82);
   txt(s, [{ text: "A real error:  ", options: { bold: true, color: NAVY } }, { text: "“On s’y sent tout de suite bien.” → “It smells good right away.”  (should be: you feel at home right away)", options: {} }],
-    { x: 6.8, y: 4.42, w: 5.75, h: 0.82, fontSize: 12.5, valign: "middle" });
-  soWhat(s, "So what:", "translated quotes are shown only when LaBSE ≥ 0.6, are labelled “Translated from …”, and keep the original one tap away.", 5.5, 0.82);
+    { x: 6.8, y: 4.48, w: 5.75, h: 0.82, fontSize: 12.5, valign: "middle" });
+  soWhat(s, "So what:", "translated quotes are shown only when LaBSE ≥ 0.6, are labelled “Translated from …”, and keep the original one tap away.", 5.55, 0.8);
   foot(s, "ASCII rule vs fastText on 1,889,778 non-empty reviews: 63,550 of 121,734 non-English reviews labelled English. Translation check read by an AI assistant, not a person.");
 }
 
@@ -125,19 +134,19 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
     ["K-means after PCA(50)", "0.081", "2.3 s"],
     ["GMM, diagonal covariance, after PCA", "0.062", "3.8 s"],
     ["GMM, full covariance, after PCA", "0.041", "33 s"]], 0.55, 1.95, 6.3, [3.9, 1.3, 1.1], { fontSize: 13, rowH: 0.42 });
-  txt(s, "Silhouette measured in the original space (cosine) so rows are comparable.", { x: 0.55, y: 4.12, w: 6.3, h: 0.3, fontSize: 11, color: MUTED });
-  const items = [["PCA", "same quality, 4× faster; makes full-covariance GMM feasible"], ["GMM", "no better than K-means; BIC keeps falling and never picks a K"],
-    ["K = 24", "K-means silhouette peak, but flat from 20 to 32"], ["Stability", "5 random seeds agree only moderately (ARI 0.69)"], ["Readable", "19 of 24 clusters = one topic (parking, pests, hot water…)"]];
+  txt(s, "Silhouette measured in the original space (cosine) so rows are comparable.", { x: 0.55, y: 4.18, w: 6.3, h: 0.3, fontSize: 11, color: MUTED });
+  const items = [["PCA", "same quality, 4× faster; makes a full GMM feasible"], ["GMM", "no better than K-means; BIC never picks a K"],
+    ["K = 24", "silhouette peak, but flat from 20 to 32"], ["Stability", "5 random seeds agree moderately (ARI 0.69)"], ["Readable", "19 of 24 clusters are one topic (parking, pests…)"]];
   items.forEach((it, i) => {
-    const y = 1.95 + i * 0.5;
-    txt(s, it[0], { x: 7.2, y, w: 1.25, h: 0.42, fontSize: 14, bold: true, color: NAVY });
-    txt(s, it[1], { x: 8.45, y, w: 4.35, h: 0.46, fontSize: 13, color: INK });
+    const y = 1.95 + i * 0.46;
+    txt(s, it[0], { x: 7.2, y, w: 1.25, h: 0.4, fontSize: 14, bold: true, color: NAVY, valign: "middle" });
+    txt(s, it[1], { x: 8.45, y, w: 4.3, h: 0.4, fontSize: 13, color: INK, valign: "middle" });
   });
-  stat(s, 0.55, 4.5, 2.9, "55%", "topic accuracy when each\ncluster is named by its\nmost common label", OLIVE);
-  stat(s, 3.75, 4.5, 3.0, "59.5%", "plain keyword rules on\nthe same 200 sentences");
-  card(s, 7.2, 4.6, 5.55, 1.55, NAVY);
+  stat(s, 0.55, 4.72, 2.9, "55%", "topic accuracy when each\ncluster is named by its\nmost common label", OLIVE);
+  stat(s, 3.75, 4.72, 3.0, "59.5%", "plain keyword rules on\nthe same 200 sentences");
+  card(s, 7.2, 4.55, 5.55, 1.75, NAVY);
   txt(s, [{ text: "So what: ", options: { bold: true, color: "D6C58A" } }, { text: "clustering was exploration. It confirmed our topic list and showed that complaints overlap (23% of sentences have no clear cluster). The site uses the supervised model.", options: { color: WHITE } }],
-    { x: 7.42, y: 4.6, w: 5.1, h: 1.55, fontSize: 14, valign: "middle" });
+    { x: 7.42, y: 4.55, w: 5.1, h: 1.75, fontSize: 14, valign: "middle" });
   foot(s, "138,045 distinct negative sentences. “No clear cluster” = top GMM probability < 0.9 (diagonal model). Tables: reports/review_insights/validation_clustering.csv.");
 }
 
@@ -175,24 +184,24 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
   const s = slide("Reviews: Fair Complaint Rates for Small Listings",
     "Almost half the listings have fewer than ten recent reviews. If one of five reviews mentions noise, is that a 20% noise problem? No. So we use empirical Bayes. For each topic, the number of mentions follows a beta-binomial: the listing's true rate is drawn around its neighbourhood's rate, and one parameter k, fitted by maximum likelihood, says how tightly. The estimate is the posterior mean: y plus m times k, over n plus k. With few reviews you get the neighbourhood rate, with many reviews you get the listing's own rate. For noise, k is 122 reviews, so that one-in-five listing goes from 20% to about 1.4%. Does it work? We tested it out of time: fit on reviews before July 2025, then predict each listing's complaint rate in later reviews. Shrinkage has the best log loss on all 20 topics and 61% less squared error than the raw share. But I want to be straight: it beats simply using the neighbourhood rate by only 4%. Complaints are rare, so a listing's own history adds little. That is why our 'above typical' flag is strict, and why the panel shows the raw count, like 3 of 146 reviews.");
   sub(s, "Beta-binomial empirical Bayes: pull each listing’s rate toward its neighbourhood, by how few reviews it has");
-  card(s, 0.55, 1.9, 5.75, 3.35);
-  txt(s, "The model, per topic", { x: 0.77, y: 2.03, w: 5.3, h: 0.36, fontSize: 16, bold: true, color: NAVY });
-  txt(s, [{ text: "mentions  y ~ BetaBinomial(n, m·k, (1 − m)·k)", options: { breakLine: true, bold: true, color: NAVY, fontFace: "Courier New" } },
-    { text: "estimate  = (y + m·k) / (n + k)", options: { bold: true, color: NAVY, fontFace: "Courier New" } }],
-    { x: 0.77, y: 2.45, w: 5.3, h: 0.72, fontSize: 13.5 });
-  txt(s, [{ text: "n = reviews, y = reviews that mention the topic, m = neighbourhood rate.", options: { breakLine: true, paraSpaceAfter: 5 } },
-    { text: "k is fitted by maximum likelihood: 66 to 220 reviews for the common topics.", options: { breakLine: true, paraSpaceAfter: 5 } },
-    { text: "Example, noise (k = 122, LA rate 0.67%): 1 of 5 reviews → raw 20%, estimate 1.4%.", options: { bold: true } }],
-    { x: 0.77, y: 3.28, w: 5.3, h: 1.85, fontSize: 13.5 });
+  card(s, 0.55, 1.9, 5.75, 3.3);
+  txt(s, "The model, per topic", { x: 0.77, y: 2.02, w: 5.3, h: 0.36, fontSize: 16, bold: true, color: NAVY });
+  txt(s, "Mentions:  y ~ BetaBinomial(n, m × k, (1 − m) × k)", { x: 0.77, y: 2.48, w: 5.3, h: 0.34, fontSize: 14, bold: true, color: NAVY, valign: "middle" });
+  txt(s, "Estimate:  (y + m × k) / (n + k)", { x: 0.77, y: 2.84, w: 5.3, h: 0.34, fontSize: 14, bold: true, color: NAVY, valign: "middle" });
+  txt(s, "n = reviews; y = reviews that mention the topic; m = neighbourhood rate; k = prior strength, fitted by maximum likelihood (66 to 220 reviews for the common topics).",
+    { x: 0.77, y: 3.28, w: 5.3, h: 0.85, fontSize: 12.5, color: INK });
+  s.addShape(pres.ShapeType.roundRect, { x: 0.77, y: 4.2, w: 5.3, h: 0.82, fill: { color: WHITE }, line: { color: LINE, width: 0.75 }, rectRadius: 0.06 });
+  txt(s, [{ text: "Example, noise: ", options: { bold: true, color: NAVY } }, { text: "1 of 5 reviews. Raw share 20%; estimate 1.4% (k = 122, LA rate 0.67%).", options: {} }],
+    { x: 0.92, y: 4.2, w: 5.0, h: 0.82, fontSize: 12.5, valign: "middle" });
   txt(s, "Out-of-time test: fit before Jul 2025, predict after", { x: 6.65, y: 1.9, w: 6.1, h: 0.4, fontSize: 16, bold: true, color: NAVY });
-  table(s, [["Estimate of a listing’s rate", "Squared error ×10⁻⁴", "Log loss"],
+  table(s, [["Estimate of a listing’s rate", "Squared error*", "Log loss"],
     ["Raw share (y / n)", "5.57", "0.0427"],
     ["City rate", "2.30", "0.0307"],
     ["Neighbourhood rate", "2.25", "0.0304"],
     [{ text: "Shrunk share (ours)", options: { bold: true, color: NAVY } }, { text: "2.17", options: { bold: true, color: NAVY } }, { text: "0.0300", options: { bold: true, color: NAVY } }]],
     6.65, 2.4, 6.1, [3.0, 1.85, 1.25], { fontSize: 13, rowH: 0.42 });
-  txt(s, "10,750 listings with at least 5 later reviews; averaged over 20 topics. Shrunk share has the best log loss on all 20.", { x: 6.65, y: 4.6, w: 6.1, h: 0.55, fontSize: 11.5, color: MUTED });
-  soWhat(s, "So what:", "61% less error than raw shares, but only 4% better than just using the neighbourhood rate. So the “above typical for its area” flag is strict: posterior probability > 0.9 and at least 3 mentions.", 5.45, 0.95);
+  txt(s, "* in units of 0.0001. 10,750 listings with at least 5 later reviews; average of 20 topics. Shrunk share has the best log loss on all 20.", { x: 6.65, y: 4.65, w: 6.1, h: 0.55, fontSize: 11.5, color: MUTED });
+  soWhat(s, "So what:", "61% less error than raw shares, but only 4% better than just using the neighbourhood rate. So the “above typical for its area” flag is strict: posterior probability > 0.9 and at least 3 mentions.", 5.42, 0.98);
   foot(s, "Neighbourhood rates are themselves shrunk toward the city rate. Flags: 3,632 on 2,287 listings. Tables: validation_shrinkage_summary.csv, shrinkage_strength.csv.");
 }
 
@@ -221,7 +230,7 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
   txt(s, [{ text: "Lasso did nothing: ", options: { bold: true, color: NAVY } }, { text: "CV chose almost no penalty, so it equals OLS.", options: { breakLine: true, paraSpaceAfter: 4 } },
     { text: "Linear is enough: ", options: { bold: true, color: NAVY } }, { text: "trees are worse and rank topics the same way (Spearman 0.95).", options: { breakLine: true, paraSpaceAfter: 4 } },
     { text: "R² flatters us: ", options: { bold: true, color: NAVY } }, { text: "one feature already gives 0.49.", options: {} }],
-    { x: 7.7, y: 5.0, w: 5.05, h: 1.45, fontSize: 13 });
+    { x: 7.7, y: 5.08, w: 5.05, h: 1.4, fontSize: 12.5 });
   foot(s, "Lasso coefficients; 95% bootstrap intervals (500 resamples) exclude zero for all 20 topics; the 3 rarest are not drawn. Association, not cause: scores are all-time averages, complaints from 2024 on.");
 }
 
@@ -231,15 +240,15 @@ const slide = (title, notes) => { const s = pres.addSlide({ masterName: "CONTENT
     "This is the result I trust most. Airbnb gives six sub-scores: cleanliness, accuracy, check-in, communication, location, value. We ran the same regression for each one. In every case the complaint topic that hurts most is the matching one. The cleanliness score is hit hardest by cleanliness complaints. The check-in score by check-in and access. Communication by host complaints. Location by safety and surroundings. Accuracy by 'not as described'. Value by price and fees. Nobody told the topic model about the sub-scores. It only saw sentence text and labels. So this is an independent check that the topics measure something real, and it does not depend on our 200 test labels. It is also where topics clearly beat the one-feature model: for the cleanliness score, R-squared goes from 0.34 to 0.50. The limit is still that these are associations: a listing's all-time score against complaints since 2024.");
   sub(s, "Same regression for each Airbnb sub-score. The topic model never saw these scores.");
   const B = (t) => ({ text: t, options: { bold: true, color: NAVY } });
-  table(s, [["Sub-score", "Strongest complaint topic", "Stars per +10 pts", "95% bootstrap CI", "CV R²: 1 feature → 20 topics"],
+  table(s, [["Sub-score", "Strongest complaint topic", "Stars per +10 points", "95% bootstrap interval", "R²: 1 feature → 20 topics"],
     ["Cleanliness", B("Cleanliness"), "−0.28", "[−0.30, −0.27]", "0.34 → 0.50"],
     ["Check-in", B("Check-in and access"), "−0.27", "[−0.29, −0.25]", "0.30 → 0.43"],
     ["Communication", B("Host and communication"), "−0.21", "[−0.23, −0.20]", "0.35 → 0.47"],
     ["Location", B("Safety and surroundings"), "−0.29", "[−0.31, −0.26]", "0.23 → 0.32"],
     ["Accuracy", B("Not as described"), "−0.22", "[−0.25, −0.20]", "0.43 → 0.53"],
     ["Value", B("Price and fees"), "−0.15", "[−0.18, −0.13]", "0.46 → 0.53"]],
-    0.55, 1.95, 12.2, [2.0, 3.3, 2.0, 2.2, 2.7], { fontSize: 14, rowH: 0.47 });
-  soWhat(s, "So what:", "the topics line up with scores they were never trained on. This check does not depend on our AI-made test labels.", 5.45, 0.85);
+    0.55, 1.9, 12.2, [2.0, 3.2, 2.1, 2.3, 2.6], { fontSize: 14.5, rowH: 0.5, headH: 0.55 });
+  soWhat(s, "So what:", "the topics line up with scores they were never trained on. This check does not depend on our AI-made test labels.", 5.68, 0.78);
   foot(s, "14,801 listings with 10+ reviews since 2024. Lasso with CV penalty; 500 bootstrap resamples of listings. Second-strongest topics also make sense: pests for cleanliness, “location and distance” for location.");
 }
 
