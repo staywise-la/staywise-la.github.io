@@ -1,0 +1,15 @@
+{
+  "version": "integrated-v30",
+  "packaged_runtime_smoke": "passed",
+  "hard_filter_contract_tests": 14,
+  "eligible_listings": 39386,
+  "indexed_groups": 33257,
+  "search_status": "matches",
+  "returned": 3,
+  "query_required": [
+    "parking"
+  ],
+  "environment": "Existing Windows Python 3.13.1 environment; new environment installation not tested",
+  "cold_cache": true,
+  "original_workspace_data_not_used": true
+}

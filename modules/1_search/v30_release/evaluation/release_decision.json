@@ -1,0 +1,9 @@
+{
+  "version": "integrated-v30",
+  "query_component": "neural_query_v27",
+  "documents": "retain v22",
+  "retrieval": "retain v22",
+  "evaluation_sha256": "670b0be72e34aec63f2965b10b8ece0dd5543ebf3c903aecb6fb0f724606ccf5",
+  "manifest_sha256": "523f4f943e2d2520ca279156b8e46217fad97608949bf04582861a20cfcc88cc",
+  "baseline_preserved": true
+}
