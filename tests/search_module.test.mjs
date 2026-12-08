@@ -64,6 +64,7 @@ test('parsed conditions, both lists and the panel section are shown', async () =
   for (const text of ['Area: Venice','Price ≤ $200','Must: Bring a dog','Matches · 1','Needs checking · 1','English message.','5 listings pass'])
     assert.ok(results.innerHTML.includes(text), text);
   assert.ok(ctx.byId.has('2'), 'needs-verification listings open in the panel too');
+  assert.deepEqual(ctx.lastSearch, {query:'dog in Venice', ids:[listing.id,'2']}, 'the Fair price tab lists this search only');
   const panel=module.detail(ctx.byId.get(listing.id),ctx);
   assert.ok(panel.includes('Counted as a match') && panel.includes('“Dogs allowed.”'));
   assert.ok(module.detail(ctx.byId.get('2'),ctx).includes('Needs checking'));
