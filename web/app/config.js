@@ -5,7 +5,7 @@
 //   "../data/"       real precomputed files exported by the Python pipeline
 export const DATA_DIR = "../data/mock/";
 
-// True while DATA_DIR points at mock data. Shows the "made-up sample data" banner.
+// True while DATA_DIR points at mock data.
 export const USE_MOCK = DATA_DIR.includes("/mock/");
 
 // Base URL of the search backend (POST /api/search). No trailing slash.

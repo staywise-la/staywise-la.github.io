@@ -9,7 +9,7 @@
 //                                    // listing panel, or null to skip
 //   }
 // Module owners only edit their own file. Shared changes go through Joey.
-import { DATA_DIR, USE_MOCK } from "./config.js";
+import { DATA_DIR } from "./config.js";
 import * as api from "./api.js";
 import search from "./modules/search.js";
 import price from "./modules/price.js";
@@ -65,6 +65,9 @@ let listings = [];
 let byId = new Map();
 
 const ctx = {
+  // The latest successful search, set by search.js: { query, ids: [listing id...] }, or null
+  // before the first search. Other tabs can show just these listings. Not kept across reloads.
+  lastSearch: null,
   get listings() { return listings; },
   get byId() { return byId; },
   params, setParam, loadJSON, esc, fmtPrice, listingCard, placeholder, api,
@@ -169,7 +172,6 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.h
 
 // ---------- start ----------
 async function start() {
-  document.getElementById("mock-banner").hidden = !USE_MOCK;
   try {
     const data = await loadJSON("listings.json");
     listings = data.listings ?? data;

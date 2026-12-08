@@ -149,6 +149,7 @@ export default {
       for (const item of hits) lastResults.set(item.id, { item, matched: true });
       for (const item of verify) lastResults.set(item.id, { item, matched: false });
       for (const item of [...hits, ...verify]) ctx.byId.set(item.id, item);
+      ctx.lastSearch = { query, ids: [...hits, ...verify].map(item => item.id) };
       const chips = filterChips(response.hard_filters, response.parsed);
       const c = response.counts;
       const funnel = c ? `${c.after_hard_filters.toLocaleString("en-US")} listings pass the hard filters →

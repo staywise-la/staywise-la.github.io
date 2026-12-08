@@ -4,7 +4,7 @@
 //
 // The real file sits in web/data/. While the app still runs on mock listings (config.js DATA_DIR),
 // we load it directly and add the mock file for the sample listings, as reviews.js and map.js do.
-// Real listings reach the app through search results, so their price check shows up there.
+// Real listings reach the app through search results. The table lists the latest search only.
 
 const REAL_URL = new URL("../../data/price.json", import.meta.url);
 let cache;
@@ -28,6 +28,12 @@ const verdict = (p, r) => {
   return { cls: "neutral", text: "Within fair range" };
 };
 
+// Shown before the first search; each one opens the Search tab and runs it.
+const EXAMPLE_SEARCHES = [
+  "Somewhere in Santa Monica under $200 a night where I can bring my dog",
+  "I need a kitchen with a stove to cook dinner.",
+];
+
 const fmtVsSimilar = (pct) => {
   if (pct == null || Number.isNaN(Number(pct))) return "";
   const val = Math.round(Math.abs(Number(pct)));
@@ -44,15 +50,38 @@ export default {
   async render(el, ctx) {
     const { esc, fmtPrice } = ctx;
     const ranges = await loadRanges(ctx);
-    const rows = [...ctx.byId.values()]
-      .filter((l) => l.min_nights < 30 && ranges[l.id])
-      .map((l) => ({ l, r: ranges[l.id], v: verdict(l.price, ranges[l.id]) }));
-    el.innerHTML = `
+    const nReal = Object.keys(ranges).filter((k) => !k.startsWith("mock-") && k !== "_note").length;
+    const intro = `
       <div class="view-head"><div>
         <h1>Is this price fair?</h1>
         <p>Each short stay is compared with similar places nearby. Monthly rentals (30+ nights) are left out because there is no verdict for 30+ night stays.</p>
-        <p class="muted">Estimates exist for ${Object.keys(ranges).filter((k) => !k.startsWith("mock-") && k !== "_note").length.toLocaleString("en-US")} real short stays (Sep 2026). Search for a stay and open it to see its fair-price check; results from your searches also appear in this table.</p>
-      </div></div>
+        <p class="muted">Estimates exist for ${nReal.toLocaleString("en-US")} real short stays (Sep 2026).</p>
+      </div></div>`;
+    // Only the listings from the latest search (search.js sets ctx.lastSearch).
+    const last = ctx.lastSearch;
+    if (!last) {
+      el.innerHTML = `${intro}
+        <div class="empty">Search for a stay first. The fair-price check for its results will show up here.
+          <div class="chips" style="justify-content:center">${EXAMPLE_SEARCHES.map((q) =>
+            `<a class="chip" style="text-decoration:none" href="./?q=${encodeURIComponent(q)}#search">${esc(q)}</a>`).join("")}</div>
+        </div>`;
+      return;
+    }
+    const rows = last.ids
+      .map((id) => ctx.byId.get(String(id)))
+      .filter((l) => l && l.min_nights < 30 && ranges[l.id])
+      .map((l) => ({ l, r: ranges[l.id], v: verdict(l.price, ranges[l.id]) }));
+    const source = `<p class="muted">From your last search: “${esc(last.query)}”.
+      <a href="#search">Search again</a> to check other stays.</p>`;
+    if (!rows.length) {
+      el.innerHTML = `${intro}${source}
+        <div class="empty">${last.ids.length
+          ? `None of the ${last.ids.length} listings from your last search has a fair-price check.
+             Monthly rentals (30+ nights) and stays without a Sep 2026 price are left out.`
+          : "Your last search returned no listings."}</div>`;
+      return;
+    }
+    el.innerHTML = `${intro}${source}
       <div class="table-wrap"><table>
         <thead><tr>
           <th>Listing</th>

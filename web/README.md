@@ -61,6 +61,7 @@ export default {
 | Name | What it does |
 |---|---|
 | `ctx.listings`, `ctx.byId` | All listings, and a `Map` from id to listing |
+| `ctx.lastSearch` | The latest successful search, `{query, ids}`, or `null` before the first search. Set by Search; the Fair price table lists only these listings. Not kept across reloads |
 | `ctx.loadJSON(name)` | Fetches `DATA_DIR + name` once and caches it |
 | `ctx.openListing(id)` | Opens the shared panel. Any element with `data-listing="<id>"` does this on click |
 | `ctx.params()`, `ctx.setParam(k, v)` | Read and write URL query parameters, so views can be shared as links |
@@ -100,7 +101,7 @@ Keep each file under 20 MB. Never include reviewer names or host photos.
 
 **Search tab:** shows "Understood as" chips (hard filters and must-haves parsed from the sentence), one English message per status (matches, needs clarification, no hard matches, no confident matches), up to 10 matches with a yes/no/unclear badge per must-have, and a separate "Needs checking" list that is not counted as matches. The listing panel quotes the description text the model used. The first search after an idle period can take about a minute (cold start); a busy backend (HTTP 429) gets its own message.
 
-**Fair price tab:** shows a range, not a single number, compared with the quote; "good deal" uses price and rating; 3–5 comparable listings; no verdict for 30+ night listings.
+**Fair price tab:** shows a range, not a single number, compared with the quote; "good deal" uses price and rating; 3–5 comparable listings; no verdict for 30+ night listings. The table lists the short stays from the latest search only; before the first search it shows example searches instead of sample listings.
 
 **Market map tab:** colored by market type with a legend; clicking an area shows median price, room mix, short-stay share and rating; areas with too few listings say "not enough data"; findings marked as inference.
 

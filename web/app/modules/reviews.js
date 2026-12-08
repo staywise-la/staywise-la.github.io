@@ -16,7 +16,6 @@
 // The real file sits in web/data/. While the app still runs on mock listings
 // (config.js DATA_DIR), we load the real review results directly and fall back to
 // the mock file, so the tab shows real numbers either way.
-import { USE_MOCK } from "../config.js";
 
 const REAL_URL = new URL("../../data/reviews.json", import.meta.url);
 let cache;
@@ -118,7 +117,6 @@ function renderReal(el, ctx, data) {
       <li><b>${num(m.n_translated_reviews)}</b>translated to English</li>
       <li><b>${num(m.n_listings)}</b>listings with 10+ reviews</li>
     </ul>
-    ${USE_MOCK ? `<p class="rv-note" style="margin:-8px 0 20px"><b>These numbers are real</b>, computed from ${esc(m.source || "the review data")}. The sample-data notice above is about the listings shown in the other tabs.</p>` : ""}
 
     <section class="rv-card">
       <div class="rv-head">
